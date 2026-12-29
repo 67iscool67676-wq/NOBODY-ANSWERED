@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Crawler — Graveyard Escape</title>
 <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
@@ -95,6 +95,48 @@ body.bigt #msg,body.bigt #obj,body.bigt #capt,body.bigt #ptxt,body.bigt #goal,bo
 #bUse{right:92px;bottom:22px}#bSwap{right:92px;bottom:100px}#bBag{right:92px;bottom:178px}
 #joy{position:absolute;width:110px;height:110px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:none}
 #joy i{position:absolute;left:35px;top:35px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25)}
+/* ---------- simple layout for every screen ---------- */
+:root{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--tb:clamp(54px,15vmin,74px)}
+.screen{justify-content:safe center;touch-action:pan-y;padding:calc(18px + var(--st)) calc(18px + var(--sr)) calc(18px + var(--sb)) calc(18px + var(--sl))}
+.screen button{min-height:46px}
+#start{background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.82))}
+.menu{width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px;margin:auto}
+.menu h1{font-size:clamp(46px,13vmin,92px)}.menu h2{margin:8px 0 0}
+.mb{display:flex;flex-direction:column;gap:10px}.mb p{margin:0 auto}
+#go{font-size:24px;min-height:62px;width:100%}#cont{width:100%;font-size:17px;background:#1b1b1b;border-color:#555}
+.menu .difs{margin:0;flex-wrap:wrap;justify-content:center;gap:6px}
+.menu .seg{display:grid;grid-template-columns:repeat(6,1fr)}.seg .dif{grid-column:span 2;padding:8px 2px;font-size:14px}.seg .dif:nth-child(n+4){grid-column:span 3}
+#difn{font-size:14px;color:#cbbf9f;min-height:1.5em}.menu .gfx{flex:1;font-size:13px}.menu .mod{min-height:44px;font-size:12px;flex:1 1 30%}
+.menu .more{margin:0;width:100%;max-width:none}.menu .more summary{font-size:15px;padding:11px;border:1px solid #3a3a3a;border-radius:4px;background:rgba(0,0,0,.4);margin:0;min-height:44px}.menu .more[open] summary{margin-bottom:10px}
+.menu .more p{font-size:14px;margin-bottom:8px}.menu .more p b{color:#e6c27a;font-weight:400}.menu .keys{justify-content:center;font-size:14px;margin:0}
+.keys.tc{display:none}body.touch .keys.tc{display:grid}body.touch .keys.kb{display:none}
+.warn{font-size:12px;opacity:.6!important}
+body.panel #hud,body.panel #obj,body.panel #dot,body.panel #ctr,body.panel #mini,body.panel #touch,body.panel #prompt,body.panel #msg,body.panel #snd,body.menu #hud,body.menu #obj,body.menu #dot,body.menu #ctr,body.menu #mini,body.menu #touch,body.menu #goal{visibility:hidden}
+#cutfade{background:#000;opacity:0;z-index:13}#cred{z-index:40}
+#skip{right:calc(14px + var(--sr));bottom:calc(10px + var(--sb));min-height:44px;padding:8px 16px;font-size:14px;color:#ccc;background:rgba(0,0,0,.5);border-color:#555;z-index:16}
+body.cine #touch{display:none!important}#sub{bottom:calc(3.5vh + var(--sb));left:12%;right:12%}
+#hud{padding:calc(10px + var(--st)) calc(12px + var(--sr)) 0 calc(12px + var(--sl));align-items:flex-start}
+#hud .box{background:rgba(0,0,0,.3);border:0;padding:7px 10px}#clk{display:none}
+.bar{width:clamp(84px,16vw,150px)}
+#mini{left:calc(12px + var(--sl));bottom:calc(12px + var(--sb))}
+#touch .tb{width:var(--tb);height:var(--tb);right:auto;bottom:auto;font-size:12px;background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.35)}
+#touch{--g:8px;--e:calc(12px + var(--sr));--b:calc(12px + var(--sb))}
+#touch #bUse{right:var(--e);bottom:var(--b);width:calc(var(--tb)*1.25);height:calc(var(--tb)*1.25);background:rgba(110,20,20,.5);font-size:15px}
+#touch #bThrow{right:calc(var(--e) + var(--tb)*1.25 + var(--g));bottom:var(--b)}
+#touch #bBreath{right:calc(var(--e) + var(--tb)*1.25 + var(--g));bottom:calc(var(--b) + var(--tb) + var(--g))}
+#touch #bSneak{right:var(--e);bottom:calc(var(--b) + var(--tb)*1.25 + var(--g))}
+#touch #bRun{right:var(--e);bottom:calc(var(--b) + var(--tb)*2.25 + var(--g)*2)}
+#touch #bBag,#touch #bPause,#touch #bSwap,#touch #bBox{width:46px;height:46px;border-radius:10px;font-size:11px;top:calc(var(--st) + 56px)}
+#touch #bPause{left:calc(12px + var(--sl))}#touch #bBag{left:calc(66px + var(--sl))}#touch #bSwap{left:calc(120px + var(--sl))}#touch #bBox{left:calc(174px + var(--sl))}
+#touch #bSwap,#touch #bBox{display:none}body.hasgun #touch #bSwap,body.hasbox #touch #bBox{display:flex}
+#istrip{position:absolute;left:calc(12px + var(--sl));top:calc(var(--st) + 110px);display:flex;flex-wrap:wrap;max-width:44vw;gap:6px;pointer-events:auto}
+body.touch #mini{width:104px;height:104px;left:auto;right:calc(12px + var(--sr));bottom:auto;top:calc(var(--st) + 74px)}
+body.touch #msg{bottom:auto;top:30%;left:12%;right:12%}
+#inv .wrap{margin:0 auto}#invclose{position:sticky;bottom:0}
+#obj{max-width:40vw}@media(min-width:641px){#hud .box:first-child{max-width:27vw}}body.touch #hand{display:none}
+@media(max-width:640px){#obj{top:calc(var(--st) + 150px);max-width:84vw;font-size:13px}body.touch #obj{top:auto;bottom:calc(var(--sb) + 262px);max-width:62vw;left:12px;transform:none;text-align:left}#hud{font-size:14px}#hand{font-size:12px;max-width:52vw}#msg{font-size:17px}#goal{font-size:19px;width:86vw}#down{font-size:20px;padding:0 16px}#inv .wrap{gap:0}}
+@media(max-height:560px) and (min-width:641px){.menu{max-width:880px;flex-direction:row;align-items:center;gap:28px}.mt,.mb{flex:1}.mb{gap:7px}#go{min-height:52px;font-size:21px}.menu h1{font-size:clamp(44px,15vh,74px)}#difn,.warn{font-size:12px}body.touch #obj{max-width:40vw;font-size:12px}:root{--tb:clamp(50px,15.5vh,66px)}}
+@media(prefers-reduced-motion:reduce){#grain{animation:none}}
 </style>
 </head>
 <body>
@@ -105,50 +147,27 @@ body.bigt #msg,body.bigt #obj,body.bigt #capt,body.bigt #ptxt,body.bigt #goal,bo
   <div class="box"><div class="lbl" id="nlbl">YOUR NOISE</div><div class="bar"><i id="noise"></i></div><div id="oilw" style="display:none"><div class="lbl">OIL</div><div class="bar"><i id="oil" style="background:#d9a33a;width:100%"></i></div></div><div id="stamw" style="display:none"><div class="lbl">STAMINA</div><div class="bar" style="margin-bottom:0"><i id="stam"></i></div></div></div>
 </div>
 <div id="prompt"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
-<canvas id="mini" width="150" height="150"></canvas><div id="snd"><i></i></div><div id="obj"></div><div id="goal"></div><div id="capt"></div><div id="fade" class="fx"></div><div id="lbT"></div><div id="lbB"></div><div id="sub"></div><div id="skip">SPACE to skip</div>
+<canvas id="mini" width="150" height="150"></canvas><div id="snd"><i></i></div><div id="obj"></div><div id="goal"></div><div id="capt"></div><div id="fade" class="fx"></div><div id="lbT"></div><div id="lbB"></div><div id="sub"></div><button id="skip">SKIP ›</button><div id="cutfade" class="fx"></div>
 <div id="pad" class="screen" style="display:none"><h2 style="margin:0 0 8px">ARMY FIELD RADIO — AUTH CODE</h2><div id="padd" style="font-size:44px;letter-spacing:8px;color:#9f9;background:#0a140a;padding:10px 26px;border:1px solid #3a5;margin-bottom:14px">_ _ _ _</div><div id="padk" style="display:grid;grid-template-columns:repeat(3,70px);gap:8px"></div><p style="font-size:12px;opacity:.6;margin-top:12px">Type the 4 digits · Enter to send · Esc to step away</p></div><div id="face" class="fx"></div><div id="msg"></div><div id="down"></div>
-<div id="stick" style="display:none;position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #cbb;border-radius:50%;pointer-events:none;z-index:9;opacity:.2"></div><div style="position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(220,210,200,.35);pointer-events:none;z-index:9" id="ctr"></div><div id="touch"><div id="joy"><i></i></div><div class="tb" id="bRun">RUN</div><div class="tb" id="bSneak">SNEAK</div><div class="tb" id="bThrow">THROW</div><div class="tb" id="bUse">USE</div><div class="tb" id="bSwap">SWAP</div><div class="tb" id="bBag">BAG</div><div class="tb" id="bBox" style="right:170px;bottom:22px">BOX</div></div>
+<div id="stick" style="display:none;position:fixed;width:26px;height:26px;margin:-13px 0 0 -13px;border:2px solid #cbb;border-radius:50%;pointer-events:none;z-index:9;opacity:.2"></div><div style="position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(220,210,200,.35);pointer-events:none;z-index:9" id="ctr"></div><div id="touch"><div id="joy"><i></i></div><div class="tb" id="bRun">RUN</div><div class="tb" id="bSneak">SNEAK</div><div class="tb" id="bThrow">THROW</div><div class="tb" id="bUse">USE</div><div class="tb" id="bSwap">SWAP</div><div class="tb" id="bBag">BAG</div><div class="tb" id="bBox">BOX</div></div>
 <div id="intro"><div>11:42 PM</div><div>HOLLOW REST CEMETERY</div><div>“Whatever you hear tonight, do not answer it.”</div><div>The gate is chained behind you.</div></div>
 <div id="tear"><div id="tl"></div><div id="tr"></div></div>
 
-<div id="start" class="screen">
-  <h1>THE CRAWLER</h1>
-  <h2>It cannot see you. It can hear everything.</h2>
-  <p>You are locked in Hollow Rest Cemetery with something that crawls. <b style="color:#e6c27a">It is blind — it hunts by sound.</b> Start by finding the <b style="color:#e6c27a">map</b> on the path, then <b style="color:#e6c27a">turn on the generators</b> to power the gate. The game will show you one goal at a time. If it catches you, you wake up again — you get five nights.</p>
-  <div class="keys">
-    <b>Mouse</b><span>Look (click the game once to capture the mouse)</span>
-    <b>W A S D</b><span>Move</span>
-    <b>C</b><span>Sneak — silent</span>
-    <b>Shift</b><span>Run — LOUD</span>
-    <b>E</b><span>Pick up / use</span>
-    <b>T</b><span>Throw a stone (it goes to the sound, not you)</span>
-    <b>Space</b><span>Hold your breath · mash when grabbed</span>
-    <b>Tab</b><span>Bag, map and every other control</span>
-  </div>
-  <details class="more"><summary>More controls</summary><div class="keys">
-    <b>Click</b><span>Throw / fire the shotgun</span>
-    <b>F</b><span>Hold the lantern up — see farther, but you can't run</span>
-    <b>1 / 2 / 3 / 4</b><span>Stones / shotgun / music box / bear trap</span>
-    <b>5</b><span>Drink an energy drink (30s endless stamina)</span>
-    <b>6 / 7</b><span>Flare gun / salt circle</span>
-    <b>G</b><span>Throw a glass bottle — a big crash far away</span>
-    
-    
-    
-    
-    <b>R</b><span>Quick turn around (careful…)</span>
-    
-    
-    <b>8 / 9 / 0</b><span>Flash camera / holy water / night-vision</span>
-    <b>H</b><span>Ask the dead to point the way (once per night)</span>
-    <b>P</b><span>Hide the HUD (photo mode)</span>
-    <b>Esc</b><span>Pause / free the mouse</span>
-  </div></details>
-  <div class="difs"><button class="dif" data-d="0">EASY</button><button class="dif sel" data-d="1">NORMAL</button><button class="dif" data-d="2">NIGHTMARE</button><button class="dif" data-d="3">PRACTICE (no crawler)</button><button class="dif" data-d="4" style="border-color:#4a7aa8">TUTORIAL (learn to play)</button></div>
-  <div class="difs mods" style="margin-top:-8px"><span style="font-size:12px;color:#998;letter-spacing:2px;align-self:center">MODIFIERS:</span><button class="mod" data-m="blood">BLOOD MOON</button><button class="mod" data-m="winter">WINTER</button><button class="mod" data-m="dark">NO LANTERN</button><button class="mod" data-m="one">ONE LIFE</button><button class="mod" data-m="halloween">HALLOWEEN</button><button class="mod" data-m="hardcore">HARDCORE (no HUD)</button><button class="mod" data-m="endless">ENDLESS</button><button class="mod" data-m="daily">DAILY CHALLENGE</button></div>
-  <div class="difs" style="margin-top:-8px"><button class="dif gfx sel" data-g="1" style="font-size:12px">GRAPHICS: HIGH</button><button class="dif gfx" data-g="0" style="font-size:12px">GRAPHICS: LOW (if it lags)</button></div>
-  <p style="font-size:12px;opacity:.6">Headphones recommended. Contains a loud jumpscare.</p>
-  <button id="go" class="loading">ENTER THE GRAVEYARD</button><style>#go.loading{pointer-events:none;opacity:.55;animation:none!important}#go.loading::after{content:"  — loading…";font-size:.8em;opacity:.8}</style><button id="cont" style="display:none;margin-top:10px;font-size:15px;background:#1b1b1b;border-color:#555">CONTINUE SAVED GAME</button>
+<div id="start" class="screen"><div class="menu">
+  <div class="mt"><h1>THE CRAWLER</h1><h2>It cannot see you. It can hear everything.</h2></div>
+  <div class="mb">
+    <button id="go" class="loading">PLAY</button>
+    <button id="cont" style="display:none">CONTINUE</button>
+    <div class="difs seg"><button class="dif" data-d="0">EASY</button><button class="dif sel" data-d="1">NORMAL</button><button class="dif" data-d="2">NIGHTMARE</button><button class="dif" data-d="4">TUTORIAL</button><button class="dif" data-d="3">EXPLORE</button></div>
+    <p id="difn">The real game.</p>
+    <details class="more"><summary>How to play</summary><p>Find the <b>map</b>, turn on the <b>generators</b>, open the gate. Stay quiet. If it catches you, you wake up again. You get five nights.</p>
+      <div class="keys kb"><b>W A S D</b><span>Move</span><b>Mouse</b><span>Look</span><b>C</b><span>Sneak (silent)</span><b>Shift</b><span>Run (LOUD)</span><b>E</b><span>Pick up / use</span><b>T</b><span>Throw a stone to distract it</span><b>Space</b><span>Hold your breath / break free</span><b>F</b><span>Raise the lantern</span><b>Tab</b><span>Bag, map, settings, all controls</span></div>
+      <div class="keys tc"><b>Left thumb</b><span>Move</span><b>Right thumb</b><span>Look</span><b>SNEAK</b><span>Silent</span><b>RUN</b><span>LOUD</span><b>USE</b><span>Pick up / break free</span><b>THROW</b><span>Throw a stone to distract it</span><b>BREATH</b><span>Hold it when it is close</span><b>BAG</b><span>Map and settings</span></div></details>
+    <details class="more"><summary>Options</summary>
+      <div class="difs"><button class="dif gfx sel" data-g="1">HIGH GRAPHICS</button><button class="dif gfx" data-g="0">LOW (faster)</button></div>
+      <div class="difs mods"><button class="mod" data-m="blood">BLOOD MOON</button><button class="mod" data-m="winter">WINTER</button><button class="mod" data-m="dark">NO LANTERN</button><button class="mod" data-m="one">ONE LIFE</button><button class="mod" data-m="halloween">HALLOWEEN</button><button class="mod" data-m="hardcore">NO HUD</button><button class="mod" data-m="endless">ENDLESS</button><button class="mod" data-m="daily">DAILY</button></div></details>
+    <p class="warn">Loud jump scares and flashing. Best with headphones.</p>
+  </div></div>
 </div>
 <div id="inv" class="screen"><div class="wrap">
   <div><h3>CARRYING</h3><ul id="items"></ul><h3>WAYS OUT</h3><ul id="outs"></ul><h3>WAYS TO KILL IT</h3><ul id="kills"></ul><h3>CONTROLS</h3><div class="keys" style="font-size:12px;margin:0">
@@ -163,18 +182,19 @@ body.bigt #msg,body.bigt #obj,body.bigt #capt,body.bigt #ptxt,body.bigt #goal,bo
     <b>1 / 2 / 3 / 4</b><span>Stones / shotgun / music box / bear trap</span>
     <b>H</b><span>Ask the dead to point the way (once per night)</span>
     <b>Tab</b><span>Bag, objectives, story pages and these controls</span>
-  </div><h3>THE STORY SO FAR</h3><ul id="lore" style="columns:2;font-size:14px"></ul><h3>STATS</h3><ul id="stats" style="columns:2;font-size:14px"></ul><ul id="ach" style="display:none"></ul><h3>SETTINGS</h3><label>Mouse speed <input type="range" id="sens" min="0.4" max="2.5" step="0.1" value="1"></label><label>Volume <input type="range" id="vol" min="0" max="1.5" step="0.05" value="0.9"></label><label><input type="checkbox" id="captc"> Show captions for its sounds (with direction)</label><label>Jumpscares <input type="range" id="scarer" min="0.3" max="2" step="0.1" value="1"> <span id="scarev" style="font-size:12px;color:#998">normal</span></label><label><input type="checkbox" id="bigt"> Bigger text</label><label>Field of view <input type="range" id="o_fov" min="60" max="100" step="1" value="75"> <span id="o_fovv" style="font-size:12px;color:#998">75</span></label><label><input type="checkbox" id="o_invy"> Invert mouse up/down</label><label><input type="checkbox" id="o_bob" checked> Head bobbing</label><label><input type="checkbox" id="o_cross" checked> Show the centre dot</label><label><input type="checkbox" id="o_timer"> Speedrun timer</label><label><input type="checkbox" id="o_assist"> Assist mode (it hears you a little less)</label><label>Lantern colour <select id="lampc" style="background:#111;color:#ddd;border:1px solid #444;padding:3px"></select> <span style="font-size:12px;color:#998">(more unlock with achievements)</span></label><button id="resetrec" style="font-size:12px;padding:6px 12px;background:#1b1b1b;border-color:#444;margin:6px 0">RESET RECORDS</button><br><button id="invclose">CLOSE (TAB)</button> <button id="restart" style="font-size:14px;padding:8px 16px;background:#1b1b1b;border-color:#444">RESTART</button></div>
+  </div><h3>THE STORY SO FAR</h3><ul id="lore" style="columns:2;font-size:14px"></ul><h3>STATS</h3><ul id="stats" style="columns:2;font-size:14px"></ul><ul id="ach" style="display:none"></ul><h3>SETTINGS</h3><label>Mouse speed <input type="range" id="sens" min="0.4" max="2.5" step="0.1" value="1"></label><label>Volume <input type="range" id="vol" min="0" max="1.5" step="0.05" value="0.9"></label><label><input type="checkbox" id="captc"> Show captions for its sounds (with direction)</label><label>Jumpscares <input type="range" id="scarer" min="0.3" max="2" step="0.1" value="1"> <span id="scarev" style="font-size:12px;color:#998">normal</span></label><label><input type="checkbox" id="bigt"> Bigger text</label><label>Field of view <input type="range" id="o_fov" min="60" max="100" step="1" value="75"> <span id="o_fovv" style="font-size:12px;color:#998">75</span></label><label><input type="checkbox" id="o_invy"> Invert mouse up/down</label><label><input type="checkbox" id="o_bob" checked> Head bobbing</label><label><input type="checkbox" id="o_cross" checked> Show the centre dot</label><label><input type="checkbox" id="o_timer"> Speedrun timer</label><label><input type="checkbox" id="o_assist"> Assist mode (it hears you a little less)</label><label>Lantern colour <select id="lampc" style="background:#111;color:#ddd;border:1px solid #444;padding:3px"></select> <span style="font-size:12px;color:#998">(more unlock with achievements)</span></label><button id="resetrec" style="font-size:12px;padding:6px 12px;background:#1b1b1b;border-color:#444;margin:6px 0">RESET RECORDS</button><br><button id="invclose">CLOSE</button> <button id="restart" style="font-size:14px;padding:8px 16px;background:#1b1b1b;border-color:#444">RESTART</button></div>
   <div><h3>MAP</h3><canvas id="mapc" width="300" height="300" style="max-width:100%;border:1px solid #333"></canvas><h3>TORN PAGES</h3><div id="pages"></div></div>
 </div></div>
 <div id="pause" class="screen"><h1 style="font-size:60px">PAUSED</h1><h2>It is still listening.</h2><button id="resume">CONTINUE</button><p style="opacity:.6;margin-top:10px">or press Esc</p></div>
 <div id="dead" class="screen" style="background:#070000"><h1 id="deadh">TORN IN HALF</h1><h2 id="deadsub">It heard you.</h2><canvas id="rep" width="340" height="340" style="display:none;border:1px solid #3a0a0a;margin:6px auto;max-width:70vw;max-height:38vh"></canvas><div id="replbl" style="color:#c99;font-size:15px;margin-bottom:10px;max-width:80vw;text-align:center"></div><button id="retry">TRY AGAIN</button></div>
 <div id="win" class="screen"><h1 id="winh" style="color:#c9b98a;text-shadow:0 0 30px #553">YOU ESCAPED</h1><h2 id="winsub"></h2><p id="winstat"></p><button id="again">PLAY AGAIN</button> <button id="credb" style="background:#1b1b1b;border-color:#444">CREDITS</button></div>
-<div id="cred"><div class="roll"><h1>THE CRAWLER</h1><p>a graveyard escape</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>THE CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
+<div id="cred"><div class="roll"><h1>THE CRAWLER</h1><p>a graveyard escape</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>HUMAN BASE MODEL<br>MakeHuman (CC0)</p><p>THE CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
 <div id="err" class="screen"><h2>This game needs WebGL and could not start in this browser.</h2></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/fflate.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/FBXLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/utils/SkeletonUtils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>

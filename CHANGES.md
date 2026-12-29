@@ -1,0 +1,35 @@
+# What changed
+
+## Bugs fixed
+- The crawler could vanish forever in the middle of a night (its position broke when the village phone rang).
+- Echo and distortion sounds never worked. They do now.
+- About 21 failed downloads every time the game loaded.
+- The "Field of view" and "Show captions" settings did nothing.
+- Menu buttons went off the screen on phones, and text overlapped during play.
+
+## New Blender models (scripts in `tools/blender`)
+- The crawler: starved body, bark skin, needle teeth in three rows, bulging eyes.
+- Voss, you (the watchman) and Old Tom: real faces, beards, hair, coats, boots and hands. They blink, breathe, talk and look scared.
+- Your own hand now holds the lantern.
+- If a model cannot load, the old one is used.
+
+## Animation
+- Crawler: leans into turns, its shoulders sink with each step, its head and jaw spring and lag, and it chatters its teeth when it listens.
+- People: knees and elbows bend, hips and shoulders turn as they walk, and they shift their weight when standing.
+
+## Scares
+- A "director" builds tension, sometimes cuts all background sound, then hits you, or does nothing. No fixed timer.
+- New scares: it drops from above upside down, the lantern dies and it is there when the light returns, and something crouched on the path turns its head.
+- Opening doors, grabbing items, closing your bag or spinning round can set one off.
+- New full-screen face. The Jumpscares slider still works.
+
+## Cutscenes
+- New six-shot opening, a wake-up scene between nights and a new chase shot in the gate ending.
+- Fades, camera movement and lighting in every cutscene. SPACE or the SKIP button skips.
+
+## Interface
+- One big PLAY button. Everything else is under "How to play" and "Options".
+- Layouts for phone (both ways round), tablet and computer. Bigger touch buttons.
+- Cleaner display while playing, and hints say USE / BAG on touch screens.
+
+Human base mesh, expressions and eyes: MakeHuman (CC0).
