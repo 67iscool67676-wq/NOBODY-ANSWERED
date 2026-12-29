@@ -1,5 +1,12 @@
 # What changed
 
+## 3D house, safe rooms and placed scares
+- 16 new models made in Blender (tools/blender/house_models.py): carved doors with screaming faces, walls with faces pushing out, bookcases, door frames, bed, fireplace, wardrobe, doll, chandelier, candles, clock, chair, mirror, bath and stag head. Only nearby ones are drawn in detail, so it stays fast.
+- Two safe rooms with candles and a ring of salt. The monster cannot enter while the candles burn (about 80 seconds). They grow back after you leave, and you wake up in the last one you used.
+- Five wardrobes to hide in. Sometimes one is already taken.
+- Scares that belong to a place: portraits you stare at, the bathroom mirror, a hand under the bed, a doll that follows you when you look away, lights going out towards you, something crossing the hallway. They share one timer, and often nothing happens.
+- Fixed: the monster could vanish for good (divide by zero), a wardrobe or item could hide the coin prompt, and it could catch you a second after waking up.
+
 ## The House (new main map)
 - An old family house: wallpaper, wood panels, doors, bookshelves, windows, rugs, furniture and stairs that go nowhere.
 - Every 36 to 58 seconds the bell rings, the lights go red and about 36 walls move. Every spot you could reach stays reachable.
