@@ -1,5 +1,13 @@
 # What changed
 
+## Things to find, not coins
+- No more breaking glass and no more coins in the house. Search the rooms for six things: a music box, a doll, a family photograph, a pocket watch, an eye in a jar, and a watchman's badge behind the wooden door. Then ring the bell.
+- Each one is a Blender model on a small stand that glows a little (`tools/blender/item_models.py`). They appear around the bell as you find them.
+- The monster now screams when it starts hunting you (at most once every 16 seconds).
+- Louder opening voice and background. The voice waits until it has loaded instead of being skipped.
+- "No sound?" button in the opening and on the pause screen, and the N key: makes a new connection to the speakers, three ways.
+- The game rebuilds its sound by itself if the output goes silent or stops.
+
 ## House detail
 - Every wall, door and picture in view is the real 3D model, up to 12, 18 or 24 metres on FASTEST, LOW and HIGH. Before, they turned flat after 4 to 9 metres.
 - Things behind walls, behind you, or outside in the graveyard are no longer drawn.
