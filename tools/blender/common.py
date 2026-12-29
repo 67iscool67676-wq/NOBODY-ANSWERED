@@ -85,11 +85,13 @@ def mesh_obj(name, V, F, uvs=None, uv2=None, mats=None, mat_idx=None):
     me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.update(); return ob
 def only(ob):
     bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob
-def mat(name, col=None, nor=None, rough=.7, color=(.8, .8, .8, 1)):
+def mat(name, col=None, nor=None, rough=.7, color=(.8, .8, .8, 1), rgh=None):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED')
     b.inputs['Roughness'].default_value = rough; b.inputs['Base Color'].default_value = color
     if col:
         t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(col); nt.links.new(t.outputs['Color'], b.inputs['Base Color'])
+    if rgh:
+        t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(rgh); t.image.colorspace_settings.name = 'Non-Color'; sp = nt.nodes.new('ShaderNodeSeparateColor'); nt.links.new(t.outputs['Color'], sp.inputs[0]); nt.links.new(sp.outputs['Green'], b.inputs['Roughness'])
     if nor:
         t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(nor); t.image.colorspace_settings.name = 'Non-Color'
         n = nt.nodes.new('ShaderNodeNormalMap'); nt.links.new(t.outputs['Color'], n.inputs['Color']); nt.links.new(n.outputs['Normal'], b.inputs['Normal'])

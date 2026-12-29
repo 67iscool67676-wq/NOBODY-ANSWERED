@@ -38,3 +38,6 @@ Eleven cells are full. The twelfth has your name on it: THE NIGHT WATCHMAN, 1821
 
 ## Safe rooms, the doll and the front door
 The salt rings are Margaret's. Salt and candles are the only thing the house still obeys, because she laid them while it was still her home. The doll belonged to the nursery and only moves when nobody watches. The front door is nailed shut from the outside on the first night: someone in the town knew you were in there.
+
+## Grandpa
+Grandpa bought the house cheap, the winter after the Voss family disappeared. Nobody in town would tell him why. He took six silver coins out of the bell, and that woke the house. He learned to live with it: candles, a ring of salt, and never answering a knock at night. The front hall and the cellar are the only rooms that stay where they are. He leaves you the house and asks you to put the coins back.

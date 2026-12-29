@@ -1,5 +1,24 @@
 # What changed
 
+## Grandpa's house: everything is a 3D model
+- New monster, sculpted again from reference pictures (own design): black-brown skin, horns swept back, hunched shoulders, black eyes with a pinprick of light, a torn lip and a grin of locking teeth. Wet mouth, blood on its jaw and hands, neck tendons, thick knuckles, worn claws.
+- 31 house models made in Blender. New: the mansion outside, piano, lamps, coat stand, side table with dead flowers, dining table and chairs, crib, night table, boiler, shelves of jars, moving boxes, the bell altar, the shadow man, the thing that peeks round doors, a hanging coat.
+- Portraits are painted over the game's own people. Furniture has soft shadows under it.
+- Opening scene: you inherit the house from your grandpa, and he explains the rules.
+- Rooms have doors. They shut behind you, and when you leave, the room may change or stay the same. The front hall and the cellar never change.
+- The house creaks and grinds before it moves. In a chase it can shut your escape route or open a doorway behind you.
+- Holes in the walls that only the monster fits through. It freezes when the house moves, then lunges.
+
+## You only hear it coming
+- Removed the red screen edge, the red dot, the background drone, the warning heartbeat and the "it is close" message.
+- The warning is the monster itself: hands, claws, dry joints and breathing, from its direction, louder as it gets closer and dull through walls.
+- 97 real recordings (CC0, listed in tools/SOUNDS.md).
+- Captions for its sounds are still an option in the bag for players who cannot hear.
+
+## Speed
+- After each death you get more time before it hunts again.
+- Recordings, zombies and graveyard models load only when needed. Rooms are prepared while the menu is open.
+
 ## 3D house, safe rooms and placed scares
 - 16 new models made in Blender (tools/blender/house_models.py): carved doors with screaming faces, walls with faces pushing out, bookcases, door frames, bed, fireplace, wardrobe, doll, chandelier, candles, clock, chair, mirror, bath and stag head. Only nearby ones are drawn in detail, so it stays fast.
 - Two safe rooms with candles and a ring of salt. The monster cannot enter while the candles burn (about 80 seconds). They grow back after you leave, and you wake up in the last one you used.

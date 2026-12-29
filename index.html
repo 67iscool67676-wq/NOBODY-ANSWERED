@@ -167,6 +167,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
 @media(prefers-reduced-motion:reduce){#grain{animation:none}.screen,.screen *,#pgfly.go{animation:none!important}}
 .lowfx #grain{display:none}
 .seg .dif.mpb{grid-column:span 3}#hsil,body.ghm #hold3{display:none}body.ghm #hsil{display:block;color:#cfe4ff}
+/* NOWARN */#danger,#hurt,#snd{display:none!important}
 </style>
 </head>
 <body>
@@ -190,8 +191,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
     <button id="cont" style="display:none">CONTINUE</button>
     <div class="difs seg"><button class="dif" data-d="0">EASY</button><button class="dif sel" data-d="1">NORMAL</button><button class="dif" data-d="2">NIGHTMARE</button><button class="dif" data-d="4">TUTORIAL</button><button class="dif" data-d="3">EXPLORE</button></div>
     <p id="difn">The real game.</p>
-    <div class="difs seg"><button class="dif mpb sel" data-mp="house" type="button">THE HOUSE</button><button class="dif mpb" data-mp="yard" type="button">THE GRAVEYARD</button></div>
-    <p id="mapn">An old family house. The walls move, the rooms change, and the dead stand behind the glass.</p>
+    <p id="mapn">Your grandpa left you his house. The rooms move, the walls listen, and something crawls.</p>
     <details class="more"><summary>Hear the story</summary><p>What everyone in town will tell you. The rest is hidden in the graveyard.</p><audio id="lorea" controls preload="none" src="voice/story.mp3" style="width:100%;max-width:420px;height:44px"></audio></details>
     <details class="more"><summary>How to play</summary><p><b>The House:</b> find <b>six silver coins</b> and ring the bell in the middle. The bell also warns you when the walls will move. Raise the lantern to see who is behind the glass.</p><p><b>The Graveyard:</b> find the <b>map</b>, turn on the <b>generators</b>, open the gate. Stay quiet. If it catches you, you wake up again. You get five nights.</p>
       <div class="keys kb"><b>W A S D</b><span>Move</span><b>Mouse</b><span>Look</span><b>C</b><span>Sneak (silent)</span><b>Shift</b><span>Run (LOUD)</span><b>E</b><span>Pick up / use</span><b>T</b><span>Throw a stone to distract it</span><b>Space</b><span>Hold your breath / break free</span><b>F</b><span>Raise the lantern</span><b>Tab</b><span>Bag, map, settings, all controls</span></div>
