@@ -43,7 +43,14 @@
 - Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
 - Voss now speaks during the boss fight, and the letters are read aloud.
 
+## New monster
+- Resculpted from scratch: a long human skull face, sunken black eyes with pinpoint pupils, long wet hair and a jaw that hangs far too low.
+- New starved body: shoulder blades that stick out, open ribs, hanging insides, thin limbs and longer clawed fingers.
+- It scuttles in bursts, then stops dead with its neck bent wrong and slowly turns its face to you. Its elbows and knees point up like a spider's.
+- In the close-up scares its jaw snaps open, its head shakes and both hands reach for you.
+
 ## Sound
+- Clicking TEST SOUND a second time switches to a different way of playing sound, and the game remembers the choice.
 - TEST SOUND button on the menu says whether the game, the browser or the computer is blocking sound.
 - The game restarts its sound if it ever breaks, and shows a message if the browser has turned it off.
 - Voices and effects are clearer on small laptop speakers.

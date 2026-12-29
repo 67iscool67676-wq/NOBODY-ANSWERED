@@ -860,16 +860,19 @@ function audioUnlock(){try{if(navigator.audioSession)navigator.audioSession.type
 let SHN=0;function sndHint(){if((SHN=(SHN+1)%40))return;try{let el=document.getElementById('sndhint');const bad=mode==='play'&&actx&&actx.state!=='running';const zero=mode==='play'&&VOL<.03;if(!el){el=document.createElement('div');el.id='sndhint';el.style.cssText='position:fixed;right:14px;bottom:14px;z-index:30;color:#e8dcc0;font:14px Georgia;background:rgba(0,0,0,.6);padding:6px 12px;border:1px solid #6a5a40;border-radius:4px;pointer-events:none;display:none';document.body.appendChild(el);}el.textContent=zero?'Sound is off — turn Volume up in the TAB menu':'No sound? Click or press any key';el.style.display=(bad||zero)?'block':'none';}catch(e){}}
 // Sound check: the game listens to its own output, restarts broken sound and tells the player when the browser is blocking it.
 const SND={an:null,t:0,bar:null,buf:new Float32Array(2048),bad:0};
+SND.alt=false;try{SND.alt=localStorage.getItem('crawler_snd')==='1';}catch(e){}
+function sndRoute(){if(!SND.out||!actx)return;SND.out.disconnect();if(SND.an)SND.out.connect(SND.an);if(SND.el){SND.el.pause();SND.el.srcObject=null;SND.el=null;}SND.ms=null;
+ if(!SND.alt){SND.out.connect(actx.destination);return;}SND.ms=actx.createMediaStreamDestination();SND.out.connect(SND.ms);const el=new Audio();el.srcObject=SND.ms.stream;el.volume=1;SND.el=el;el.play().catch(()=>{SND.alt=false;sndRoute();});}
 function sndPeak(){if(!SND.an)return 0;SND.an.getFloatTimeDomainData(SND.buf);let m=0;for(const v of SND.buf){if(!isFinite(v))return NaN;m=Math.max(m,Math.abs(v));}return m;}
 function sndWatch(){const n=performance.now();if(n-SND.t<1000||!actx)return;SND.t=n;
  if(Number.isNaN(sndPeak())&&SND.bad<3){SND.bad++;console.warn('sound restarted');const old=actx;actx=null;try{old.close();}catch(e){}initAudio();}
  const off=mode==='play'&&actx&&actx.state!=='running';if(off&&!SND.bar){SND.bar=document.createElement('div');SND.bar.textContent='🔇 Sound is off. Click here to turn it on.';SND.bar.style.cssText='position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:50;background:#6e0d0d;color:#fff;font:16px Georgia;padding:10px 18px;border-radius:6px;cursor:pointer';SND.bar.onclick=()=>initAudio();document.body.appendChild(SND.bar);}else if(!off&&SND.bar){SND.bar.remove();SND.bar=null;}}
-function sndTest(){const o=$('sndr');initAudio();o.textContent='Playing…';if(VOL<.4){VOL=.9;const v=$('vol');if(v)v.value=.9;if(master)master.gain.value=VOL;try{localStorage.setItem('crawler_vol',VOL);}catch(e){}}
+function sndTest(){const o=$('sndr');initAudio();SND.n=(SND.n||0)+1;if(SND.n>1){SND.alt=!SND.alt;sndRoute();try{localStorage.setItem('crawler_snd',SND.alt?'1':'0');}catch(e){}}const way='Way '+(SND.alt?2:1)+' of 2. ';o.textContent='Playing…';if(VOL<.4){VOL=.9;const v=$('vol');if(v)v.value=.9;if(master)master.gain.value=VOL;try{localStorage.setItem('crawler_vol',VOL);}catch(e){}}
  let pk=0;setTimeout(()=>{try{for(let i=0;i<3;i++)tone({f:[440,554,659][i],g:.35,dur:.5,at:i*.3});}catch(e){}mvPlay('I can see you.')||setTimeout(()=>mvPlay('I can see you.'),1100);},250);const iv=setInterval(()=>{const p=sndPeak();if(p>pk)pk=p;},40);
- setTimeout(()=>{clearInterval(iv);o.textContent=!actx||actx.state!=='running'?'Your browser is blocking the sound. Click TEST SOUND again.':pk>.02?'The game IS playing sound: 3 beeps and a voice. If you heard nothing, your computer is muting it. Turn up the volume, right-click this browser tab and choose “Unmute site”, and check that sound is not going to headphones or Bluetooth.':'The game could not make sound here. Reload the page and try again.';},3600);}
+ setTimeout(()=>{clearInterval(iv);o.textContent=way+(!actx||actx.state!=='running'?'Your browser is blocking the sound. Click TEST SOUND again.':pk>.02?'The game IS playing sound: 3 beeps and a voice. Heard nothing? Click TEST SOUND again and it will try the other way. If both are silent, your computer is muting it: turn up the volume, right-click this browser tab and choose “Unmute site”, and check that sound is not going to headphones or Bluetooth.':'The game could not make sound here. Reload the page and try again.');},3600);}
 function initAudio(){if(actx){if(actx.state!=='running'&&actx.state!=='closed'){try{actx.resume();}catch(e){}}return;}audioUnlock();
  try{const AC=window.AudioContext||window.webkitAudioContext;actx=new AC();setTimeout(()=>{try{mvPreload();}catch(e){}},300);}catch(e){actx=null;return;}
- master=actx.createGain();master.gain.value=VOL;wet=actx.createGain();AMB=actx.createGain();AMB.connect(master);try{const cp=actx.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=14;cp.ratio.value=3.5;cp.attack.value=.004;cp.release.value=.18;const lim=actx.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=42;const pk=actx.createBiquadFilter();pk.type='peaking';pk.frequency.value=1900;pk.Q.value=.6;pk.gain.value=4.5;master.connect(hp);hp.connect(pk);pk.connect(cp);cp.connect(lim);SND.an=actx.createAnalyser();SND.an.fftSize=2048;lim.connect(SND.an);try{mkVerb(cp);}catch(e){}lim.connect(actx.destination);}catch(e){master.connect(actx.destination);}
+ master=actx.createGain();master.gain.value=VOL;wet=actx.createGain();AMB=actx.createGain();AMB.connect(master);try{const cp=actx.createDynamicsCompressor();cp.threshold.value=-16;cp.knee.value=14;cp.ratio.value=3.5;cp.attack.value=.004;cp.release.value=.18;const lim=actx.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.06;const hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=42;const pk=actx.createBiquadFilter();pk.type='peaking';pk.frequency.value=1900;pk.Q.value=.6;pk.gain.value=4.5;master.connect(hp);hp.connect(pk);pk.connect(cp);cp.connect(lim);SND.an=actx.createAnalyser();SND.an.fftSize=2048;lim.connect(SND.an);SND.out=lim;sndRoute();try{mkVerb(cp);}catch(e){}}catch(e){master.connect(actx.destination);}
  const sr=actx.sampleRate;nbuf=actx.createBuffer(1,sr*2,sr);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;
  // cavernous reverb + a cold slap-back: everything unnatural goes through "wet"
  wet.connect(master);
@@ -1917,8 +1920,8 @@ function jsFlash(big){const el=jsOverlay();el.style.transition='none';el.style.b
 function jumpFace(kind,after){if(EZ1)return false;if(mode!=='play'||monDead)return false;mode='js';JS.t=0;JS.kind=kind;JS.after=after||null;JS.ox=mon.position.x;JS.oz=mon.position.z;
  JS.fake=kind==='fake'||kind==='drop';JS.drop=kind==='drop';JS.sv={st:M.state,ry:mon.rotation.y,tm:M.timer};P.yaw=openYaw(1.4);const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);JS.fx=fx;JS.fz=fz;mon.position.set(P.x+fx*1.5,0,P.z+fz*1.5);mon.rotation.y=Math.atan2(-fx,-fz);rig.rotation.set(-1.1,0,0);rig.position.set(0,.16,0);jaw.rotation.x=1.15;arms[0].rotation.set(-1.4,.8,0);arms[1].rotation.set(-1.4,-.8,0);
  $('prompt').style.display='none';try{sfx.scare();const d=distN||master;vox({f:rr(320,420),f2:rr(1000,1400),dur:.9,g:.6,a:.003,vib:43,vd:220,fm:[900,2400],q:2,dest:d});nz({f:1200,q:.4,g:1,dur:.35,a:.001,dest:d});tone({f:48,f2:24,g:1.3,dur:.9,a:.001});}catch(e){}jsFlash(1);shakeT=1;stat('scares',1);return true;}
-function updJS(dt){JS.t+=dt;const t=JS.t,hp2=new T.Vector3();if(JS.fx!==undefined){const q=Math.min(1,t/.14),dd=.92+.75*(1-q)*(1-q);if(JS.drop){const e=1-(1-q)*(1-q);rig.rotation.set(1.2,0,Math.PI);rig.position.set(0,3.5-1.22*e,0);mon.position.set(P.x+JS.fx*.62,0,P.z+JS.fz*.62);arms[0].rotation.set(.5,.4,0);arms[1].rotation.set(.5,-.4,0);}else mon.position.set(P.x+JS.fx*dd,Math.sin(q*Math.PI)*.12,P.z+JS.fz*dd);}mon.updateMatrixWorld(true);head.rotation.set(JS.drop?1.15:.98,0,sn(t*7,1)*.25);mon.updateMatrixWorld(true);head.getWorldPosition(hp2);
- const sh=.035+Math.max(0,.9-t)*.05;camera.position.set(P.x+sn(t*17,2)*sh,P.h+sn(t*19,3)*sh,P.z+sn(t*16,4)*sh);camera.lookAt(hp2.x,hp2.y-.02,hp2.z);camera.fov+=(38-camera.fov)*Math.min(1,dt*14);camera.updateProjectionMatrix();jaw.rotation.x=Math.min(.62,.2+t*3)+Math.sin(t*21)*.05;
+function updJS(dt){JS.t+=dt;const t=JS.t,hp2=new T.Vector3();if(JS.fx!==undefined){const q=Math.min(1,t/.14),dd=.92+.75*(1-q)*(1-q);if(JS.drop){const e=1-(1-q)*(1-q);rig.rotation.set(1.2,0,Math.PI);rig.position.set(0,3.5-1.22*e,0);mon.position.set(P.x+JS.fx*.62,0,P.z+JS.fz*.62);arms[0].rotation.set(.5,.4,0);arms[1].rotation.set(.5,-.4,0);}else mon.position.set(P.x+JS.fx*dd,Math.sin(q*Math.PI)*.12,P.z+JS.fz*dd);}if(!JS.drop&&JS.fx!==undefined)try{grabPose(Math.hypot(mon.position.x-P.x,mon.position.z-P.z),P.h-mon.position.y,t);}catch(e){}mon.updateMatrixWorld(true);head.rotation.set(JS.drop?1.15:.98,sn(t*23,8)*.05,(t<.1?1.1*(1-t/.1):0)+sn(t*27,1)*.13*Math.max(.35,1-t));mon.updateMatrixWorld(true);head.getWorldPosition(hp2);
+ const sh=.035+Math.max(0,.9-t)*.05;camera.position.set(P.x+sn(t*17,2)*sh,P.h+sn(t*19,3)*sh,P.z+sn(t*16,4)*sh);camera.lookAt(hp2.x,hp2.y-.02,hp2.z);camera.fov+=(38-camera.fov)*Math.min(1,dt*14);camera.updateProjectionMatrix();jaw.rotation.x=Math.min(.34,-.55+Math.max(0,t-.05)*7)+Math.sin(t*37)*.04;
  const el=jsOverlay();el.style.opacity=(.65+.35*Math.sin(t*14))*Math.max(0,1-t/1.1);lamp.intensity=Math.max(0,1.2+sn(t*15,5)*1.4);
  if(t>.95){mode='play';mon.position.y=0;el.style.transition='opacity .6s';el.style.opacity=0;camera.fov=OPT.fov;camera.updateProjectionMatrix();rig.rotation.set(0,0,0);rig.position.set(0,0,0);if(JS.fake){const v=JS.sv;mon.position.set(JS.ox,0,JS.oz);mon.rotation.y=v.ry;M.state=v.st;M.timer=v.tm;M.path=null;M.voice=rr(5,9);M.last.copy(mon.position);jsCd=Math.max(jsCd,30);lampOut=.7;ambLevel(.05,.05);setTimeout(()=>ambLevel(1,2.5),2600);const f=JS.after;JS.after=null;if(f)f();return;}const bx=-Math.sin(P.yaw),bz=-Math.cos(P.yaw);mon.position.set(P.x+bx*2.6,0,P.z+bz*2.6);resolve(mon.position,.48);M.state='hunt';M.target.set(P.x,0,P.z);M.wind=.35;M.path=null;M.voice=0;const f=JS.after;JS.after=null;if(f)f();}}
 // --- per-frame: the silence + mistake scares ---
@@ -2671,14 +2674,16 @@ function ikLimb(G,tgt,pole){const k=G.userData.ik;if(!k)return;const L1=k.L1,L2=
  if(G.userData.f)G.userData.f.rotation.set(0,0,0);}
 const GAIT_W=[.25,.75,0,.5],GAIT_G=[0,.1,.5,.6];// order: arm L, arm R, leg L, leg R
 function ikPose(gb,mv,ph,armHang){rig.updateMatrix();const core=arms[0].parent;core.updateMatrix();IKT.m.multiplyMatrices(rig.matrix,core.matrix);IKT.inv.copy(IKT.m).invert();
- const cyc=ph/(Math.PI*2),stride=2*Math.PI/(5.4+(3.9-5.4)*gb),beta=.72+(.45-.72)*gb,lift=.1+.13*gb;
+ const cyc=ph/(Math.PI*2),stride=2*Math.PI/(5.4+(3.9-5.4)*gb),beta=.72+(.45-.72)*gb,lift=.17+.13*gb;
  const limbs=[arms[0],arms[1],legs[0],legs[1]];
  limbs.forEach((G,i)=>{const sd=G.userData.s,isArm=i<2,off=GAIT_W[i]+(GAIT_G[i]-GAIT_W[i])*gb;let t=((cyc+off)%1+1)%1,z=0,y=0;
-  if(t<beta){z=(.5-t/beta)*beta*stride;}else{let u=(t-beta)/(1-beta);u=u*u*(3-2*u);z=(-.5+u)*beta*stride;y=Math.sin(Math.PI*u)*lift;}
+  if(t<beta){z=(.5-t/beta)*beta*stride;}else{let u=(t-beta)/(1-beta);u=Math.min(1,u*1.35);u=1-Math.pow(1-u,2.6);z=(-.5+u)*beta*stride*(1+.18*Math.sin(Math.PI*u));y=Math.sin(Math.PI*Math.pow(u,.8))*lift;}
   const tg=IKT.t.set(sd*(isArm?.46:.42),y*mv,(isArm?.74:-.74)+z*mv);
   if(isArm&&armHang>0){IKT.sh.copy(G.position).applyMatrix4(IKT.m);const hx=IKT.sh.x+sd*.1,hy=Math.max(.03,IKT.sh.y-.62),hz=IKT.sh.z+.24;tg.set(tg.x+(hx-tg.x)*armHang,tg.y+(hy-tg.y)*armHang,tg.z+(hz-tg.z)*armHang);}
   tg.applyMatrix4(IKT.inv);
-  IKT.pole.set(sd*1,isArm?.45:.65,isArm?-.35:.3);ikLimb(G,tg,IKT.pole);});}
+  IKT.pole.set(sd*(1-.35*(1-gb)),(isArm?1.5:1.25)-(isArm?.75:.45)*gb,isArm?-.45:.3);ikLimb(G,tg,IKT.pole);});}
+// both hands reach out of the dark for you, one on each side of its face
+function grabPose(dist,h,t){const core=arms[0].parent;rig.updateMatrix();core.updateMatrix();IKT.m.multiplyMatrices(rig.matrix,core.matrix);IKT.inv.copy(IKT.m).invert();arms.forEach((G,i)=>{const sd=G.userData.s,w=sn(t*19,i*5+2)*.03;IKT.t.set(sd*(.34+w),h-.42+w+(i?.10:0),dist-.34+w).applyMatrix4(IKT.inv);IKT.pole.set(sd,.2,-.5);ikLimb(G,IKT.t,IKT.pole);});}
 function crawlLimb(G,ph,A,lift){const sd=G.userData.s,c0=Math.cos(ph),c=Math.sign(c0)*Math.pow(Math.abs(c0),.4),l=Math.pow(Math.max(0,-Math.sin(ph)),.55);G.rotation.set(-l*lift*.35,-sd*A*c,sd*l*lift);G.userData.e.rotation.set(-l*lift*.7,0,sd*l*lift*.25);if(G.userData.f)G.userData.f.rotation.set(l*lift*.6,0,0);}
 function gaitLimb(G,ph,A,B,lead){const c=Math.cos(ph),lift=Math.max(0,-Math.sin(ph));if(G.userData.f)G.userData.f.rotation.x=B*lift*lift*1.1;G.rotation.x=-A*c+(lead||0);G.rotation.z=-G.userData.s*lift*.18;G.userData.e.rotation.x=-B*lift*lift;}
 function guardPoint(){if(gens>=2&&gens<3){const g=GEN.find(q=>!q.on);if(g)return {x:g.x+2,z:g.z+2};}if(keys>=2)return {x:CH.x,z:CH.z};if(inv.fuel||inv.tkey)return {x:TRUCK.x,z:TRUCK.z};return null;}
@@ -2689,19 +2694,25 @@ function afterSearch(){const r=R(),mp=mon.position;M.pause=0;if(R()<.4&&Math.hyp
   if(best){M.state='ambush';M.trav=0;M.target.set(Math.max(-E,Math.min(E,best.x)),0,Math.max(-E,Math.min(E,best.z)));M.timer=rr(14,24);return;}}
  M.state='wander';M.timer=0;}
 
-const AP={yr:0,ly:0,h:[0,0,0],v:[0,0,0],sq:0,j:0,jv:0,fz:0,fzT:4};
+const AP={nk:0,nl:0,nz:0,nw:0,yr:0,ly:0,h:[0,0,0],v:[0,0,0],sq:0,j:0,jv:0,fz:0,fzT:4};
 function animBody(dt,gb,mv,ph,wind){let d=mon.rotation.y-AP.ly;AP.ly=mon.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));const yr=Math.max(-3,Math.min(3,dt>0?d/dt:0));AP.yr+=(yr-AP.yr)*Math.min(1,dt*7);
  // the whole body bends into a turn and each shoulder sinks as that hand takes the weight
  rig.rotation.z-=AP.yr*(.05+.07*gb);rig.rotation.y+=AP.yr*.06;rig.position.x=Math.sin(ph)*.035*mv*(1-gb*.4)-AP.yr*.02;
  rig.position.y-=(.018+.02*(1-gb))*mv*(1+Math.cos(ph*2))*.5;rig.rotation.x+=Math.sin(ph*2+.7)*.045*gb*mv;
  // low predator crouch just before it moves again
  AP.sq+=((wind?1:0)-AP.sq)*Math.min(1,dt*9);rig.position.y-=AP.sq*.05;}
-function animHead(dt,gb,mv){const h=head.rotation,t=[h.x-rig.rotation.x*.55*(M.rk>.1?0:1),h.y+AP.yr*.13-rig.rotation.y*.6,h.z-rig.rotation.z*.7],k=230,c=17,n=Math.max(1,Math.ceil(dt/.012)),q=dt/n;
+function animHead(dt,gb,mv){const h=head.rotation,still=AP.fz>0,hunt=M.state==='hunt'||M.wind>0;
+ AP.nz+=((still?AP.nk:0)-AP.nz)*Math.min(1,dt*(still?26:9));h.z+=AP.nz;
+ // while frozen it slowly turns its face towards you, whatever its body is doing
+ AP.nw+=((still&&AP.nl||hunt?1:0)-AP.nw)*Math.min(1,dt*(hunt?12:5));if(AP.nw>.01&&!P.hidden){let a=Math.atan2(P.x-mon.position.x,P.z-mon.position.z)-mon.rotation.y;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<2.2)h.y+=(Math.max(-1.5,Math.min(1.5,a))-h.y)*AP.nw;}
+ if(hunt)h.z+=sn(elapsed*13,5)*.16;
+ jaw.rotation.x+=hunt?.12:still?-.5:-.42+.06*Math.sin(elapsed*2.3);
+ const t=[h.x-rig.rotation.x*.55*(M.rk>.1?0:1),h.y+AP.yr*.13-rig.rotation.y*.6,h.z-rig.rotation.z*.7],k=230,c=17,n=Math.max(1,Math.ceil(dt/.012)),q=dt/n;
  for(let s=0;s<n;s++)for(let i=0;i<3;i++){AP.v[i]+=((t[i]-AP.h[i])*k-AP.v[i]*c)*q;AP.h[i]+=AP.v[i]*q;}
  for(let i=0;i<3;i++)if(!isFinite(AP.h[i])||Math.abs(AP.h[i]-t[i])>1.6){AP.h[i]=t[i];AP.v[i]=0;}
  h.set(AP.h[0],AP.h[1],AP.h[2]);
  // the loose jaw swings with the head and chatters when it is listening
- const jt=jaw.rotation.x+Math.min(.16,Math.abs(AP.v[0])*.018)+(M.pause>0?Math.max(0,Math.sin(elapsed*2.2)-.75)*Math.abs(Math.sin(elapsed*42))*.5:0);AP.jv+=((jt-AP.j)*260-AP.jv*20)*Math.min(dt,.03);AP.j+=AP.jv*Math.min(dt,.03);if(!isFinite(AP.j)){AP.j=jt;AP.jv=0;}jaw.rotation.x=Math.max(-.02,Math.min(1.1,AP.j));}
+ const jt=jaw.rotation.x+Math.min(.16,Math.abs(AP.v[0])*.018)+(M.pause>0?Math.max(0,Math.sin(elapsed*2.2)-.75)*Math.abs(Math.sin(elapsed*42))*.5:0);AP.jv+=((jt-AP.j)*260-AP.jv*20)*Math.min(dt,.03);AP.j+=AP.jv*Math.min(dt,.03);if(!isFinite(AP.j)){AP.j=jt;AP.jv=0;}jaw.rotation.x=Math.max(-.6,Math.min(.5,AP.j));}
 function updMonster(dt){
  if(TUT.on&&TUT.hold){mon.visible=false;return;}if(M.state!=='wander')M.eatT=0;const mp=mon.position;let sp;const pd0=Math.hypot(mp.x-P.x,mp.z-P.z);
  M.twT-=dt;if(M.twT<=0){M.twT=rr(.05,.12);M.tw=rr(-1,1);}
@@ -2726,6 +2737,8 @@ function updMonster(dt){
   if(M.ck===0){const b=creepBehindPoint(2.2);M.target.set(b.x,0,b.z);sp=Math.max(3.2,(FP.spd||0)*4+1.4);const dB=Math.hypot(mp.x-b.x,mp.z-b.z);if(dB<1.1){M.ck=1;M.ckT=rr(2.5,5);}if(M.ckT<=0){M.state='wander';M.voice=2;M.timer=0;}}
   else if(M.ck===1){const b=creepBehindPoint(1.9);M.target.set(b.x,0,b.z);const dB=Math.hypot(mp.x-b.x,mp.z-b.z);sp=Math.min(6,dB*3+(FP.spd||0)*3);if(M.ckT<=0&&dB<1.6){M.ck=2;M.ckT2=7;sp=0;monVoice('look... behind... you.');}}
   else{sp=0;M.target.set(mp.x,0,mp.z);}}
+ // it never just walks: it scuttles in bursts, then stops dead and listens with its neck bent wrong
+ if((M.state==='wander'||M.state==='search'||M.state==='stalk')&&sp>0){AP.fzT-=dt;if(AP.fz>0){AP.fz-=dt;sp=0;if(AP.fz<=0)AP.fzT=rr(.7,2.1);}else if(AP.fzT<=0){AP.fz=rr(.22,.75);AP.nk=R()<.55?(R()<.5?-1:1)*rr(.9,1.5):0;AP.nl=R()<.6?1:0;if(pd0<18)try{nz({f:rr(1700,2600),q:8,g:.22,dur:.045,dest:panner});nz({f:rr(1200,1900),q:8,g:.16,dur:.04,at:.07,dest:panner});}catch(e){}}else sp*=1.55;}else{AP.fz=0;}
  M.pt=(M.pt||0)-dt;M.pa=(M.pa||0)+dt;if(M.pa>.35&&(!M.path||M.pt<=0||Math.hypot(M.pgx-M.target.x,M.pgz-M.target.z)>1.2)){M.pa=0;M.path=findPath(mp.x,mp.z,M.target.x,M.target.z);M.pi=1;M.pt=M.path?1.2:2.5;M.pgx=M.target.x;M.pgz=M.target.z;}
  let rt=M.target;if(M.path&&M.path.length>1){while(M.pi<M.path.length-1&&Math.hypot(M.path[M.pi].x-mp.x,M.path[M.pi].z-mp.z)<.6)M.pi++;let k=Math.min(M.path.length-1,M.pi+7);while(k>M.pi&&!clearLine(mp.x,mp.z,M.path[k].x,M.path[k].z))k--;rt=M.path[k];}
  let dx=rt.x-mp.x,dz=rt.z-mp.z;const d=Math.hypot(dx,dz)||1;dx/=d;dz/=d;
@@ -2804,9 +2817,9 @@ function openYaw(dist){const fr=a=>{const fx=-Math.sin(a),fz=-Math.cos(a);for(le
  if(fr(P.yaw))return P.yaw;for(let i=1;i<=12;i++){for(const sg of [1,-1]){const a=P.yaw+sg*i*.26;if(fr(a))return a;}}return P.yaw;}
 function updScare(dt){scareT+=dt;const sh=.05+scareT*.07;if(window.__SCF&&mode==='scare'){const pre=Math.min(1,scareT/.12),k0=Math.max(0,Math.min(1,(scareT-.1)/.3)),k=k0*k0*(3-2*k0),dd=scareT<.1?1.9+.2*Math.sin(pre*Math.PI*.5):2.1-k*1.38;mon.position.set(P.x+window.__SCF[0]*dd,Math.sin(k0*Math.PI)*.16,P.z+window.__SCF[1]*dd);}mon.updateMatrixWorld(true);
  camera.position.set(P.x+sn(scareT*17,1)*sh,P.h+sn(scareT*19,2)*sh-Math.max(0,scareT-.7)*.5,P.z+sn(scareT*16,3)*sh);
- head.rotation.set(0,0,0);head.lookAt(camera.position);head.rotateZ(sn(scareT*6,4)*.18);head.getWorldPosition(hp);
+ head.rotation.set(0,0,0);head.lookAt(camera.position);head.rotateZ(sn(scareT*24,4)*.14);head.getWorldPosition(hp);
  camera.lookAt(hp.x,hp.y-.03,hp.z);camera.fov+=(34-camera.fov)*Math.min(1,dt*9);camera.updateProjectionMatrix();
- jaw.rotation.x=Math.min(1.1,.6+scareT*2.5)+Math.sin(scareT*21)*.05;head.scale.setScalar(.8+.22*Math.min(1,scareT/.5));rig.position.y=.06+Math.sin(scareT*13)*.02;arms[0].rotation.x=-.9-Math.min(.5,scareT*.4);arms[1].rotation.x=-.9-Math.min(.5,scareT*.4);lamp.intensity=1.5+sn(scareT*14,6)*.6;
+ jaw.rotation.x=Math.min(.42,-.5+scareT*4.5)+Math.sin(scareT*37)*.04;head.scale.setScalar(.8+.22*Math.min(1,scareT/.5));rig.position.y=.06+Math.sin(scareT*13)*.02;try{grabPose(Math.hypot(mon.position.x-P.x,mon.position.z-P.z),P.h-mon.position.y,scareT);}catch(e){}lamp.intensity=1.5+sn(scareT*14,6)*.6;
  $('danger').style.opacity=Math.min(1,scareT*3);{const el=jsOverlay();el.style.opacity=(.65+.35*Math.sin(scareT*20))*Math.max(.3,1-scareT);camera.rotation.z+=sn(scareT*8,7)*.05*(1+scareT*1.5);}
  if(scareT>.7&&!splatDone){splatDone=true;splat(9);bleed(camera.position.x,camera.position.y-.3,camera.position.z,30,2);}
  if(scareT>1.3&&mode==='scare'){mon.position.y=0;mode='tear';capture=true;}
@@ -2996,7 +3009,7 @@ let elapsed2=0;
 function bmCrawler(){bmLoad('crawler',md=>{const J=n=>new T.Vector3().fromArray(md.info.j[n]),bones={},core=arms[0].parent;mon.traverse(m=>{if(m.isMesh&&!pupils.includes(m)&&!EYES.includes(m)){m.visible=false;m.castShadow=false;}});
  const B=(n,p,s)=>{const b=new T.Bone();if(s)b.scale.setScalar(s);p.add(b);bones[n]=b;};B('core',core);B('head',head,1/head.scale.x);B('jaw',jaw,1/head.scale.x);
  arms.forEach(a=>{const i=a.userData.s<0?0:1;B('a'+i,a);B('a'+i+'e',a.userData.e);});legs.forEach(a=>{const i=a.userData.s<0?0:1;B('l'+i,a);B('l'+i+'e',a.userData.e);B('l'+i+'f',a.userData.f);});
- pupils.forEach(p=>{p.position.z=.186;});EYES.forEach((e,i)=>{e.position.set(i?.078:-.078,.05,.19);e.scale.set(.055,.055,1);});BM.crawler=bones;BM.cskin=bmSkin(md,bones,mon,{rough:.55});});}
+ pupils.forEach((p,i)=>{p.visible=false;});EYES.forEach((e,i)=>{e.position.set(i?.05:-.05,.036,.152);e.scale.set(.017,.017,1);});BM.crawler=bones;BM.cskin=bmSkin(md,bones,mon,{rough:.55});});}
 function mkLantern(){const g=new T.Group(),mt=new T.MeshStandardMaterial({color:0x4a4238,metalness:.7,roughness:.5}),gl=new T.MeshBasicMaterial({color:0xffc070,transparent:true,opacity:.75});const add=(ge,m,y)=>{const o=new T.Mesh(ge,m);o.position.y=y;g.add(o);return o;};
  add(new T.CylinderGeometry(.045,.055,.03,12),mt,-.25);add(new T.CylinderGeometry(.036,.036,.10,12),gl,-.185);add(new T.CylinderGeometry(.02,.048,.04,12),mt,-.115);add(new T.TorusGeometry(.055,.004,5,16),mt,-.06);[0,1,2,3].forEach(i=>{const b=add(new T.CylinderGeometry(.003,.003,.12,4),mt,-.185);b.position.x=Math.cos(i*Math.PI/2)*.043;b.position.z=Math.sin(i*Math.PI/2)*.043;});return g;}
 let handFP=null;
