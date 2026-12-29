@@ -1,5 +1,10 @@
 # What changed
 
+## House detail
+- Every wall, door and picture in view is the real 3D model, up to 12, 18 or 24 metres on FASTEST, LOW and HIGH. Before, they turned flat after 4 to 9 metres.
+- Things behind walls, behind you, or outside in the graveyard are no longer drawn.
+- Sharper picture and smooth edges on every setting. The game sharpens itself again when there is speed to spare.
+
 ## Opening background
 - Painted storm sky, moon, hills, a ruined church with its bell, layers of pine forest, drifting mist and lightning.
 - Old graves, dead grass and rough ground in the yard. Only one moon.
