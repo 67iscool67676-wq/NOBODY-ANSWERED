@@ -1,5 +1,13 @@
 # What changed
 
+## Clear glass, a new scream, steady sound, starts offline
+- The star circles and writing are gone from all the glass.
+- New scream (`levy` in `models/sounds.js`, supplied by the owner; source and licence not known): plays once in the first face-to-face scare, and a short burst once after the last coin.
+- Background sound no longer cuts out when the monster hears you: it never drops below half during play, screams cannot push it down, and the browser's echo cancelling is off for the microphone.
+- The 3D engine and fonts are in `lib/`, so the game starts with no internet.
+- The error screen names the real problem and file.
+- Rain is back in the opening. The chalk face is bigger.
+
 ## Grandpa's house: everything is a 3D model
 - New monster, sculpted again from reference pictures (own design): black-brown skin, horns swept back, hunched shoulders, black eyes with a pinprick of light, a torn lip and a grin of locking teeth. Wet mouth, blood on its jaw and hands, neck tendons, thick knuckles, worn claws.
 - 31 house models made in Blender. New: the mansion outside, piano, lamps, coat stand, side table with dead flowers, dining table and chairs, crib, night table, boiler, shelves of jars, moving boxes, the bell altar, the shadow man, the thing that peeks round doors, a hanging coat.
