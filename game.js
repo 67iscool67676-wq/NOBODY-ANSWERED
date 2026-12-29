@@ -3431,7 +3431,7 @@ function updPlayer(dt){
  lamp.distance=24+raise*18;
  inv.oil=Math.max(0,inv.oil-dt/(D.practice?9e9:520)*(1+raise*.8)*nOil());const of=inv.oil>0?Math.min(1,.4+inv.oil*1.4):.13;lamp.distance=(24+raise*18)*(inv.oil>0?1:.4);if(inv.oil<.15&&inv.oil>0&&!TH.oil){TH.oil=1;msg('The lantern is running dry. Find oil.',4);}if(inv.oil<=0&&!TH.oil0){TH.oil0=1;msg('The lantern is out of oil. Only a stub of wick is left burning.',4);}$('oil').style.width=(inv.oil*100)+'%';
  lamp.intensity=muzzleT>0?6:(2+raise*1+Math.sin(elapsed*13)*.08+R()*.1)*of*(MOD.dark?.07:1);if(MOD.dark)lamp.distance=Math.min(lamp.distance,7);
- {lantern.getWorldPosition(hp);for(let i=0;i<moths.length;i++){const a=elapsed*(2.2+i*.7)+i*2.1,m=moths[i];m.visible=inv.oil>0&&!P.hidden;m.position.set(hp.x+Math.cos(a)*(.45+i*.08),hp.y+.15+Math.sin(a*1.7)*.15,hp.z+Math.sin(a*1.3)*(.45+i*.07));}}if(lampOut>0){lampOut-=dt;lamp.intensity=lampOut>.4?.04:R()*1.5;}
+ {lantern.getWorldPosition(hp);for(let i=0;i<moths.length;i++){const a=elapsed*(2.2+i*.7)+i*2.1,m=moths[i];m.visible=inv.oil>0&&!P.hidden;m.position.set(hp.x+Math.cos(a)*(.45+i*.08),hp.y+.15+Math.sin(a*1.7)*.15,hp.z+Math.sin(a*1.3)*(.45+i*.07));if(m.position.distanceTo(camera.position)<.4)m.visible=false;}}if(lampOut>0){lampOut-=dt;lamp.intensity=lampOut>.4?.04:R()*1.5;}
  P.roll+=((P.down?.6:0)-P.roll)*Math.min(1,dt*7);
  if(P.down){P.gt+=dt;P.h+=(.38-P.h)*Math.min(1,dt*9);camera.position.set(P.x,P.h,P.z);camera.rotation.set(P.pitch*.4+.2,P.yaw,P.roll);
   $('down').textContent=(VB.on&&!P.isZ&&P.src&&P.src.vb?'VOSS KNOCKED YOU DOWN — GET UP! MASH ':'SOMETHING HAS YOUR FOOT — MASH ')+''+(isTouch?'USE':'SPACE')+'  ('+P.need+')';
