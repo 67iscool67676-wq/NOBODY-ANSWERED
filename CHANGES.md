@@ -43,4 +43,9 @@
 - Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
 - Voss now speaks during the boss fight, and the letters are read aloud.
 
+## Sound
+- TEST SOUND button on the menu says whether the game, the browser or the computer is blocking sound.
+- The game restarts its sound if it ever breaks, and shows a message if the browser has turned it off.
+- Voices and effects are clearer on small laptop speakers.
+
 Human base mesh, expressions and eyes: MakeHuman (CC0).
