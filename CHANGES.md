@@ -32,4 +32,15 @@
 - Layouts for phone (both ways round), tablet and computer. Bigger touch buttons.
 - Cleaner display while playing, and hints say USE / BAG on touch screens.
 
+## Speed
+- HIGH drew about 5.6 million triangles a frame, plus about 2 million for the lantern shadow. It now draws about 200,000, plus about 21,000.
+- Pebbles and far trees are simpler, big scenery is cut into squares, and anything out of view or past the render distance is skipped.
+- Graphics: FASTEST, LOW or HIGH. Render distance: NEAR, NORMAL or FAR. Both are in Options and on the pause screen.
+- Shadows and Glow can be turned off. The picture size drops by itself if the game is still slow.
+- Hidden frame counter: add `#fps` to the link, or hold Shift and press `=` three times.
+
+## Voices
+- Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
+- Voss now speaks during the boss fight, and the letters are read aloud.
+
 Human base mesh, expressions and eyes: MakeHuman (CC0).
