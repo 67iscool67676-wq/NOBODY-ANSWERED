@@ -43,6 +43,15 @@
 - Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
 - Voss now speaks during the boss fight, and the letters are read aloud.
 
+## Polish
+- Walking, crouching and raising the lantern respond much faster. Throws and shots pressed slightly early still count.
+- New impact effects: sparks, dust, muzzle flash, hit marker, a short freeze on a hit, red flash when grabbed, smoother screen shake, phone vibration. Shake and vibration can be turned off in the bag settings.
+- Counters pop when you find something, and torn pages fly into the counter.
+- Each screen has its own entrance animation (menu, bag, map, torn pages, pause, death, escape, radio keypad). They switch off for people who ask their device for reduced motion.
+- New phone buttons: LIGHT, BOTTLE, ASK and TURN. Look speed now works on touch screens.
+- MAIN MENU button on the pause, death and escape screens.
+- Rain has its own sound channel, so the quiet before a scare and loud noises no longer cut it off. Lighter echo and 3D sound on small computers and phones.
+
 ## New monster
 - Resculpted from scratch: a long human skull face, sunken black eyes with pinpoint pupils, long wet hair and a jaw that hangs far too low.
 - New starved body: shoulder blades that stick out, open ribs, hanging insides, thin limbs and longer clawed fingers.
