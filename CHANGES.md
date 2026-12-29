@@ -1,5 +1,15 @@
 # What changed
 
+## The House (new main map)
+- An old family house: wallpaper, wood panels, doors, bookshelves, windows, rugs, furniture and stairs that go nowhere.
+- Every 36 to 58 seconds the bell rings, the lights go red and about 36 walls move. Every spot you could reach stays reachable.
+- Four rooms with 11 looks. Leave one and come back, and it is a different room. Stranger ones appear as you find coins.
+- Sometimes a room is an endless hallway. Walking forward never ends it. Turning round does.
+- Twelve cells behind glass. Raise the lantern to see who is inside. They turn and creep closer while you look away. The empty cell is yours.
+- Goal: take six silver coins (five from cells, one from the last door) and ring the bell. New ending: THE THIRTEENTH.
+- The house is alive: breathing lights, a heartbeat near the bell, footsteps upstairs, doors that rattle beside you, lightning with someone at the window, and Margaret's voice.
+- The graveyard is still there: pick it on the menu. It is darker, has hedges to hide behind, and a black house with a looping hallway.
+
 ## Bugs fixed
 - The crawler could vanish forever in the middle of a night (its position broke when the village phone rang).
 - Echo and distortion sounds never worked. They do now.
