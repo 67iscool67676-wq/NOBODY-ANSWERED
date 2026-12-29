@@ -258,5 +258,35 @@
 "n_23swjo",
 "narr",
 "She stops crying. She takes the letter with both hands and holds it against her chest. He can’t hear the bell any more. It’s too loud up here, and he’s so hungry. Ring it for me? Just once. He always comes when I ring it. He just sits and listens. Then she is not there any more."
+],
+[
+"mm_hello",
+"you",
+"Hello? Is somebody there?"
+],
+[
+"mm_over",
+"you",
+"Hey. Over here."
+],
+[
+"mm_me",
+"you",
+"It's me. It's only me."
+],
+[
+"mm_help",
+"you",
+"Help me. Please."
+],
+[
+"mm_leave",
+"you",
+"Don't leave me out here."
+],
+[
+"mm_found",
+"you",
+"I found a key. Come and look."
 ]
 ]

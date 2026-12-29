@@ -43,6 +43,15 @@
 - Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
 - Voss now speaks during the boss fight, and the letters are read aloud.
 
+## Shapeshifting, new scares and dying
+- It can take your shape. You find yourself standing with your back turned and an unlit lantern. Look away and it is closer. Go near and its head turns all the way round, it says "Got you" and kills you. Back away fast enough and you can escape.
+- It copies sounds: doors, footsteps, crows, pickups and voices. A copied sound always ends with a click.
+- Microphone (optional, off by default, button on the menu and pause screen): it hears your real voice and can say your words back to you. Sound stays in the page's memory; nothing is saved or sent.
+- Stare at a crow and it stares back, goes silent, then attacks your face, or just flies off.
+- Opening a door is usually safe. Sometimes it is inside, the door slams, a crow bursts out, or something breathes behind you.
+- Leaving a hiding place or closing a paper can now set off a scare too.
+- Dying is new: you fall, and it leans over you or drags you away while your eyes close. The torn-in-half screen is gone.
+
 ## Story
 - A full hidden timeline from 1791 to tonight (spoilers in `tools/LORE.md`). Every older note still fits.
 - Twelve new finds: letters, tapes, two new graves, the chapel register, the bell stand and words cut into the vault wall. They are remembered between games.
