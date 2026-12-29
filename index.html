@@ -20,7 +20,8 @@ canvas{cursor:none;display:block;position:fixed;inset:0;width:100%;height:100%}
 #fade{background:#000;opacity:0;transition:opacity .8s;z-index:13}
 #lbT,#lbB{position:fixed;left:0;right:0;height:0;background:#000;z-index:14;transition:height .8s;pointer-events:none}#lbT{top:0}#lbB{bottom:0}
 body.cine #lbT,body.cine #lbB{height:12vh}
-#sub{position:fixed;left:8%;right:8%;bottom:3.5vh;text-align:center;font-size:clamp(15px,2.2vw,22px);color:#eee;z-index:15;opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 0 8px #000}
+body.mem #lbT::after{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(120,80,30,.10) 30%,rgba(30,14,4,.72) 100%);animation:memf 5s infinite}@keyframes memf{0%,100%{opacity:1}43%{opacity:.86}46%{opacity:1}71%{opacity:.8}73%{opacity:.96}}body.mem #sub{font-family:Georgia,serif;font-style:italic;color:#f3e6c8;transition:none}
+body.cine #skip{bottom:auto!important;top:calc(var(--st) + 10px)!important}#sub{position:fixed;left:8%;right:8%;bottom:3.5vh;text-align:center;font-size:clamp(15px,2.2vw,22px);color:#eee;z-index:15;opacity:0;transition:opacity .6s;pointer-events:none;text-shadow:0 0 8px #000}
 #skip{position:fixed;right:18px;bottom:2vh;font-size:11px;letter-spacing:2px;color:#777;z-index:15;display:none}body.cine #skip{display:block}
 body.cine #hud,body.cine #obj,body.cine #mini,body.cine #dot,body.cine #msg,body.cine #prompt,body.cine #snd,body.cine #touch,body.cine #down,body.cine #capt,body.nohud #hud,body.nohud #obj,body.nohud #mini,body.nohud #dot,body.nohud #msg,body.nohud #prompt,body.nohud #snd,body.nohud #capt{visibility:hidden}
 #padk button{font-size:22px;padding:12px 0}
@@ -166,6 +167,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
 #inv{background:rgba(4,4,4,.965)}
 @media(max-height:560px) and (min-width:641px){body.touch #mini{right:calc(var(--sr) + 118px + var(--tb));width:84px;height:84px;top:calc(var(--st) + 10px)}}
 @media(max-width:640px) and (orientation:landscape){#obj,body.touch #obj{top:calc(var(--st) + 8px);bottom:auto;left:50%;transform:translateX(-50%);max-width:34vw;font-size:11px;text-align:center;padding:4px 8px}#hud .box:first-child{max-width:30vw}#hand{font-size:10px}.bar{width:72px}body.touch #mini{right:calc(var(--sr) + 100px + var(--tb));width:70px;height:70px;top:calc(var(--st) + 62px)}:root{--tb:clamp(46px,15vh,56px)}}
+@media(max-height:560px){#dead #rep{max-height:24vh!important;width:auto!important;flex-shrink:0}#dead h1{font-size:30px;margin:0;flex-shrink:0}#dead{overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){#grain{animation:none}.screen,.screen *,#pgfly.go{animation:none!important}}
 .lowfx #grain{display:none}
 </style>
@@ -191,6 +193,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
     <button id="cont" style="display:none">CONTINUE</button>
     <div class="difs seg"><button class="dif" data-d="0">EASY</button><button class="dif sel" data-d="1">NORMAL</button><button class="dif" data-d="2">NIGHTMARE</button><button class="dif" data-d="4">TUTORIAL</button><button class="dif" data-d="3">EXPLORE</button></div>
     <p id="difn">The real game.</p>
+    <details class="more"><summary>Hear the story</summary><p>What everyone in town will tell you. The rest is hidden in the graveyard.</p><audio id="lorea" controls preload="none" src="voice/story.mp3" style="width:100%;max-width:420px;height:44px"></audio></details>
     <details class="more"><summary>How to play</summary><p>Find the <b>map</b>, turn on the <b>generators</b>, open the gate. Stay quiet. If it catches you, you wake up again. You get five nights.</p>
       <div class="keys kb"><b>W A S D</b><span>Move</span><b>Mouse</b><span>Look</span><b>C</b><span>Sneak (silent)</span><b>Shift</b><span>Run (LOUD)</span><b>E</b><span>Pick up / use</span><b>T</b><span>Throw a stone to distract it</span><b>Space</b><span>Hold your breath / break free</span><b>F</b><span>Raise the lantern</span><b>Tab</b><span>Bag, map, settings, all controls</span></div>
       <div class="keys tc"><b>Left thumb</b><span>Move</span><b>Right thumb</b><span>Look</span><b>SNEAK</b><span>Silent</span><b>RUN</b><span>LOUD</span><b>USE</b><span>Pick up / break free</span><b>THROW</b><span>Throw a stone to distract it</span><b>BREATH</b><span>Hold it when it is close</span><b>BAG</b><span>Map and settings</span></div></details>

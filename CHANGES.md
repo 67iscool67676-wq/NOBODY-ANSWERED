@@ -43,6 +43,14 @@
 - Every spoken line is now a recorded, natural-sounding voice (made with Kokoro, `tools/voices.py`) instead of the browser's robot voice.
 - Voss now speaks during the boss fight, and the letters are read aloud.
 
+## Story
+- A full hidden timeline from 1791 to tonight (spoilers in `tools/LORE.md`). Every older note still fits.
+- Twelve new finds: letters, tapes, two new graves, the chapel register, the bell stand and words cut into the vault wall. They are remembered between games.
+- Tenth ending at the bell: find eight of the twelve and bring one silver coin.
+- Picking up a paper, tape or photograph now plays a short cutscene with a voice reading it. SPACE or SKIP ends it. The second time you open it you just get the page. It does not play while you are being hunted.
+- 50 new voice recordings. "Hear the story" on the menu plays the opening story.
+- The death title is no longer hidden behind the replay map on small windows.
+
 ## Polish
 - Walking, crouching and raising the lantern respond much faster. Throws and shots pressed slightly early still count.
 - New impact effects: sparks, dust, muzzle flash, hit marker, a short freeze on a hit, red flash when grabbed, smoother screen shake, phone vibration. Shake and vibration can be turned off in the bag settings.

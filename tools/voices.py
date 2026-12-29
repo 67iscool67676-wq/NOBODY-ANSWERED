@@ -24,6 +24,11 @@ def make(w,t):
     elif w=='phone': a=band(np.tanh(tts(t,'am_michael',.85,'en-us')*3)*.5,350,3200)
     elif w=='hermit': a=pitch(tts(t,'am_santa',.95,'en-us'),.97);a=room(sosfilt(butter(2,3800,fs=SR,output='sos'),a),.35,.2)
     elif w=='narr': a=room(pitch(tts(t,'bm_george',.88,'en-gb'),.95),1.4,.22)
+    elif w=='child': a=room(resample(tts(t,'af_sky',.86,'en-us'),int(len(tts(t,'af_sky',.86,'en-us'))/1.13)),.6,.18)
+    elif w=='josiah': a=room(np.tanh(pitch(tts(t,'bm_fable',.88,'en-gb'),.9)*2)/1.6,.9,.2)
+    elif w=='man1': a=room(tts(t,'am_fenrir',.93,'en-us'),.4,.12)
+    elif w=='man2': a=room(tts(t,'bm_daniel',.86,'en-gb'),.9,.2)
+    elif w=='you': a=room(tts(t,'am_adam',.84,'en-us'),.8,.15)
     elif w.startswith('letter'): a=room(tts(t,['bf_emma','af_heart','bf_isabella','af_bella','bf_lily'][int(w[6:])%5],.9,'en-gb'),.4,.1)
     else: # the crawler: a deep throat with a whisper right on top of it
         t=t.replace('... ',', ');d=pitch(tts(t,'bm_lewis',1.0,'en-gb'),.74);b=tts(t,'af_nicole',.9,'en-us');b=resample(b,len(d));b=sosfilt(butter(2,900,'high',fs=SR,output='sos'),b)
