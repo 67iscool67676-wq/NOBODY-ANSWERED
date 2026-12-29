@@ -1,5 +1,10 @@
 # What changed
 
+## Opening background
+- Painted storm sky, moon, hills, a ruined church with its bell, layers of pine forest, drifting mist and lightning.
+- Old graves, dead grass and rough ground in the yard. Only one moon.
+- Dark areas on HIGH no longer show purple and green patches.
+
 ## Clear glass, a new scream, steady sound, starts offline
 - The star circles and writing are gone from all the glass.
 - New scream (`levy` in `models/sounds.js`, supplied by the owner; source and licence not known): plays once in the first face-to-face scare, and a short burst once after the last coin.
