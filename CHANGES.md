@@ -1,5 +1,13 @@
 # What changed
 
+## Standing up, and a house that builds to an ending
+- The monster has a bending spine (a new joint in the middle of its back). It stands up properly: crouch, one foot at a time under the hips, one hand at a time off the floor, back uncurls, head last. It sways, looks at you, feels the air with one arm, then drops back onto its hands. It also bends as it crawls.
+- The Watcher: the lights blink and it is standing at the end of the hall, watching.
+- Wardrobes: you look out through the slats. If it searches for you it stands up outside. Fixed: holding your breath in a hiding place never counted, so a check always killed you.
+- Every thing you take wakes something different in the house. After the sixth, a last run to the bell, which rings so you can follow it.
+- A rank on the ending screen.
+- Less clutter: the menu is Play, difficulty, story, help, options. The goal, items and noise bar fade out when nothing changes. Graveyard lists are hidden in the house. Five old modes are hidden (their code is still there).
+
 ## The house changes behind your eyes
 - Walls, doors, holes, furniture and whole rooms change every couple of seconds, but only where you cannot see. A quick turn changes more. It also happens when you walk into a room: the door can end up in another wall.
 - Nothing in view ever changes by itself, except when the house slams a wall to trap you, and every place can always be reached.
