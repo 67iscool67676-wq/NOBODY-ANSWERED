@@ -1,5 +1,11 @@
 # What changed
 
+## Sound that keeps up on slower computers
+- One short shared echo instead of two or more long ones, which were the heaviest part of the sound.
+- Larger sound buffer. If the browser reports dropouts during play, the game switches to light sound (no echo, larger buffer) by itself. The N key does it too.
+- The pause screen shows a sound check with the number of gaps.
+- Background is louder where small speakers can play it, with less deep rumble.
+
 ## Things to find, not coins
 - No more breaking glass and no more coins in the house. Search the rooms for six things: a music box, a doll, a family photograph, a pocket watch, an eye in a jar, and a watchman's badge behind the wooden door. Then ring the bell.
 - Each one is a Blender model on a small stand that glows a little (`tools/blender/item_models.py`). They appear around the bell as you find them.
