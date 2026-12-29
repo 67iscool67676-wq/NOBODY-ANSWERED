@@ -166,13 +166,14 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
 @media(max-height:560px){#dead #rep{max-height:24vh!important;width:auto!important;flex-shrink:0}#dead h1{font-size:30px;margin:0;flex-shrink:0}#dead{overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){#grain{animation:none}.screen,.screen *,#pgfly.go{animation:none!important}}
 .lowfx #grain{display:none}
+.seg .dif.mpb{grid-column:span 3}#hsil,body.ghm #hold3{display:none}body.ghm #hsil{display:block;color:#cfe4ff}
 </style>
 </head>
 <body>
 <div id="grain" class="fx"></div><div id="blood" class="fx"></div><div id="vig" class="fx"></div><div id="danger" class="fx"></div><div id="flash" class="fx"></div>
 <div id="hurt" class="fx"></div><div id="muz" class="fx"></div><div id="hitm"></div><div id="pgfly"></div><div id="dot"></div>
 <div id="srt" style="display:none;position:fixed;top:8px;left:50%;transform:translateX(-50%);margin-top:28px;font:16px monospace;color:#ddd;text-shadow:0 0 4px #000;z-index:6;pointer-events:none"></div><div id="hud">
-  <div class="box"><div>🗝 <span id="kc">0</span>/3 &nbsp; ⚡ <span id="gc">0</span>/3 &nbsp; 📄 <span id="pc">0</span>/6</div><div id="hand"></div><div id="state">IT IS WANDERING</div><div id="clk" style="font-size:13px;opacity:.75;margin-top:3px">11:42 PM</div></div>
+  <div class="box"><div id="hsil">SILVER <span id="ghc">0/6</span></div><div id="hold3">🗝 <span id="kc">0</span>/3 &nbsp; ⚡ <span id="gc">0</span>/3 &nbsp; 📄 <span id="pc">0</span>/6</div><div id="hand"></div><div id="state">IT IS WANDERING</div><div id="clk" style="font-size:13px;opacity:.75;margin-top:3px">11:42 PM</div></div>
   <div class="box"><div class="lbl" id="nlbl" id="nlbl">YOUR NOISE</div><div class="bar"><i id="noise"></i></div><div id="oilw" style="display:none"><div class="lbl">OIL</div><div class="bar"><i id="oil" style="background:#d9a33a;width:100%"></i></div></div><div id="stamw" style="display:none"><div class="lbl">STAMINA</div><div class="bar" style="margin-bottom:0"><i id="stam"></i></div></div></div>
 </div>
 <div id="prompt"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
@@ -189,8 +190,10 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
     <button id="cont" style="display:none">CONTINUE</button>
     <div class="difs seg"><button class="dif" data-d="0">EASY</button><button class="dif sel" data-d="1">NORMAL</button><button class="dif" data-d="2">NIGHTMARE</button><button class="dif" data-d="4">TUTORIAL</button><button class="dif" data-d="3">EXPLORE</button></div>
     <p id="difn">The real game.</p>
+    <div class="difs seg"><button class="dif mpb sel" data-mp="house" type="button">THE HOUSE</button><button class="dif mpb" data-mp="yard" type="button">THE GRAVEYARD</button></div>
+    <p id="mapn">An old family house. The walls move, the rooms change, and the dead stand behind the glass.</p>
     <details class="more"><summary>Hear the story</summary><p>What everyone in town will tell you. The rest is hidden in the graveyard.</p><audio id="lorea" controls preload="none" src="voice/story.mp3" style="width:100%;max-width:420px;height:44px"></audio></details>
-    <details class="more"><summary>How to play</summary><p>Find the <b>map</b>, turn on the <b>generators</b>, open the gate. Stay quiet. If it catches you, you wake up again. You get five nights.</p>
+    <details class="more"><summary>How to play</summary><p><b>The House:</b> find <b>six silver coins</b> and ring the bell in the middle. The bell also warns you when the walls will move. Raise the lantern to see who is behind the glass.</p><p><b>The Graveyard:</b> find the <b>map</b>, turn on the <b>generators</b>, open the gate. Stay quiet. If it catches you, you wake up again. You get five nights.</p>
       <div class="keys kb"><b>W A S D</b><span>Move</span><b>Mouse</b><span>Look</span><b>C</b><span>Sneak (silent)</span><b>Shift</b><span>Run (LOUD)</span><b>E</b><span>Pick up / use</span><b>T</b><span>Throw a stone to distract it</span><b>Space</b><span>Hold your breath / break free</span><b>F</b><span>Raise the lantern</span><b>Tab</b><span>Bag, map, settings, all controls</span></div>
       <div class="keys tc"><b>Left thumb</b><span>Move</span><b>Right thumb</b><span>Look</span><b>SNEAK</b><span>Silent</span><b>RUN</b><span>LOUD</span><b>USE</b><span>Pick up / break free</span><b>THROW</b><span>Throw a stone to distract it</span><b>BREATH</b><span>Hold it when it is close</span><b>BAG</b><span>Map and settings</span></div></details>
     <details class="more"><summary>Options</summary>

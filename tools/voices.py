@@ -28,6 +28,7 @@ def make(w,t):
     elif w=='josiah': a=room(np.tanh(pitch(tts(t,'bm_fable',.88,'en-gb'),.9)*2)/1.6,.9,.2)
     elif w=='man1': a=room(tts(t,'am_fenrir',.93,'en-us'),.4,.12)
     elif w=='man2': a=room(tts(t,'bm_daniel',.86,'en-gb'),.9,.2)
+    elif w=='marg': a=room(tts(t,'bf_emma',.8,'en-gb'),1.5,.4,3000)
     elif w=='you': a=room(tts(t,'am_adam',.84,'en-us'),.8,.15)
     elif w.startswith('letter'): a=room(tts(t,['bf_emma','af_heart','bf_isabella','af_bella','bf_lily'][int(w[6:])%5],.9,'en-gb'),.4,.1)
     else: # the crawler: a deep throat with a whisper right on top of it
