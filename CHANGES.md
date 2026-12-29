@@ -1,5 +1,12 @@
 # What changed
 
+## The house changes behind your eyes
+- Walls, doors, holes, furniture and whole rooms change every couple of seconds, but only where you cannot see. A quick turn changes more. It also happens when you walk into a room: the door can end up in another wall.
+- Nothing in view ever changes by itself, except when the house slams a wall to trap you, and every place can always be reached.
+- The glass walls and the ghosts behind them are gone. The dead are only seen once, around the bell at the end.
+- The monster's holes are real openings in a broken Blender wall (`tools/blender/hole_model.py`): torn boards, splinters, claw marks, and you can see through to the other side.
+- Fixed: the monster could hunt a spot outside the house for ever, which also kept the last door locked.
+
 ## Sound that keeps up on slower computers
 - One short shared echo instead of two or more long ones, which were the heaviest part of the sound.
 - Larger sound buffer. If the browser reports dropouts during play, the game switches to light sound (no echo, larger buffer) by itself. The N key does it too.

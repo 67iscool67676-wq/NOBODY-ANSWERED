@@ -33,7 +33,7 @@
 Twelve new finds. Eight of them, plus one silver coin, open the tenth ending at the bell. Finds are remembered between games.
 
 ## The House
-The Voss house was built over the first graves, and the silver bell hangs in its middle. Josiah Voss built glass cells to keep the dead he had robbed. When the family died out, the house kept collecting: every watchman who heard the bell and did not answer ended up behind the glass. Margaret, who grew up there and died there in 1986, speaks to you from inside the walls.
+The Voss house was built over the first graves, and the silver bell hangs in its middle. Josiah Voss built glass cells to keep the dead he had robbed. When the family died out, the house kept collecting: every watchman who heard the bell and did not answer ended up in the house. Margaret, who grew up there and died there in 1986, speaks to you from inside the walls.
 Eleven cells are full. The twelfth has your name on it: THE NIGHT WATCHMAN, 1821. The glass was broken from the inside. Returning six belongings and ringing the bell lets the dead go. You stay, because somebody should keep watch.
 
 ## Safe rooms, the doll and the front door
