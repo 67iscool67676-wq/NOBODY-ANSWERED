@@ -1,5 +1,15 @@
 # What changed
 
+## Doors, fades and the endless hallway
+- Endless hallway: open any side door to get out (one time it may lead back into the same hallway; the next door works). It can only catch you once per visit, even if you die and start over. A message on screen says how to leave.
+- Every door opens: doors in walls, the doors in the last hallway and its side room, and the front door (which leads into the endless hallway once, then back inside).
+- Events fade to black and back instead of cutting suddenly.
+- "Open the door" only shows when you are looking at the door.
+- The first win no longer shows an old "only the tutorial" screen that wiped out the ending and threw you to the menu.
+- The death screen counts the things you found, not the old pages. The bag no longer lists rows of question marks.
+- Windows show a stormy night with a moon and bare trees. Doors and wood no longer glare white in the lantern light.
+- Checking the house when walls move takes less work, and restarting no longer leaves old obstacles behind.
+
 ## Deaths and a busier house
 - Bite: it climbs over you, pins both your arms, looks at you, then bites. You see your own arms and legs.
 - Drag: it grabs your ankle and pulls three times. Then you see it from the floor, dragging you off past your fallen lantern. SPACE or a click skips.
