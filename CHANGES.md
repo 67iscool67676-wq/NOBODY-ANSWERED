@@ -13,6 +13,14 @@
 - Every death moves the house much more.
 - Sneaking wears your legs out: after about 10 seconds you slow down and your knees crack, after about 15 you stumble and cannot crouch for 5 seconds. Standing rests them.
 
+## Rocks, stuns and fair deaths
+- In the house the monster only kills you when it has heard you and come after you. If it bumps into you while you are quiet, it goes past.
+- "Do not move" now really works. Your own quiet breathing used to give you away while you stood still.
+- Throw a rock (T, or THROW on a phone) and hit it to stun it for about 4 seconds. Bottles stun it for longer. Each hit in a row works a little less. After a stun it searches where you were standing.
+- A miss still makes a noise it will go and check. Rocks lie around the house and can be picked up again after you throw them.
+- The copy of you now says "Got you" and hunts you, instead of killing you on the spot.
+- All voices recorded again with a better voice model, real pauses, and far fewer effects.
+
 ## Doors, fades and the endless hallway
 - Endless hallway: open any side door to get out (one time it may lead back into the same hallway; the next door works). It can only catch you once per visit, even if you die and start over. A message on screen says how to leave.
 - If the monster gets you near the end of the changing hallway, you start again close to where you were, not from the first walk.
