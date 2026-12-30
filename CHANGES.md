@@ -1,5 +1,18 @@
 # What changed
 
+## Friends, fair deaths, secret rooms
+- Play with friends: up to four people in the same house with one monster. One player makes a game and gets a four-letter code. The house, items, doors, monster and win are shared. Works on the claude.ai page only.
+- If a player allows it, short bits of their voice are sent to the friends in the game, and the monster plays them from the wrong place.
+- He walks and runs with real recorded human motion, and his joints no longer snap.
+- Fair deaths: he screams first and needs time before he can grab. The death screen says what he heard, where, and how long the chase was.
+- New throat death that you see from the side. New bag (I) with items, notes and a map. New death screen without overlapping text.
+- Search drawers and shelves. Two secret rooms per game. Sometimes the walls box you in.
+- When the house moves near you, you hear it, dust falls and the lamps dip.
+- Knock ending: count his knocks and knock back the same number.
+- Voices: 18 lines recorded again as full sentences. Everything else gets quiet while somebody talks.
+- Removed random house noises, whispers, clock ticks and heartbeats. Shorter scare screams.
+- Scarier waiting: he comes near without having heard you, stops, and leaves. The gaps between scares are less even.
+
 ## Gray people, violent deaths, more hiding places
 
 **Gray people.** They stand still while you look at them and walk toward you when you do not. If one touches you it takes everything you carry. Your things are then together in one far room, and the game names the room.
