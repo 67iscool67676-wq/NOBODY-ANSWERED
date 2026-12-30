@@ -11,6 +11,7 @@
 - It may wait outside your wardrobe, breathing, with a claw on the door. Breathing is allowed then, moving is not.
 - The Watcher takes one step, once, after you have found four things.
 - Every death moves the house much more.
+- Sneaking wears your legs out: after about 10 seconds you slow down and your knees crack, after about 15 you stumble and cannot crouch for 5 seconds. Standing rests them.
 
 ## Doors, fades and the endless hallway
 - Endless hallway: open any side door to get out (one time it may lead back into the same hallway; the next door works). It can only catch you once per visit, even if you die and start over. A message on screen says how to leave.
