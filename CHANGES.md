@@ -3,6 +3,7 @@
 ## Doors, fades and the endless hallway
 - Endless hallway: open any side door to get out (one time it may lead back into the same hallway; the next door works). It can only catch you once per visit, even if you die and start over. A message on screen says how to leave.
 - If the monster gets you near the end of the changing hallway, you start again close to where you were, not from the first walk.
+- Each time it catches you in the last chase, it runs a little slower on the next try.
 - The view no longer spins by itself when the browser sends a mouse event without any movement.
 - The big table that comes and goes with the rooms is always solid.
 - Every door opens: doors in walls, the doors in the last hallway and its side room, and the front door (which leads into the endless hallway once, then back inside).
