@@ -1,5 +1,25 @@
 # What changed
 
+## Gray people, violent deaths, more hiding places
+
+**Gray people.** They stand still while you look at them and walk toward you when you do not. If one touches you it takes everything you carry. Your things are then together in one far room, and the game names the room.
+
+**Four new deaths**, all bloody: he swallows you, lifts you and cuts your throat, throws you across the room, or drags you to the ceiling.
+
+**The stone.** The first three rocks that hit him stun him. He catches the fourth.
+
+**Through the wall:** now half of all chases, if there is a plain wall between you.
+
+**Hiding.** Every wardrobe works, and there are ten new places: under the bed, under the dining table, in the bath, beside the boiler, behind coats.
+
+**Endings.** Each ending now says it is only one of six and how many are still hidden.
+
+**Quieter:** the whole game is about half as strong as before.
+
+**Less lag:** the surface detail on walls and floors takes 3 texture look-ups instead of 9 to 12, fewer lamps are lit at once, and the picture gets simpler sooner when the game runs slowly.
+
+**Voices:** five short lines recorded again.
+
 ## He is stronger, smarter and much worse to be caught by
 
 **Two new deaths**
