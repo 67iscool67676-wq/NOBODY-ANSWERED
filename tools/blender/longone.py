@@ -14,8 +14,8 @@ HIP, CHE, NB, NT = A(0, 1.24, 0), A(0, 1.46, -.01), A(0, 1.84, -.02), A(0, 2.60 
 J = {'hip': HIP, 'chest': CHE, 'head': HP, 'jaw': HP + A(0, -.055, .0)}; PAR = {'hip': None, 'chest': 'hip', 'jaw': 'head'}
 for i in range(NN_): J[f'n{i}'] = NB + (NT - NB) * i / NN_; PAR[f'n{i}'] = f'n{i-1}' if i else 'chest'
 PAR['head'] = f'n{NN_-1}'
-SH, EL, WR, KN = lambda s: A(s * .175, 1.765, -.01), lambda s: A(s * .235, 1.150, -.03), lambda s: A(s * .270, .480, .0), lambda s: A(s * .272, .352, .008)
-LH, LK, LA = lambda s: A(s * .080, 1.200, .0), lambda s: A(s * .098, .630, .03), lambda s: A(s * .105, .050, -.01)
+SH, EL, WR, KN = lambda s: A(s * .236, 1.765, -.01), lambda s: A(s * .330, 1.150, -.03), lambda s: A(s * .356, .480, .0), lambda s: A(s * .358, .352, .008)
+LH, LK, LA = lambda s: A(s * .092, 1.200, .0), lambda s: A(s * .112, .630, .03), lambda s: A(s * .118, .050, -.01)
 for i, s in enumerate((-1, 1)):
     for n, f, p in (('a%d', SH, 'chest'), ('a%de', EL, 'a%d'), ('a%dh', WR, 'a%de'), ('a%df', KN, 'a%dh'), ('l%d', LH, 'hip'), ('l%de', LK, 'l%d'), ('l%dh', LA, 'l%de')): J[n % i] = f(s); PAR[n % i] = p % i if '%' in p else p
 J['bell'] = A(0, 1.800, .082); PAR['bell'] = 'chest'; EY = lambda s: A(s * .0370, .0185, .0655); ER = lambda s: .0205 if s < 0 else .0180
@@ -23,7 +23,7 @@ for i, s in enumerate((-1, 1)): J[f'e{i}'] = HP + EY(s); PAR[f'e{i}'] = 'head'
 # every finger joint, the toes, both sides of the ribcage, shoulder blades, collarbones, the belly, the big muscles, brows and cheeks move by themselves
 lerp = lambda a, b, t: a + (b - a) * t
 def finger(s, f):
-    kn = KN(s); x = (f - 1.5) * .0235; c0 = kn + A(x * 1.2, .006 - abs(f - 1.4) * .008, .002); L = (.90, 1.08, 1.0, .82)[f]; d = A(x * 9.0 + s * .20, -1, .06); d /= np.linalg.norm(d); rf = np.random.RandomState(70 + f + (9 if s > 0 else 0)); w1 = A(rf.uniform(-.10, .10), 0, rf.uniform(-.06, .06))
+    kn = KN(s); x = (f - 1.5) * .0250; c0 = kn + A(x * 1.2, .006 - abs(f - 1.4) * .008, .002); L = (.90, 1.08, 1.0, .82)[f]; d = A(x * 9.0 + s * .20, -1, .06); d /= np.linalg.norm(d); rf = np.random.RandomState(70 + f + (9 if s > 0 else 0)); w1 = A(rf.uniform(-.10, .10), 0, rf.uniform(-.06, .06))
     c1 = c0 + d * .200 * L; c2 = c1 + (d + A(-x * 4, 0, .10) + w1) * .172 * L; c3 = c2 + (d + A(-x * 7, 0, .24) - w1) * .112 * L; return c0, c1, c2, c3
 def thumb(s): w, kn = WR(s), KN(s); t0 = lerp(w, kn, .30) + A(-s * .036, 0, .006); t1 = t0 + A(-s * .046, -.085, .066); t2 = t1 + A(-s * .004, -.100, .062); return t0, t1, t2, t2 + A(.006, -.070, .012)
 def jn(n, p_, q): J[n] = A(*q); PAR[n] = p_
@@ -46,28 +46,32 @@ spz = lambda y: -.035 - .050 * np.exp(-((y - 1.70) / .16) ** 2) + .022 * np.exp(
 # ---- hips: a bony cradle ----
 ell(HIP + A(0, .0, -.010), (.088, .062, .060), 'hip', .05)
 for s in (-1, 1):
-    ell((s * .082, 1.290, .018), (.030, .052, .040), 'hip', .035); cap((s * .098, 1.318, .028), (s * .050, 1.200, .040), .014, .012, 'hip', .03); ell((s * .100, 1.195, -.010), (.034, .044, .040), 'hip', .035)
-ell((0, 1.36, -.012), (.060, .115, .038), 'bly', .06)                                            # a waist you could close your hands round
+    ell((s * .070, 1.275, .004), (.052, .080, .058), 'hip', .05); ell((s * .062, 1.215, -.046), (.056, .070, .050), 'hip', .03); ell((s * .100, 1.195, -.006), (.046, .064, .052), 'hip', .04); ell((s * .078, 1.390, -.004), (.040, .090, .050), 'bly', .04)
+ell((0, 1.36, -.012), (.074, .118, .048), 'bly', .06)                                            # a waist you could close your hands round
 # ---- ribcage: long, narrow, every rib showing through the skin ----
-ell((0, 1.64, -.012), (.112, .205, .074), 'chest', .05); ell((0, 1.775, -.020), (.140, .052, .058), 'chest', .05); cap((0, 1.78, .050), (0, 1.60, .068), .012, .010, 'chest', .02)
+ell((0, 1.655, -.012), (.142, .215, .092), 'chest', .05); ell((0, 1.775, -.020), (.190, .070, .076), 'chest', .05); ell((0, 1.520, -.006), (.112, .130, .078), 'chest', .05)
 for s in (-1, 1):
-    for i in range(10):
-        y = 1.765 - i * .034; w = .116 + .008 * np.sin(i / 9 * np.pi) - .0022 * max(0, i - 6) ** 2; dp = .078; pts = []
-        for t in np.linspace(.10, 1 if i < 7 else .82 - .1 * (i - 7), 9): a = t * np.pi * .97; pts.append((s * w * np.sin(a), y - .070 * t + .012 * np.sin(a), -.012 - dp * np.cos(a)))
-        path(pts, lambda t: .0088, 'rb%d' % (s > 0), .010)
-    cap((s * .018, 1.800, .046), (s * .165, 1.812, .002), .011, .013, 'cl%d' % (s > 0), .016)               # collarbones
-    sc = 'sc%d' % (s > 0); cap((s * .045, 1.800, -.070), (s * .098, 1.610, -.092), .013, .009, sc, .025); cap((s * .045, 1.800, -.072), (s * .150, 1.795, -.040), .012, .014, sc, .025); cap((s * .098, 1.610, -.092), (s * .150, 1.780, -.040), .009, .012, sc, .025)
-    ell((s * .172, 1.782, -.010), (.036, .038, .036), 'cl%d' % (s > 0), .03)
-for i, y in enumerate(np.linspace(1.25, 1.83, 15)): b = 'hip' if y < 1.45 else 'chest'; cap((0, y, spz(y) - .022), (0, y - .008, spz(y) - .046 - .014 * np.exp(-((y - 1.74) / .1) ** 2)), .0135, .0085, b, .012)
-path([(0, y, spz(y) - .008) for y in np.linspace(1.22, 1.84, 12)], lambda t: .022, 'chest', .03)
+    ell((s * .088, 1.610, .010), (.056, .150, .074), 'rb%d' % (s > 0), .035)                                    # the side of the chest: it still opens when he breathes in
+    cap((s * .018, 1.800, .046), (s * .224, 1.812, .002), .016, .018, 'cl%d' % (s > 0), .035)               # collarbones
+    sc = 'sc%d' % (s > 0); ell((s * .092, 1.735, -.066), (.066, .080, .040), sc, .035)
+    ell((s * .230, 1.782, -.010), (.046, .044, .044), 'cl%d' % (s > 0), .03)
+def cl(i): return 'cl%d' % i
+for i, s in enumerate((-1, 1)):
+    sc = f'sc{i}'
+    ell((s * .086, 1.722, .052), (.084, .066, .044), cl(i), .014); ell((s * .142, 1.758, .040), (.066, .046, .042), cl(i), .018)      # chest muscle, cut by a deep line down the middle
+    ell((s * .092, 1.826, -.036), (.098, .050, .050), sc, .03); cap((s * .040, 1.925, -.036), (s * .190, 1.822, -.022), .036, .034, sc, .03)   # traps
+    ell((s * .146, 1.665, -.040), (.056, .140, .066), sc, .030); ell((s * .078, 1.690, -.086), (.068, .105, .040), sc, .020)                  # the back opens like a hood
+    for j in range(4): ell((s * (.118 - .006 * j), 1.600 - .034 * j, .038 - .004 * j), (.028, .016, .032), f'rb{i}', .010)                  # the small teeth of muscle over the ribs
+    for j in range(3): ell((s * .030, 1.505 - .054 * j, .052 - .006 * j), (.028, .025, .022), 'bly' if j else 'chest', .012)                # what is left of a belly
+path([(0, y, spz(y) - .008) for y in np.linspace(1.22, 1.84, 12)], lambda t: .030, 'chest', .04)
 # ---- the neck: windpipe, cords and seventeen bones ----
-nc = lambda t: NB + (NT - NB) * t + A(0, 0, -.012 * np.sin(t * np.pi)); nr = lambda t: .044 - .012 * np.sin(min(1, t * 1.05) * np.pi) ** .8 + .010 * max(0, t - .85) / .15
+nc = lambda t: NB + (NT - NB) * t + A(0, 0, -.012 * np.sin(t * np.pi)); nr = lambda t: .046 + .026 * np.exp(-(t / .10) ** 2) - .012 * np.sin(min(1, t * 1.05) * np.pi) ** .8 + .010 * max(0, t - .85) / .15
 for i in range(46): a, b = nc(i / 46), nc((i + 1) / 46); cap(a, b, nr(i / 46) * .80, nr((i + 1) / 46) * .80, nb(a[1] + .005), .03)
-for i in range(35): t = (i + .3) / 35; c = nc(t); r = nr(t); cap(c + A(0, 0, -r * .7), c + A(0, -.006, -r * .7 - .027), .0135, .0070, nb(c[1]), .008); ell(c, (r * .98, .0125, r * .95), nb(c[1]), .010); ell(c + A(0, .004, r * .62), (.0150, .0105, .0135), nb(c[1]), .008)
+for i in range(20): t = (i + .5) / 20; c = nc(t); r_ = nr(t); ell(c + A(0, 0, -r_ * .35), (r_ * .92, .058, r_ * .80), nb(c[1]), .03)   # thick, smooth, all muscle
 for s in (-1, 1):
-    for x0, z0, x1, z1, r in ((.060, .040, .020, .020, .0090), (.105, -.020, .036, -.012, .0100), (.030, .046, .014, .034, .0070), (.075, -.050, .026, -.034, .0085)):
+    for x0, z0, x1, z1, r in ((.070, .040, .024, .022, .0150), (.120, -.020, .036, -.012, .0165), (.030, .050, .012, .036, .0110), (.080, -.056, .024, -.036, .0160)):
         q = [A(s * (x0 + (x1 - x0) * ss(0, .22, np.array(t)) + .004 * np.sin(t * 9)), 1.800 + (.82 + DY) * t, z0 + (z1 - z0) * t - .010 * np.sin(t * np.pi) - .052 * t) for t in np.linspace(0, 1, 28)]
-        for a, b in zip(q, q[1:]): cap(a, b, r, r, nb((a[1] + b[1]) / 2) if a[1] > NB[1] else 'chest', .010)
+        for a, b in zip(q, q[1:]): cap(a, b, r, r, nb((a[1] + b[1]) / 2) if a[1] > NB[1] else 'chest', .016)
 ell((0, 1.835, -.010), (.066, .040, .046), 'chest', .05)
 # ---- head: long, hairless, skin over holes ----
 H = lambda x, y, z: HP + A(x, y, z)
@@ -99,9 +103,12 @@ claws = []
 for i, s in enumerate((-1, 1)):
     a, e, w, kn = SH(s), EL(s), WR(s), KN(s); n0, n1, n2, n3 = f'a{i}', f'a{i}e', f'a{i}h', f'a{i}f'
     cap(a, e, .0235, .0145, n0, .03); ell(lerp(a, e, .10), (.032, .055, .034), n0, .04); ell(lerp(a, e, .42) + A(0, 0, .010), (.022, .090, .026), f'mb{i}', .03); ell(lerp(a, e, .38) + A(0, 0, -.014), (.018, .085, .019), f'mt{i}', .025); cap(lerp(a, e, .15) + A(0, 0, -.018), e + A(0, .02, -.012), .008, .007, n0, .012)
-    ell(e, (.0235, .030, .0245), n1, .014); cap(e + A(0, .010, -.014), e + A(0, .004, -.034), .013, .007, n1, .012)
-    cap(e, w, .0150, .0118, n1, .02); ell(lerp(e, w, .20), (.0235, .090, .0235), f'mf{i}', .03); cap(e + A(s * .010, 0, .006), w + A(s * .010, .01, .002), .0085, .0070, n1, .008); cap(lerp(e, w, .3) + A(-s * .010, 0, .012), w + A(-s * .006, .0, .012), .0050, .0045, n1, .006); ell(w, (.0195, .0195, .0185), n1, .012)
-    ell(lerp(w, kn, .5), (.036, .058, .0165), n2, .016)                                           # the hand
+    ell(a + A(s * .018, -.014, 0), (.070, .086, .070), n0, .020); ell(a + A(s * .012, -.030, .036), (.046, .078, .040), n0, .008); ell(a + A(s * .008, -.030, -.038), (.046, .074, .038), n0, .008)   # shoulders like fists
+    ell(lerp(a, e, .44) + A(-s * .002, 0, .028), (.047, .125, .048), f'mb{i}', .012); ell(lerp(a, e, .40) + A(s * .010, 0, -.032), (.050, .150, .046), f'mt{i}', .012); ell(lerp(a, e, .32) + A(s * .034, 0, -.018), (.026, .110, .034), f'mt{i}', .008); cap(a, e, .034, .024, n0, .03)
+    ell(lerp(e, w, .19) + A(s * .020, 0, .008), (.040, .145, .041), f'mf{i}', .012); ell(lerp(e, w, .24) + A(-s * .018, 0, .012), (.032, .130, .034), f'mf{i}', .010); ell(lerp(e, w, .26) + A(0, 0, -.022), (.030, .130, .029), f'mf{i}', .010)
+    ell(e, (.0330, .036, .0330), n1, .014); cap(e + A(0, .010, -.010), e + A(0, .004, -.020), .020, .014, n1, .020)
+    cap(e, w, .0230, .0180, n1, .02); ell(lerp(e, w, .20), (.0235, .090, .0235), f'mf{i}', .03); cap(e + A(s * .010, 0, .006), w + A(s * .010, .01, .002), .0085, .0070, n1, .008); cap(lerp(e, w, .3) + A(-s * .010, 0, .012), w + A(-s * .006, .0, .012), .0050, .0045, n1, .006); ell(w, (.0235, .0225, .0220), n1, .012)
+    ell(lerp(w, kn, .5), (.046, .064, .0240), n2, .016)                                           # the hand
     for f in range(4):                                                                             # fingers like roots: far too long, knotted, spread
         c0, c1, c2, c3 = finger(s, f); ga, gb, gc = (f'g{i}{f}{b_}' for b_ in 'abc')
         cap(w, c0, .0105, .0108, n2, .012); ell(c0, (.0150, .0160, .0155), n2, .007); cap(c0, lerp(c0, c1, .5) + A(0, 0, -.004), .0098, .0078, ga, .005); cap(lerp(c0, c1, .5) + A(0, 0, -.004), c1, .0078, .0090, ga, .005); ell(c1, (.0138, .0150, .0138), gb, .005); cap(c1, c2, .0084, .0070, gb, .005); ell(c2, (.0112, .0124, .0112), gc, .005); cap(c2, c3, .0070, .0050, gc, .004); claws.append((c2, c3, gc, .062, .0066))
@@ -112,7 +119,9 @@ for i, s in enumerate((-1, 1)):
             for u_, v_ in zip(q, q[1:]): cap(u_, v_, r0, r1, n_, .007)
     h, k, an = LH(s), LK(s), LA(s); m0, m1, m2 = f'l{i}', f'l{i}e', f'l{i}h'
     cap(h, k, .0310, .0190, m0, .035); ell(lerp(h, k, .22), (.039, .125, .040), f'mq{i}', .04); cap(lerp(h, k, .1) + A(0, 0, .026), k + A(0, .03, .016), .0100, .0085, m0, .012); cap(lerp(h, k, .12) + A(-s * .018, 0, -.02), k + A(-s * .012, .02, -.012), .0095, .0070, m0, .012)
-    ell(k + A(0, .004, .008), (.0290, .0360, .0300), m1, .014); cap(k, an, .0195, .0128, m1, .02); ell(lerp(k, an, .22) + A(0, 0, -.012), (.0255, .098, .0280), f'mc{i}', .035); cap(k + A(0, -.02, .014), an + A(0, .03, .010), .0085, .0070, m1, .008); cap(lerp(k, an, .5) + A(0, 0, -.016), an + A(0, .0, -.026), .0060, .0070, m1, .010)
+    ell(lerp(h, k, .32) + A(s * .020, 0, .026), (.050, .185, .050), f'mq{i}', .014); ell(lerp(h, k, .38) + A(-s * .020, 0, .024), (.040, .170, .044), f'mq{i}', .010); ell(lerp(h, k, .36) + A(0, 0, -.034), (.050, .180, .044), m0, .014); ell(lerp(h, k, .80) + A(-s * .020, 0, .022), (.026, .056, .026), f'mq{i}', .008); cap(h, k, .040, .026, m0, .03)
+    ell(lerp(k, an, .24) + A(s * .018, 0, -.028), (.034, .130, .040), f'mc{i}', .010); ell(lerp(k, an, .22) + A(-s * .018, 0, -.028), (.032, .120, .038), f'mc{i}', .010); cap(k, an, .026, .018, m1, .02)
+    ell(k + A(0, .004, .008), (.0300, .0370, .0310), m1, .014); cap(k, an, .0195, .0128, m1, .02); ell(lerp(k, an, .22) + A(0, 0, -.012), (.0255, .098, .0280), f'mc{i}', .035); cap(k + A(0, -.02, .014), an + A(0, .03, .010), .0085, .0070, m1, .008); cap(lerp(k, an, .5) + A(0, 0, -.016), an + A(0, .0, -.026), .0060, .0070, m1, .010)
     ell(an, (.0195, .0200, .0205), m1, .012); ell(an + A(0, -.024, -.026), (.0190, .0190, .0230), m2, .014); ell(an + A(s * .004, -.020, .060), (.0290, .0165, .070), m2, .018)
     for f in range(5):
         x = (f - 2) * .0135; c0 = an + A(s * .004 + x, -.026, .115 - .004 * abs(f - 1.4)); L = (1.15, 1.05, 1, .9, .75)[f if s < 0 else f]; c1 = c0 + A(x * .30, .012, .042 * L); c2 = c1 + A(x * .15, -.018, .036 * L); cap(an + A(x * .6, -.004, .02), c0, .0085, .0086, m2, .012); cap(c0, c1, .0086, .0076, f'to{i}', .005); cap(c1, c2, .0076, .0054, f'to{i}', .004); claws.append((c1, c2, f'to{i}', .018, .0058))
@@ -128,7 +137,7 @@ def bbox(p, pad):
     if p[0] == 'e': c, r = p[1]; return c - r - pad, c + r + pad
     return H(-.07, -.27, -.01), H(.07, -.02, .16)
 def sm(a, b, k): h_ = np.maximum(k - np.abs(a - b), 0) / k; return np.minimum(a, b) - h_ * h_ * k * .25
-lo = A(-.62, -.34, -.24); hi = A(.62, 2.94 + DY, .26); n = np.ceil((hi - lo) / RES).astype(int); ax = [lo[i] + np.arange(n[i]) * RES for i in range(3)]; D = np.full(n, .5, np.float32)
+lo = A(-.74, -.34, -.26); hi = A(.74, 2.94 + DY, .26); n = np.ceil((hi - lo) / RES).astype(int); ax = [lo[i] + np.arange(n[i]) * RES for i in range(3)]; D = np.full(n, .5, np.float32)
 for op in '+-x':
     for p in P:
         if p[4] != op: continue
@@ -185,7 +194,7 @@ def tube(pts, r, wf, k, sd=6, closed=False):
         if i or closed: j0 = ((i - 1) % n) * sd; f += [[j0 + j, j0 + (j + 1) % sd, i * sd + (j + 1) % sd, i * sd + j] for j in range(sd)]
     surf_(v, f, w, k)
 wc = wb(('chest', 1)); wl = wb(('bell', 1))
-for h_ in (0, .013): tube([A(.078 * np.sin(a), 1.862 + h_ - .050 * np.cos(a) * (1 if np.cos(a) > 0 else .4) + .004 * np.sin(a * 5 + h_ * 90), -.018 + .088 * np.cos(a)) for a in np.arange(40) * 2 * np.pi / 40], .0066, lambda p: wc, 6, closed=True)
+for h_ in (0, .013): tube([A(.104 * np.sin(a), 1.880 + h_ - .064 * np.cos(a) * (1 if np.cos(a) > 0 else .3) + .004 * np.sin(a * 5 + h_ * 90), -.012 + (.092 if np.cos(a) > 0 else .100) * np.cos(a)) for a in np.arange(40) * 2 * np.pi / 40], .0066, lambda p: wc, 6, closed=True)
 tube([A(.004 * np.sin(t * 9), 1.806 - .060 * t, .080 + .006 * t) for t in np.linspace(0, 1, 8)], .0055, lambda p: wl, 6); tube([A(.012 + .02 * t, 1.800 - .16 * t, .078 + .012 * np.sin(t * 4)) for t in np.linspace(0, 1, 9)], .0045, lambda p: wb(('bell', .5), ('chest', .5)), 6)
 pr_ = [(.004, .000), (.012, -.002), (.017, -.010), (.019, -.024), (.023, -.038), (.031, -.050), (.033, -.054), (.029, -.053), (.018, -.036), (.004, -.012)]; sd = 18; v = [A(r_ * np.cos(a), 1.748 + y_, .087 + r_ * np.sin(a)) for r_, y_ in pr_ for a in np.arange(sd) * 2 * np.pi / sd]
 surf_(v, [[i * sd + j, i * sd + (j + 1) % sd, (i + 1) * sd + (j + 1) % sd, (i + 1) * sd + j] for i in range(len(pr_) - 1) for j in range(sd)], [wl] * len(v), 7); tube([A(0, 1.738, .087), A(0, 1.705, .087), A(0, 1.690, .087)], .0060, lambda p: wl, 7)
@@ -199,12 +208,12 @@ for off, fl_ in ((0, False), (-.0035, True)):
         for c in range(C_ - 1): q_ = [i * C_ + c, (i + 1) * C_ + c, (i + 1) * C_ + c + 1, i * C_ + c + 1]; f.append(q_[::-1] if fl_ else q_)
     surf_(v, f, w, 10)
 # what the grave left of his burial clothes
-NC, NR = 88, 13; cn = np.array([.30 + .26 * noise(A(c * .16, 3.1, 0)[None])[0] + .10 * noise(A(c * .9, 7.7, 0)[None])[0] for c in range(NC)]); cn = np.clip(cn, .07, .62); cut = [rr(0, 1) < .16 for _ in range(NC)]
+NC, NR = 88, 13;  cn = np.array([.30 + .26 * noise(A(c * .16, 3.1, 0)[None])[0] + .10 * noise(A(c * .9, 7.7, 0)[None])[0] for c in range(NC)]); cn = np.clip(cn, .07, .62); cut = [rr(0, 1) < .16 for _ in range(NC)]
 for sg in (1, -1):
     v, f, w = [], [], []
     for i in range(NR):
         for c in range(NC):
-            a = c / NC * 2 * np.pi; t = i / (NR - 1); L_ = cn[c] * t; flare = 1 + .42 * ss(0, .3, np.array(L_)) + .05 * np.sin(a * 11 + L_ * 9); y_ = 1.335 - L_ + .012 * np.sin(a * 3); v.append(A((.104 * flare + (.0022 if sg > 0 else 0)) * np.sin(a), y_, -.004 + (.074 * flare + (.0022 if sg > 0 else 0)) * np.cos(a)))
+            a = c / NC * 2 * np.pi; t = i / (NR - 1); L_ = cn[c] * t; flare = 1 + .42 * ss(0, .3, np.array(L_)) + .05 * np.sin(a * 11 + L_ * 9); y_ = 1.335 - L_ + .012 * np.sin(a * 3); v.append(A((.142 * flare + (.0022 if sg > 0 else 0)) * np.sin(a), y_, -.004 + (.096 * flare + (.0022 if sg > 0 else 0)) * np.cos(a)))
             lg = ss(.08, .42, np.array(L_)) * .72; sd_ = .5 + .5 * np.tanh(np.sin(a) * 2.5); w.append(wb(('hip', 1 - lg), ('l1', lg * sd_), ('l0', lg * (1 - sd_))))
     for i in range(NR - 1):
         for c in range(NC):
@@ -243,14 +252,14 @@ NN /= np.linalg.norm(NN, axis=1)[:, None] + 1e-12; T, TU, TK = map(np.array, (T,
 a3 = np.linalg.norm(np.cross(VV[T[:, 1]] - VV[T[:, 0]], VV[T[:, 2]] - VV[T[:, 0]]), axis=1); a2 = np.abs(cr2(TU[:, 1] - TU[:, 0], TU[:, 2] - TU[:, 0])); den = np.sqrt(a2 / np.maximum(a3, 1e-12)) * SIZE
 at = np.concatenate([VV[T], NN[T], axd[T], np.repeat(TK[:, None, None], 3, 1).astype(float), np.repeat(den[:, None, None], 3, 1)], 2); im, msk = raster(TU, T, at, SIZE); px = im[msk]
 Q, Nn, Dx, K, Dn = px[:, :3], px[:, 3:6], px[:, 6:9], np.round(px[:, 9]).astype(int), px[:, 10]; q = Q - HP; body = K == 0; X, Y, Z = q.T; hd = ss(2.50 + DY, 2.60 + DY, Q[:, 1]); y = Q[:, 1]
-al = (Q * Dx).sum(1)[:, None] * Dx; st = Q - al * .85; arm = ss(.150, .200, np.abs(Q[:, 0])) * (y < 1.74)
+al = (Q * Dx).sum(1)[:, None] * Dx; st = Q - al * .85; arm = ss(.215, .270, np.abs(Q[:, 0])) * (y < 1.74)
 f1 = ridge(st * 44 + fbm(Q * 14, 2)[:, None] * .7, 3); f2 = ridge(st * 120 + 4, 2); f3 = fbm(Q * 240, 3); pore = noise(Q * 420); wr = ridge(Q * A(16, 90, 16) + fbm(Q * 22, 2)[:, None] * 1.6, 2)
 nkm = ((y > 1.86) & (y < 2.58 + DY)) * 1.; hgt = f1 * .0016 + f2 * .0007 + f3 * .0007 + pore * .0002 + wr * (.0006 + .0016 * nkm + .0010 * hd * (Z < .05))
 ry = np.where(Y > MC - .012, .072, .094); mr = np.sqrt((X / MW) ** 2 + ((Y - MC + .012) / ry) ** 2); mr = np.where((Z > .0) & (hd > .5), mr, 9); an = np.arctan2(X, Y - MC)
 hgt += .0014 * np.sin(an * 26 + noise(Q * 40) * 1.5) * np.exp(-((mr - 1.25) / .28) ** 2) * hd                 # skin gathered round the hole
 v_ = np.clip(f1 * .5 + f3 * .5 + .25, 0, 1); pale, mid, dark = rgb(0x8f8168), rgb(0x54483a), rgb(0x2a221b)
 col = mix(np.tile(mid, (len(Q), 1)), pale, np.clip(.25 + .75 * v_, 0, 1)); mot = fbm(Q * 7 + 3, 4); col = mix(col, rgb(0x3f3a35), ss(-.05, .36, mot) * .75); col = mix(col, rgb(0x74483e), ss(.10, .5, fbm(Q * 13 + 9, 3)) * .32)
-vein = ss(.90, .985, ridge(Q * 17 + 3 + fbm(Q * 18, 2)[:, None] * 1.1, 1)) * ss(-.2, .2, fbm(Q * 5 + 1, 2)); col = mix(col, rgb(0x3c3550), vein * .55); hgt += vein * .0007 * body
+vein = ss(.90, .985, ridge(Q * 17 + 3 + fbm(Q * 18, 2)[:, None] * 1.1, 1)) * ss(-.2, .2, fbm(Q * 5 + 1, 2)); swl = ss(.88, .97, ridge(Q * A(26, 7, 26) + 5 + fbm(Q * 12, 2)[:, None] * .8, 1)) * np.maximum(arm, ss(1.55, 1.75, y) * (y < 1.86)) * ss(-.25, .1, fbm(Q * 5 + 1, 2)); col = mix(col, rgb(0x3c3550), np.maximum(vein * .55, swl * .5)); hgt += (vein * .0007 + swl * .0016) * body
 fold = ss(.80, .97, 1 - np.abs(wr)); col = mix(col, rgb(0x4a3b34), (nkm * .35 + .12) * ss(.1, .6, -wr + .2))
 rot = np.maximum((1 - ss(.30, 1.20, y)) * arm, (1 - ss(.02, .55, y)) * (np.abs(Q[:, 0]) < .20)); rot = np.clip(rot * (1.15 + .9 * fbm(Q * 11 + 4, 3)), 0, 1); col = mix(col, mix(np.tile(rgb(0x1d1614), (len(Q), 1)), rgb(0x3a2c26), v_), rot * .94)   # its hands and feet have died already
 sock = np.min([np.linalg.norm((q - A(s * .037, .022, .080)) / A(1, 1.22, 1.6), axis=1) for s in (-1, 1)], 0); sk = (1 - ss(.018, .034, sock)) * hd; col = mix(col, rgb(0x2a1714), (1 - ss(.026, .060, sock)) * hd * .75); ins = np.min([np.minimum(np.linalg.norm((q - A(s * .034, .028, .090)) / A(.0252, .0315, .0590), axis=1), np.linalg.norm((q - A(s * .042, .006, .088)) / A(.0225, .0315, .0470), axis=1)) for s in (-1, 1)], 0); sk = np.maximum(sk, 1 - ss(.96, 1.10, ins)) * hd; col = mix(col, rgb(0x010000), sk * body)

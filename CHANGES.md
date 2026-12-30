@@ -1,5 +1,24 @@
 # What changed
 
+## He is stronger, smarter and much worse to be caught by
+
+**Two new deaths**
+- **The head.** He lifts you by the head and pulls until it comes off. For a moment you still see out of it. The first death of a game is always this one, later ones are a mix.
+- **The stone.** The first rock of a night always works. After that he sometimes catches it, shakes his head and says "No. No. No.", tears off both your arms and runs away with them. You can look round and stagger until you bleed out (Space or a double tap skips it). He can never catch a bottle.
+
+**His body** has real muscle now, and no bones show anywhere.
+
+**Through the wall:** about one chase in five he comes through the wall instead of the door.
+
+**Mind tricks**, one at a time, never the same twice in a row
+- Steps that fall just after yours, and one more after you stop. Words on the screen that lie. The noise bar going up while you stand still. A door behind you. Running that never arrives. A rock left out as bait. A copy of the sack man's whistle that ends in a click. Loud steps going away, and then he comes back quietly.
+- In a chase he cuts you off instead of only following. If you work on a door or a window, he goes and waits near it.
+
+**Sneakier jump scares**
+- He stands far off in the dark and does nothing, but he is closer every time you look away.
+- He walks right behind you until you turn round.
+- Sometimes there is a sign and then nothing at all.
+
 ## Six ways to win
 
 Before, there was one way to win in the house: find six things and ring the bell. Now there are six. Your bag shows how far you are with each one, and the main menu counts the ones you have found.
