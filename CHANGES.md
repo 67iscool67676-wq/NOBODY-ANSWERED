@@ -1,5 +1,10 @@
 # What changed
 
+## Deaths and a busier house
+- Bite: it climbs over you, pins both your arms, looks at you, then bites. You see your own arms and legs.
+- Drag: it grabs your ankle and pulls three times. Then you see it from the floor, dragging you off past your fallen lantern. SPACE or a click skips.
+- The house changes about twice as often, still only where you are not looking. Big loud shifts come about every 40 seconds instead of 90.
+
 ## No more pieces appearing at the edge of your view
 - What gets drawn is now decided from the exact shape of the view (including looking up and down) right before each picture, with room to spare.
 - The next room through every opening is prepared in full 3D before you can see it.
