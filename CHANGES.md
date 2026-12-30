@@ -1,10 +1,40 @@
 # What changed
 
+## Smarter monster, better models, less noise, secrets
+
+**The monster thinks**
+- It works out where you need to go next and waits round the corner.
+- It remembers. Hide a lot and it starts tearing wardrobes open. Throw rocks a lot and it comes to where the rock came from.
+- It lies: you hear claws going away, but if you can still hear breathing, it never left.
+- It backs off after a while, so you never know how long you have.
+
+**Shapeshifting** about twice as often, and into more things: you, the man in the sack (the real one whistles), one of the things you need, a chair, a clock or a wardrobe. Look away and it has moved closer.
+
+**Nothing goes through walls**
+- Jump scares pick a direction with room for them. The one from the ceiling comes through a real hole.
+- The monster at the corner lies along the side hall and looks round it. Measured: about a third of it used to be inside the wall, now under 1%.
+
+**Models**
+- New in Blender: Annie's doll, the family photograph with real faces, a rubber duck and a golden egg.
+- `tools/surface.py` and `surf()` in `game.js`: woven cloth, wood grain, leather, scratched metal, pores, stains and cracks on every model, wall, floor and character. It is off on the fastest graphics setting.
+
+**From the 100 games**
+- The eye in the jar shows you what the monster sees (stand still for 5 seconds).
+- Stand still at a closed door to listen through it.
+- Look out of a window for too long and something may hit it.
+
+**Easier and quieter**
+- Stamina lasts more than twice as long and comes back sooner.
+- About a third fewer sounds. The droning chase music is gone: only the monster itself tells you it is near.
+
+**Secrets**: seven golden eggs and a few other things nobody tells you about.
+
 ## Voices, sound, smarter monster, new closet death
 
 **The player talks**
 - You scream, beg and call for help in every death, and the shouts get further away as you are dragged off. When you wake up you say something ("Ugh... what the hell happened?").
-- All 148 spoken lines recorded again with a more natural voice (Pocket TTS by Kyutai, weights CC BY 4.0, https://github.com/kyutai-labs/pocket-tts). The voices are made up, not copies of real people.
+- Every spoken line recorded again with acting: the monster whispers, the ghosts cry, you sound scared. Made with Chatterbox Turbo by Resemble AI (MIT) in voices that volunteers donated for exactly this (Unmute Voice Donation Project, CC0) and the voice of Alba MacKenna (CC BY 4.0).
+- The browser's robot voice is gone for good. Before, a line that failed to load was read out by it. Now the game loads the recording again.
 
 **Closet death**
 - If it finds you in a wardrobe: claws feel along the slats, both doors are torn open, it leans in, pulls you out and drags you away.

@@ -15,6 +15,7 @@ body.dying #ctr,body.dying #dot{display:none!important}
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#d8d2c4;font-family:'Special Elite',Georgia,serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#eggs{margin:6px auto 0;background:none;border:0;color:#d9b65a;font:inherit;font-size:14px;letter-spacing:1px;cursor:pointer;padding:6px}body.eyv #gc,body.eyv>canvas{filter:saturate(.3) contrast(1.1) brightness(2)}
 canvas{cursor:none;display:block;position:fixed;inset:0;width:100%;height:100%}
 .fx{position:fixed;inset:0;pointer-events:none}
 #vig{background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.85) 100%)}
@@ -195,7 +196,7 @@ body.dying #ctr,body.dying #dot{display:none!important}
 
 
 <div id="start" class="screen"><div class="menu">
-  <div class="mt"><h1>THE CRAWLER</h1><h2>It cannot see you. It can hear everything.</h2></div>
+  <div class="mt"><h1>THE CRAWLER</h1><h2>It cannot see you. It can hear everything.</h2><button id="eggs" type="button" style="display:none"></button></div>
   <div class="mb">
     <button id="go" class="loading">PLAY</button>
     <button id="cont" style="display:none">CONTINUE</button>
@@ -232,7 +233,7 @@ body.dying #ctr,body.dying #dot{display:none!important}
 <div id="pause" class="screen"><h1 style="font-size:60px">PAUSED</h1><h2>It is still listening.</h2><button class="dif sfix" type="button" style="margin-bottom:10px">🔇 No sound? Click here</button><button id="resume">CONTINUE</button><p id="sndd" role="status" style="margin:8px 0;font-size:13px;opacity:.7"></p><button class="dif tomenu" data-ask="1" style="margin-top:10px">MAIN MENU</button><button class="dif micb" type="button" style="margin-top:12px">🎤 LET IT HEAR YOU: OFF</button><p class="micr" role="status" style="margin:4px 0;font-size:14px;max-width:46ch"></p><p style="margin:16px 0 4px">Laggy? Change the graphics:</p><div class="difs"><button class="dif gfx" data-g="0">FASTEST</button><button class="dif gfx" data-g="1">LOW</button><button class="dif gfx" data-g="2">HIGH</button></div></div>
 <div id="dead" class="screen" style="background:#070000"><h1 id="deadh">YOU DIED</h1><h2 id="deadsub">It heard you.</h2><canvas id="rep" width="340" height="340" style="display:none;border:1px solid #3a0a0a;margin:6px auto;max-width:70vw;max-height:38vh"></canvas><div id="replbl" style="color:#c99;font-size:15px;margin-bottom:10px;max-width:80vw;text-align:center"></div><button id="retry">TRY AGAIN</button><button class="dif tomenu" style="margin-top:10px">MAIN MENU</button></div>
 <div id="win" class="screen"><h1 id="winh" style="color:#c9b98a;text-shadow:0 0 30px #553">YOU ESCAPED</h1><h2 id="winsub"></h2><p id="winstat"></p><button id="again">PLAY AGAIN</button> <button id="credb" style="background:#1b1b1b;border-color:#444">CREDITS</button><button class="dif tomenu" style="margin-top:10px">MAIN MENU</button></div>
-<div id="cred"><div class="roll"><h1>THE CRAWLER</h1><p>a graveyard escape</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>HUMAN BASE MODEL<br>MakeHuman (CC0)</p><p>THE CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
+<div id="cred"><div class="roll"><h1>THE CRAWLER</h1><p>a house that hunts you</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>HUMAN BASE MODEL<br>MakeHuman (CC0)</p><p>THE CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
 <div id="err" class="screen" role="alert"><h2 id="errh">The game could not start.</h2><p id="errw" style="max-width:60ch"></p><p id="errd" style="max-width:60ch;font:13px monospace;opacity:.75"></p><button onclick="location.reload()">TRY AGAIN</button></div>
 <script>
 // says what really went wrong instead of blaming WebGL for everything

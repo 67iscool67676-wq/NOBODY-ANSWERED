@@ -8,6 +8,8 @@ exp = cut('def export():', 'export()\n# ---- preview').replace("(ao * q) ** 1", 
 from mathutils import noise
 AMT = dict(rock=.9, sackman=.75, sackarm=.75, watcher=.7, watcharm=.7)
 def grime(p): return 1 + AMT.get(NAME[0], .25) * (.6 * noise.noise(p * 9) + .4 * noise.noise(p * 34))
+PH = {}
+exp = exp.replace("elif mat == 'canvas':", "elif mat == 'photo': a_ = PH[id(me)]; u = (((co.x - a_[0]) / a_[2] + .5) * .5 + .5 * a_[4], ((co.y - a_[1]) / a_[3] + .5) * .5 + .5 * a_[5])\n                        elif mat == 'canvas':").replace("('paper', 'canvas')", "('paper', 'canvas', 'photo')").replace("ao * q ** 1.9", "ao * q ** (1. if name in ('doll', 'photo', 'duck', 'egg') else 1.9)")
 NAME = ['']; exp = exp.replace("flat = name in", "NAME[0] = name; flat = name in"); W = HH = 1; exec(exp)
 def robe(prof, folds=.12, n=72, seed=1, hem=.05, lean=0):
     """a hanging coat: rings of (height, half width, half depth), folds deepest at the bottom"""
@@ -29,11 +31,91 @@ def rk(p):
         v = Vector(n_).normalized(); h = q.dot(v) * d
         if h > .74: d -= (h - .74) * .85
     return q * (d + .025 * noise.noise(q * 9))
-blob(.088, .066, .076, 0, 0, 0, 'cloth', (.62, .57, .50), 4, f=rk)
+blob(.088, .066, .076, 0, 0, 0, 'stone', (.50, .47, .43), 4, f=rk)
 # ---- an old bottle, middle at the origin so it spins ----
 model('bottle'); B0 = TR(0, -.13, 0)
-lathe([(.030, .004), (.039, .0), (.041, .02), (.041, .135), (.036, .158), (.018, .185), (.0145, .20), (.0145, .235), (.019, .238), (.019, .250), (.0145, .252)], 0, 0, 0, 'plain', 24, (.10, .24, .11), B0)
+lathe([(.030, .004), (.039, .0), (.041, .02), (.041, .135), (.036, .158), (.018, .185), (.0145, .20), (.0145, .235), (.019, .238), (.019, .250), (.0145, .252)], 0, 0, 0, 'glass', 24, (.16, .40, .20), B0)
 lathe([(.0418, .045), (.0424, .05), (.0424, .112), (.0418, .118)], 0, 0, 0, 'cloth', 24, (.62, .52, .34), B0); lathe([(.012, .25), (.0135, .254), (.012, .272), (.009, .274)], 0, 0, 0, 'cloth', 12, (.50, .34, .18), B0)
+# ---- Annie's doll: cracked porcelain, one glass eye left, a lace dress nobody washed ----
+model('doll'); PO = (.80, .70, .60); LA = (.66, .60, .50); DR = (.30, .10, .11); HR = (.085, .045, .025); rnd = random.Random(4)
+def dh(p):
+    q = p.copy(); f = max(0, p.z) ** .6; ax = abs(p.x); q.x *= 1 - .20 * max(0, -p.y - .1); q.z *= 1 - .10 * max(0, -p.y)
+    for e in (-.36, .36): q -= p * (.13 if e < 0 else .30) * math.exp(-((p.x - e) ** 2 / .022 + (p.y - .04) ** 2 / .014)) * f          # eye sockets, the left one is a hole
+    q.z += .13 * math.exp(-(p.x ** 2 / .005 + (p.y + .17) ** 2 / .009)) * f; q.z += .05 * math.exp(-(p.x ** 2 / .003 + (p.y + .02) ** 2 / .03)) * f      # button nose and bridge
+    q.z += .075 * math.exp(-((ax - .46) ** 2 + (p.y + .30) ** 2) / .040) * f; q.z += .10 * math.exp(-(p.x ** 2 / .030 + (p.y + .74) ** 2 / .016)) * f         # round cheeks, small chin
+    q.z += .065 * math.exp(-(p.x ** 2 / .016 + (p.y + .435) ** 2 / .0016)) * f; q.z += .070 * math.exp(-(p.x ** 2 / .010 + (p.y + .525) ** 2 / .0020)) * f; q.z -= .050 * math.exp(-(p.x ** 2 / .022 + (p.y + .478) ** 2 / .0006)) * f
+    for e in (-.36, .36): q.z += .030 * math.exp(-((p.x - e) ** 2 / .030 + (p.y - .21) ** 2 / .002)) * f
+    return q
+HX, HY = 0, .485; blob(.090, .106, .094, HX, HY, .012, 'plain', PO, 6, f=dh); m_, k_, t_ = PARTS['doll'].pop(); add(m_, k_, t_, None, 180, [('DECIMATE', dict(ratio=.34))])
+blob(.0215, .0215, .0205, .0325, HY + .0045, .0765, 'plain', (.95, .93, .88), 3); blob(.0125, .0125, .005, .0325, HY + .0035, .0945, 'plain', (.16, .30, .42), 3); blob(.0062, .0062, .004, .0325, HY + .0035, .0982, 'black', sub=2)
+blob(.0180, .0190, .010, -.0325, HY + .004, .0790, 'black', sub=3)
+for a in (-.5, -.2, .1, .4, .7): tube([(.0325 + math.sin(a) * .019, HY + .0045 + math.cos(a) * .0165, .0915), (.0325 + math.sin(a) * .026, HY + .0045 + math.cos(a) * .026, .0975)], .0011, .0003, 'black', 4)
+for s_, t_ in ((-1, .12), (1, -.04)): tube([(s_ * .014, HY + .030 + t_ * .01, .1005), (s_ * .032, HY + .037, .0965), (s_ * .052, HY + .030, .083)], .0022, .0009, 'plain', 5, HR)
+for s_ in (-1, 1): blob(.017, .014, .004, s_ * .047, HY - .034, .0770, 'plain', (.70, .30, .26), 3, M=None)
+blob(.0125, .0050, .005, 0, HY - .0455, .0975, 'plain', (.52, .06, .07), 3); blob(.0095, .0058, .005, 0, HY - .0555, .0965, 'plain', (.52, .06, .07), 3)
+def crk(pts, r=.0011):
+    P_ = [pts[0]]
+    for a, b in zip(pts, pts[1:]):
+        for t in (.33, .66, 1): P_.append(tuple(a[i] + (b[i] - a[i]) * t + rnd.uniform(-.0022, .0022) * (t < 1) for i in range(3)))
+    o = []
+    for p in P_:      # keep the crack on the skin of the face
+        v = Vector(((p[0]) / .090, (p[1] - HY) / .106, max(.02, p[2] - .012) / .094)).normalized(); q = dh(v); o.append((q.x * .0905, HY + q.y * .1066, .012 + q.z * .0948))
+    tube(o, r, r * .35, 'black', 4)
+crk([(-.040, HY + .020, .08), (-.046, HY + .050, .07), (-.030, HY + .085, .05)], .0018); crk([(-.046, HY + .050, .07), (-.070, HY + .062, .045)]); crk([(-.034, HY - .014, .09), (-.046, HY - .045, .08), (-.036, HY - .075, .07)], .0016); crk([(-.046, HY - .045, .08), (-.068, HY - .052, .05)]); crk([(-.022, HY + .012, .09), (.004, HY + .040, .1), (.012, HY + .075, .07)])
+def hair(p):
+    q = p.copy()
+    if p.z > .0 and p.y < .50 + .10 * math.sin(p.x * 7): q *= .86
+    if p.y < -.25: q *= .9
+    return q * (1 + .035 * math.sin(math.atan2(p.x, p.z + .001) * 26 + p.y * 2))
+blob(.099, .114, .100, HX, HY + .003, .002, 'plain', HR, 4, f=hair)
+for i in range(22):         # long ringlets, some fallen out
+    a = 1.02 + i / 21 * 4.24; x, z = math.sin(a) * .094, math.cos(a) * .092; L = rnd.uniform(.12, .20) * (.55 if rnd.random() < .16 else 1); r_ = .0095; n_ = 18
+    tube([(x * (1 + .16 * t / n_) + math.cos(t * 1.4 + i) * r_ * min(1, t / 4), HY + .035 - L * t / n_, z * (1 + .12 * t / n_) + math.sin(t * 1.4 + i) * r_ * min(1, t / 4)) for t in range(n_)], .0085, .0042, 'plain', 5, tuple(c * rnd.uniform(.7, 1.5) for c in HR))
+for i in range(9): x = -.056 + i * .014; tube([(x * .7, HY + .098, .050), (x, HY + .072, .083 - abs(x) * .35), (x * 1.08, HY + .043 + rnd.uniform(-.006, .006), .0985 - abs(x) * .45)], .0085, .0030, 'plain', 6, tuple(c * rnd.uniform(.8, 1.5) for c in HR))
+for s_ in (-1, 1): blob(.030, .017, .010, .034 + s_ * .024, HY + .104, .030, 'cloth', DR, 3, TR(0, 0, 0, 0, 0, 0)); tube([(.034, HY + .104, .034), (.034 + s_ * .020, HY + .070, .062), (.034 + s_ * .026, HY + .045, .072)], .0065, .0040, 'cloth', 5, DR)
+blob(.010, .010, .010, .034, HY + .104, .036, 'cloth', DR, 2)
+add(robe([(.022, .180, .165), (.07, .172, .155), (.15, .130, .112), (.22, .092, .078), (.27, .078, .064), (.33, .082, .062), (.372, .060, .048), (.392, .028, .027)], .20, 84, seed=3, hem=.014), 'cloth', DR, None, 180)
+for y, rr_, dd in ((.030, .184, .010), (.052, .180, .007)):      # lace at the hem
+    n = 96; bm = bmesh.new(); A = [bm.verts.new((math.cos(i / n * 6.2832) * rr_ * (1 + .05 * math.sin(i / n * 6.2832 * 9)), y + .012, math.sin(i / n * 6.2832) * rr_ * .93 * (1 + .05 * math.sin(i / n * 6.2832 * 9)))) for i in range(n)]; B = [bm.verts.new((v.co.x * 1.06, y - dd - .006 * (i % 3 == 0), v.co.z * 1.06)) for i, v in enumerate(A)]
+    for i in range(n): bm.faces.new((A[i], A[(i + 1) % n], B[(i + 1) % n], B[i])); bm.faces.new((B[i], B[(i + 1) % n], A[(i + 1) % n], A[i])) if False else None
+    bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.0025); add(bm2me(bm), 'cloth', LA, None, 60)
+n = 60; bm = bmesh.new(); A = [bm.verts.new((math.cos(i / n * 6.2832) * .034, .392, math.sin(i / n * 6.2832) * .032)) for i in range(n)]; B = [bm.verts.new((math.cos(i / n * 6.2832) * (.082 + .007 * (i % 5 != 0)), .368 + .008 * math.sin(i / n * 6.2832 * 10), math.sin(i / n * 6.2832) * (.070 + .007 * (i % 5 != 0)))) for i in range(n)]
+for i in range(n): bm.faces.new((A[i], B[i], B[(i + 1) % n], A[(i + 1) % n]))
+bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=.003); add(bm2me(bm), 'cloth', LA, None, 60)
+box(.150, .016, .004, 0, .272, .066, 'cloth', .002, LA)
+for s_ in (-1, 1):
+    blob(.034, .036, .032, s_ * .084, .338, .004, 'cloth', DR, 4, f=lambda p: p * (1 + .07 * math.sin(math.atan2(p.x, p.z) * 11))); tube([(s_ * .098, .322, .006), (s_ * .132, .262, .030), (s_ * .128, .214, .072)], .0170, .0140, 'plain', 10, PO); lathe([(.020, 0), (.024, .006), (.019, .012)], 0, 0, 0, 'cloth', 16, LA, TR(s_ * .103, .306, .010, .35, 0, s_ * .5))
+    W_ = Vector((s_ * .127, .205, .082)); blob(.0135, .0150, .0100, *W_, 'plain', PO, 3)
+    for i in range(4): f_ = Vector((s_ * (.007 - i * .0052), -.013, .008)); tube([tuple(W_ + f_ * .6), tuple(W_ + f_ * 1.5 + Vector((0, -.002, .003))), tuple(W_ + f_ * 2.1 + Vector((0, -.004, .001)))], .0040, .0026, 'plain', 6, PO)
+    tube([tuple(W_), tuple(W_ + Vector((-s_ * .012, -.002, .012)))], .0044, .0030, 'plain', 6, PO)
+    tube([(s_ * .055, .072, .090), (s_ * .072, .064, .170), (s_ * .080, .044, .262)], .0290, .0205, 'cloth', 14, LA)
+    for k in range(4): t = .25 + k * .22; tube([(s_ * (.064 + .016 * t), .069 - .020 * t, .130 + .125 * t), (s_ * (.0644 + .016 * t), .0688 - .020 * t, .137 + .125 * t)], .0275 - .0052 * t, .0272 - .0052 * t, 'cloth', 14, DR)
+    blob(.0240, .0300, .0400, s_ * .082, .044, .290, 'leather', (.030, .022, .022), 3, f=lambda p: Vector((p.x * (1 + .12 * max(0, p.z)), p.y * (1 + .25 * max(0, p.y) * (p.z > 0)), p.z))); tube([(s_ * .082 - .022, .046, .272), (s_ * .082, .058, .264), (s_ * .082 + .022, .046, .272)], .0035, .0035, 'leather', 5, (.030, .022, .022)); blob(.004, .004, .003, s_ * .082 + .022, .050, .272, 'brass', sub=2)
+# ---- the family photograph: three real faces, one of them scratched away ----
+model('photo'); MF = TR(0, .17, 0, -.2); rnd = random.Random(8)
+for w, h, x, y in ((.285, .030, 0, .165), (.285, .030, 0, -.165), (.030, .36, .1275, 0), (.030, .36, -.1275, 0)): box(w, h, .022, x, y, 0, 'brass', .007, M=MF, seg=3)
+for w, h, x, y in ((.232, .008, 0, .148), (.232, .008, 0, -.148), (.008, .30, .110, 0), (.008, .30, -.110, 0)): box(w, h, .030, x, y, 0, 'brass', .003, (.7, .7, .7), M=MF)
+for sx in (-1, 1):
+    for sy in (-1, 1): blob(.017, .017, .008, sx * .1275, sy * .165, .012, 'brass', sub=3, M=MF)
+box(.225, .30, .006, 0, 0, -.004, 'paper2', .001, (.42, .36, .27), M=MF)
+def oval(cx, cy, w, h, z, qx, qy):
+    n = 40; bm = bmesh.new(); c = bm.verts.new((cx, cy, z)); R_ = [bm.verts.new((cx + math.cos(i / n * 6.2832) * w / 2, cy + math.sin(i / n * 6.2832) * h / 2, z)) for i in range(n)]
+    for i in range(n): bm.faces.new((c, R_[i], R_[(i + 1) % n]))
+    me = add(bm2me(bm), 'photo', (.86, .80, .68), MF, 30); PH[id(me)] = (cx, cy + .17, w, h, qx, qy); tube([(cx + math.cos(i / 36 * 6.2832) * w / 2, cy + math.sin(i / 36 * 6.2832) * h / 2, z) for i in range(37)], .0024, .0024, 'brass', 6, M=MF)
+oval(-.050, .062, .094, .124, .0015, 0, 1); oval(.052, .062, .094, .124, .0015, 1, 1); oval(0, -.076, .082, .108, .0015, 0, 0)
+for i in range(26): a = rnd.uniform(-.5, .5); x, y = .052 + rnd.uniform(-.012, .012), .070 + rnd.uniform(-.020, .024); L = rnd.uniform(.012, .026); tube([(x - math.cos(a) * L, y - math.sin(a) * L, .0030), (x + math.cos(a) * L, y + math.sin(a) * L, .0030)], .0011, .0007, 'plain', 4, (.82, .78, .70), MF)
+box(.03, .2, .008, 0, -.03, -.05, 'wood', .003, M=MF @ TR(0, 0, 0, .35))
+# ---- a rubber duck. It has seen everything that happened in that bath ----
+model('duck'); YE = (.95, .66, .05)
+def bd(p): q = p.copy(); q.y += .55 * max(0, -p.z - .35) * (p.y > -.2); q.y = max(q.y, -.62); return q
+blob(.052, .042, .066, 0, .028, 0, 'rubber', YE, 5, f=bd); blob(.034, .034, .034, 0, .090, .030, 'rubber', YE, 5)
+blob(.019, .0065, .020, 0, .086, .066, 'rubber', (.90, .24, .03), 4, f=lambda p: Vector((p.x, p.y + .5 * p.z * p.z, p.z))); blob(.015, .0050, .015, 0, .079, .062, 'rubber', (.75, .18, .03), 3)
+for s_ in (-1, 1): blob(.0062, .0072, .004, s_ * .0145, .098, .0605, 'black', sub=3); blob(.0018, .0018, .0014, s_ * .0145 + .0018, .1005, .0643, 'plain', (1, 1, 1), 1); blob(.012, .022, .036, s_ * .049, .034, -.008, 'rubber', YE, 4, TR(0, 0, 0, 0, 0, 0))
+# ---- a golden egg, engraved ----
+model('egg')
+blob(.040, .054, .040, 0, .054, 0, 'gold', (1, 1, 1), 5, f=lambda p: p * (1 - .12 * p.y * p.y * (p.y > 0)) * (1 - .018 * (abs(p.y) < .30) * (math.sin(math.atan2(p.x, p.z) * 14 + p.y * 16) > .55) - .02 * (abs(abs(p.y) - .34) < .022)))
+for i in range(8): a = i / 8 * 6.2832; blob(.0052, .0052, .0040, math.sin(a) * .0402, .054, math.cos(a) * .0402, 'plain', (.45, .02, .03), 2)
+
 # ---- the man in the sack: small, thin, polite. He only ever wants you to follow ----
 SK = (.60, .47, .30); CT = (.17, .15, .13); SKIN = (.50, .42, .35)
 model('sackman')
@@ -48,11 +130,11 @@ def sk(p):
     q *= 1 + (.05 * math.sin(a * 7 + p.y * 3) * (lo * 1.6 + .25)) + .035 * noise.noise(p * 2.4) + .012 * noise.noise(p * 8); q.x += .20 * up * abs(p.x) / (abs(p.x) + .05) * (1 if p.x > 0 else -1) * (abs(p.x) > .3)   # two empty corners on top
     for s in (-1, 1): q -= p * .20 * math.exp(-((p.x - s * .36) ** 2 + (p.y - .10) ** 2) / .022) * (p.z > 0)
     q -= p * .06 * math.exp(-((p.y + .28 - .25 * abs(p.x)) ** 2) / .004) * (abs(p.x) < .5) * (p.z > 0); return q
-MH = TR(.02, 1.62, .015, .10, 0, -.10); blob(.140, .185, .135, 0, 0, 0, 'cloth', SK, 5, MH, sk)
+MH = TR(.02, 1.62, .015, .10, 0, -.10); blob(.140, .185, .135, 0, 0, 0, 'burlap', SK, 5, MH, sk)
 for s in (-1, 1): blob(.034, .040, .018, s * .051, .021, .097, 'black', sub=3, M=MH); blob(.0060, .0060, .004, s * .048, .022, .1145, 'flame', sub=1, M=MH)
 mo = [(x, -.063 + 1.7 * x * x + rnd.uniform(-.002, .002), .1225 - 4.3 * x * x) for x in [(-.080 + i * .0160) for i in range(11)]]; tube(mo, .0030, .0030, 'black', 5, M=MH)
 for x, y, z in mo[1:-1]: tube([(x - .003, y - .012, z + .000), (x + .002, y, z + .005), (x + .003, y + .012, z + .001)], .0020, .0020, 'black', 4, M=MH)
-for y in (0, .014): lathe([(.058, 1.425 + y), (.067, 1.432 + y), (.058, 1.440 + y)], .01, 0, 0, 'cloth', 18, (.40, .30, .16))
+for y in (0, .014): lathe([(.058, 1.425 + y), (.067, 1.432 + y), (.058, 1.440 + y)], .01, 0, 0, 'burlap', 18, (.40, .30, .16))
 tube([(.03, 1.43, .06), (.05, 1.34, .115), (.045, 1.22, .135), (.055, 1.12, .135)], .0075, .006, 'cloth', 6, (.40, .30, .16))
 # his left hand holds the edge of the wall
 def hold(): limb_([(-.185, 1.29, 0), (-.27, 1.06, .07), (-.20, 1.10, .24)], [.056, .045, .036], 10)
@@ -109,6 +191,7 @@ if len(sys.argv) > 2:
     p = sys.argv[2]; old = json.loads(open(p).read()[len('window.HMODELS='):].rstrip().rstrip(';')); new = json.loads(open(OUT + '/h_more.js').read()[len('window.HMODELS='):].rstrip(';')); old.update(new); open(p, 'w').write('window.HMODELS=' + json.dumps(old, separators=(',', ':')) + ';'); print('merged', list(new))
 # ---- preview ----
 C = dict(wood=(.16, .07, .035), brass=(.5, .35, .12), iron=(.05, .05, .055), black=(.005, .005, .005), flame=(1, .6, .2), mirror=(.1, .12, .13), cloth=(.5, .5, .5), plain=(.6, .6, .6))
+C.update(stone=(.5, .48, .45), glass=(.1, .25, .12), burlap=(.6, .47, .3), leather=(.1, .05, .04), photo=(.6, .5, .4), paper2=(.6, .5, .4), rubber=(.9, .6, .1), gold=(.9, .6, .2))
 P0 = dict(rock=(-1.2, .9, 0, 5), bottle=(-.55, .9, 0, 3.2), sackman=(.5, 0, 0, 1), sackarm=(.5 + .185, 1.29, 0, 1), watcher=(1.9, 0, 0, 1), watcharm=(1.9 + .25, 1.88, 0, 1))
 for name, parts in PARTS.items():
     if name not in P0: continue

@@ -16,7 +16,7 @@ A first-person 3D horror game that runs in your browser. Something blind lives i
 - **Tab** — bag, map and every other control
 
 ## Credits
-- Voices: made with Pocket TTS by Kyutai (weights CC BY 4.0), in made-up voices.
+- Voices: made with [Chatterbox Turbo](https://github.com/resemble-ai/chatterbox) by Resemble AI (MIT). They speak in voices donated by volunteers of the Unmute Voice Donation Project (CC0) and the voice of Alba MacKenna (CC BY 4.0), from [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices)
 - Game, story and code: the creator of The Crawler
 - Zombie model and textures: [HorrorGameMaker.com](https://www.horrorgamemaker.com)
 - 3D engine: [three.js](https://threejs.org)
