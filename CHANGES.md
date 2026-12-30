@@ -1,5 +1,11 @@
 # What changed
 
+## No more pieces appearing at the edge of your view
+- What gets drawn is now decided from the exact shape of the view (including looking up and down) right before each picture, with room to spare.
+- The next room through every opening is prepared in full 3D before you can see it.
+- Lamps fade in and out instead of switching as you walk.
+- When you die you wake up in the house, on the floor, with something leaning over you. The old graveyard scene, practice modes and saves are no longer reachable from the menu.
+
 ## Standing up, and a house that builds to an ending
 - The monster has a bending spine (a new joint in the middle of its back). It stands up properly: crouch, one foot at a time under the hips, one hand at a time off the floor, back uncurls, head last. It sways, looks at you, feels the air with one arm, then drops back onto its hands. It also bends as it crawls.
 - The Watcher: the lights blink and it is standing at the end of the hall, watching.
