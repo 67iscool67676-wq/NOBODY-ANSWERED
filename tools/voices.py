@@ -15,7 +15,7 @@ D={'got_you':'[angry]','mine':'[angry]','found_you':'[angry]','nobody_leaves':'[
 'h_voss_aargh_my_leg':'[gasp]','h_voss_elias_elias_help_m':'[fear]','h_voss_elias_elias_what_did_you_d':'[fear]','h_voss_forty_years_i_fed_him_fort':'[angry]','h_voss_i_kept_him_fed_i_kept_this':'[angry]','h_voss_margaret_was_going_to_leav':'[angry]','h_voss_my_eyes':'[gasp]','h_voss_no_no_get_off_me_get_off':'[fear]','h_voss_what_what_is_that':'[fear]','h_voss_come_out_watchman':'[sarcastic]','h_voss_i_can_hear_you_breathing':'[whispering]','h_voss_whatever_you_hear_tonight':'[whispering]','h_voss_lie_still':'[angry]','h_voss_into_the_ground_with_you':'[angry]','hs_read':'[angry]',
 'h_hermit_quiet_quiet_here_take_it':'[shush]','h_hermit_walk_soft_boy_walk_soft':'[whispering]','h_hermit_do_not_stay_near_my_door_h':'[whispering]','h_hermit_silver_good_he_cannot_hear':'[chuckle]','ga_1':'[sigh]','ga_6':'[sigh]','ga_5':'[whispering]','hs_step':'[surprised]','hs_run':'[fear]','hv_6':'[fear]','hv_1':'[sigh]','hv_5':'[crying]','hs_end':'[crying]','h_phone_get_out_of_the_house_it_is':'[whispering]',
 'mm_hello':'[fear]','mm_help':'[crying]','mm_me':'[whispering]','mm_over':'[whispering]','mm_leave':'[crying]','mm_found':'[happy]','n_hccwbi':'[shush]','n_164ecb':'[sigh]','n_89ckhr':'[sigh]','n_hh23up':'[crying]','n_1f2wkj4':'[sigh]','story':'[narration]','y_wake1':'[groan]','y_wake2':'[groan]','y_wake3':'[gasp]','y_wake4':'[fear]','y_hide':'[whispering]','y_free':'[gasp]','y_no':'[gasp]','y_off':'[angry]','y_let':'[angry]','y_kick':'[angry]'}
-T={'look_behind_you':'Look... behind you.','h_voss_aargh_my_leg':'Aaah! My leg! My leg!','h_voss_my_eyes':'My eyes! Aah, my eyes!','h_voss_elias_elias_help_m':'Elias! Elias, help me!','h_voss_what_what_is_that':'What? What is that?','found_you':'Ah... there. I found you.','n_m1nacg':'Why? Why did nobody come?','mine':'Mine! You are mine.','hs_run':'Run! Run!','closer':'Closer... come closer.','not_here':'Not here... no.','n_1f2wkj4':'Thank you. Thank you.','h_voss_lie_still':'Now, lie still.'}
+T={'got_you':"There you are. I've got you.",'h_voss_margaret_would_have_told_e':'Margaret. She would have told everyone.','n_q7om8z':'Voss cut the props. I saw his boots. I saw what he was hiding down here. There is no light. The roof is too low to stand, so I crawl. I hear the rats before I feel them. I ate what was down here with me. It does not fill me. Nothing fills me. From here, I can hear his heart.','look_behind_you':'Look... behind you.','h_voss_aargh_my_leg':'Aaah! My leg! My leg!','h_voss_my_eyes':'My eyes! Aah, my eyes!','h_voss_elias_elias_help_m':'Elias! Elias, help me!','h_voss_what_what_is_that':'What? What is that?','found_you':'Ah... there. I found you.','n_m1nacg':'Why? Why did nobody come?','mine':'Mine! You are mine.','hs_run':'Run! Run!','closer':'Closer... come closer.','not_here':'Not here... no.','n_1f2wkj4':'Thank you. Thank you.','h_voss_lie_still':'Now, lie still.'}
 Y={'y_no':'No! No, no, no!','y_off':'Get off me! Get off!','y_please':"Please! Please, no! Don't!",'y_help':'Help! Somebody help me!','y_let':'Let go! Let go of my leg!','y_god':'Oh God! Oh God, no!','y_dont':"No! Don't take me down there!",'y_closet':'No, no, no! Shut the door!','y_kick':'Get away from me!','y_wake1':'Ugh... what the hell happened?','y_wake2':'Oh, my head... where am I?','y_wake3':'What the... I was dead. I was dead.','y_wake4':'It killed me. Why am I still here?','y_hide':"Please don't open it. Please don't open it.",'y_free':'Oh my God. Okay. Run. Run!'}
 YELL={k for k in Y if k[2:] in('no','off','please','help','let','god','dont','closet','kick')}|{'h_voss_no_no_get_off_me_get_off','h_voss_elias_elias_help_m','h_voss_aargh_my_leg','h_voss_my_eyes'}
 A=[(k,'you',t) for k,t in Y.items()]+[tuple(x) for x in ALL]
@@ -51,7 +51,7 @@ def bright(a):
 def take(k,who,tag,t,n,lo=2):
     v=W[who][0];B=[]
     for i in range(n):
-        K=toks((tag+' ' if tag else '')+t,v,.9 if k in YELL or len(t)<60 else .85,i*17+3);a=trim(voice(K,v));w=len(t.split());d=len(a)/SR
+        K=toks((tag+' ' if tag else '')+t,v,.9 if k in YELL or len(t)<60 else .85,i*17+3+int(os.environ.get('SEED','0')));a=trim(voice(K,v));w=len(t.split());d=len(a)/SR
         h=hear(a);q=score(t,h);ok=.12*w+.1<d<.75*w+2.4
         hz,var=pv(a);life=min(var,7)*.035
         if k in YELL:life+=min(bright(a),.5)*.5+min(max(hz-100,0),160)*.0014
@@ -77,7 +77,7 @@ if __name__=='__main__':
     me=0
     for j in range(1,n):
         if os.fork()==0:me=j;break
-    torch.set_num_threads(4//n);sys.stdout=open(f'{out}/log{me}.txt','a')
+    torch.set_num_threads(2);sys.stdout=open(f"{out}/log{os.environ.get('LOGN',me)}.txt",'a')
     for k,w,t in L:
         f=f'{out}/{k}.mp3'
         try:os.close(os.open(f+'.lock',os.O_CREAT|os.O_EXCL))
