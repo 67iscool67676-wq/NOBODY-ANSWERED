@@ -1,5 +1,20 @@
 # What changed
 
+## Six ways to win
+
+Before, there was one way to win in the house: find six things and ring the bell. Now there are six. Your bag shows how far you are with each one, and the main menu counts the ones you have found.
+
+1. **Ring the bell.** As before.
+2. **The front door.** Three boards are nailed across it. Find the crowbar and pry them off. Every board is loud.
+3. **A window.** Hit the same window with rocks or bottles until it breaks (4 hits on Easy, 6 on Normal, 8 on Nightmare), then climb out. He hears every hit.
+4. **Burn it down.** Find Grandpa's petrol, pour it into the boiler in the cellar, and run. The fire spreads, he hunts you, and you have 105 seconds to reach the front door (130 on Easy).
+5. **Knock back.** He knocks three times, because he was buried alive and nobody answered. Stand at a wall and knock back. Do it three times (2 on Easy, 4 on Nightmare). If he is about to punch through the wall, knocking back stops him. Otherwise he comes to see who answered.
+6. **Wait for the sun.** The clocks strike the hours. Stay alive until six (15, 20 or 25 minutes) and he stops moving.
+
+- Each one has its own ending scene and its own story.
+- The front door does not lead into the endless hallway any more.
+- He waits a little longer between the third knock and the punch, so there is time to answer.
+
 ## A body that works, a face at the window, film-style timing
 
 **His body**

@@ -49,3 +49,10 @@ Grandpa bought the house cheap, the winter after the Voss family disappeared. No
 - He carries the small bell Annie rang for him. He holds it still when he does not want to be heard.
 - He cannot see. His eyes move, but only toward sound.
 - He does not speak any more. The voices he copies are not words to him, only sounds that made people come.
+
+## The six ways out
+- **Bell:** the dead go home, and you stay as the watchman.
+- **Front door / window:** you get away. He never leaves the house. He waits for the next person who is sent the keys.
+- **Fire:** only the chimney is left. But he was under the cellar long before the house was there, and the firemen hear three knocks.
+- **Knocking back:** the only ending that helps him. He was asking to be let out, and somebody answered at last. He gives you Annie's bell and sleeps.
+- **Sunrise:** he folds up where the light cannot reach. It only lasts until dark.
