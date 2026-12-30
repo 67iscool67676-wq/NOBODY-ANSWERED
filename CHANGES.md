@@ -1,5 +1,27 @@
 # What changed
 
+## The Throat Crawler
+
+**A new name and a totally new monster.** The old crawling one is gone: model, movement and voice.
+- He is about three metres tall, with a long broken neck, long arms, root-like fingers and pale eyes. He bends his neck and knees to get under doors, and steps over the edge of broken walls.
+- The neck moves by itself. It zigzags, hangs down his back, or lets the head dangle upside down in front of him.
+- **Read his head:** upside down means he is only listening. When it cracks the right way up, he has heard you.
+- He walks on two legs. His feet stay where he puts them, and every step you hear is a real step.
+
+**His character**
+- He is Elias. They buried him alive, and he knocked for three days. So he always knocks three times before he comes through a wall.
+- He drums his fingers on walls, copies you when you crouch, and holds his bell still when he is sneaking.
+- His eyes wander on their own, then both snap to you.
+- He never speaks. He only makes creature sounds.
+
+**Through the wall:** knock, knock, knock. Then his hand smashes through, feels around and grabs you. Step back from the wall and he misses.
+
+**Jump scares**
+- New: he stands right behind you. First silence, then a breath, then a hand on your shoulder, then his face comes down over the top of your head, upside down. Sometimes he just leaves.
+- All the other jump scares and deaths have new movement for the new body.
+
+**Sound:** 130 new sounds made for this game by Rick (Muse): steps, neck cracks, growls, screams, walls breaking, wardrobes, rocks, whispers and a piano far away. See `tools/SOUNDS.md`.
+
 ## Smarter monster, better models, less noise, secrets
 
 **The monster thinks**

@@ -18,7 +18,7 @@
 
 ## Why the old notes do not disagree
 - *Two sets of names for the same years:* the Vosses hire two watchmen, one for the yard and one for below.
-- *The crawler hunted before 1987:* that was Abel. Elias became it by eating "what was down here with me".
+- *Something hunted before 1987:* that was Abel. Elias became it by eating "what was down here with me".
 - *Tape 1 says October 1987, but Margaret vanished in 1986:* Elias only numbered the old tapes that night.
 - *Margaret wears Henry's ring although she married Elias:* Henry put it back on her hand.
 - *Voss says he made the bargain:* he only carried on his grandfather's.
@@ -41,3 +41,11 @@ The salt rings are Margaret's. Salt and candles are the only thing the house sti
 
 ## Grandpa
 Grandpa bought the house cheap, the winter after the Voss family disappeared. Nobody in town would tell him why. He took six things that belonged to the dead, and that woke the house. He learned to live with it: candles, a ring of salt, and never answering a knock at night. The front hall and the cellar are the only rooms that stay where they are. He leaves you the house and asks you to put the coins back.
+
+## The Throat Crawler (what Elias became)
+- He was buried alive under the chapel. He knocked for three days and nobody came. On the fortieth day he was dug out, or dug himself out.
+- For forty days he stretched his throat up toward the air, and it never stopped growing. That is why his neck is so long, and why he is so tall and thin.
+- He still knocks three times. It is the last thing he did as a man: he is asking to be let out.
+- He carries the small bell Annie rang for him. He holds it still when he does not want to be heard.
+- He cannot see. His eyes move, but only toward sound.
+- He does not speak any more. The voices he copies are not words to him, only sounds that made people come.

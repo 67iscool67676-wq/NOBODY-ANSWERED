@@ -1,6 +1,6 @@
-# The Crawler — Graveyard Escape
+# The Throat Crawler
 
-A first-person 3D horror game that runs in your browser. Something blind lives in the graveyard. It hunts by sound. Stay quiet.
+A first-person 3D horror game that runs in your browser. You inherit your grandfather's house. The rooms move when you are not looking, and something very tall bends its neck to look for you. It is blind. It hunts by sound. Stay quiet.
 
 **Play:** https://67iscool67676-wq.github.io/The-crawler/ (Chrome works best — headphones recommended)
 
@@ -16,8 +16,9 @@ A first-person 3D horror game that runs in your browser. Something blind lives i
 - **Tab** — bag, map and every other control
 
 ## Credits
+- Monster, wall, scare and many house sounds: made for this game by Rick (Muse). Designed sounds, with CC0 material from [Kenney](https://kenney.nl). Details in [tools/SOUNDS.md](tools/SOUNDS.md)
 - Voices: made with [Chatterbox Turbo](https://github.com/resemble-ai/chatterbox) by Resemble AI (MIT). They speak in voices donated by volunteers of the Unmute Voice Donation Project (CC0) and the voice of Alba MacKenna (CC BY 4.0), from [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices)
-- Game, story and code: the creator of The Crawler
+- Game, story and code: the creator of The Throat Crawler
 - Zombie model and textures: [HorrorGameMaker.com](https://www.horrorgamemaker.com)
 - 3D engine: [three.js](https://threejs.org)
 
