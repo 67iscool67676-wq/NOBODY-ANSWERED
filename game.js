@@ -3658,10 +3658,10 @@ function updPlayer(dt){
  if(P.boost>0){P.boost=Math.max(0,P.boost-dt);P.stam=1;if(P.boost<=0)msg('The energy drink wore off.',2.2);}else if(run)P.stam=Math.max(0,P.stam-dt/5);else P.stam=Math.min(1,P.stam+dt/(mag>.1?15:9));
  // sneaking wears your legs out: first they slow down and crack, then they give up
  {if(P.legs===undefined)P.legs=1;P.legT=Math.max(0,(P.legT||0)-dt);if(P.sneak&&P.legT>0){P.sneak=false;$('bSneak').classList.remove('on');}
-  if(P.sneak){P.legs=Math.max(0,P.legs-dt/(mag>.1?15:34));if(P.legs<.35){P.stam=Math.min(P.stam,.4+P.legs);if(!GH.told.lg){GH.told.lg=1;tip('Your legs are burning. Stand up and rest them, or your knees will give you away.',4.5);}P.roll+=Math.sin(elapsed*23)*.0016;if(mag>.1)pulse(P.lgP||(P.lgP={}),dt,2.3,()=>{smp('snap',.55,{fix:1,rate:rr(.8,1.1),dur:.09});caption('your knee cracks');makeNoise(7);});}
-   if(P.legs<=0){P.sneak=false;P.legT=5;$('bSneak').classList.remove('on');smp('snap',.8,{fix:1,rate:.75,dur:.1});smp('thud',.7,{fix:1});shakeT=Math.max(shakeT,.25);makeNoise(13);tip('Your legs gave out!',2.5);caption('you stumble');}}
-  else P.legs=Math.min(1,P.legs+dt/(mag>.1?13:8));}
- if(P.limp>0)P.limp-=dt;const sp=(P.sneak?(P.legs<.35?1.15:1.7):run?5.6:3.4)*(P.rise>0?.4:1)*(P.limp>0?.78:1),ox=P.x,oz=P.z;
+  if(P.sneak){P.legs=Math.max(0,P.legs-dt/(mag>.1?28:80));if(P.legs<.25){P.stam=Math.min(P.stam,.5+P.legs);if(!GH.told.lg){GH.told.lg=1;tip('Your legs are burning. Stand up and rest them, or your knees will give you away.',4.5);}P.roll+=Math.sin(elapsed*23)*.0016;if(mag>.1)pulse(P.lgP||(P.lgP={}),dt,3.2,()=>{smp('snap',.55,{fix:1,rate:rr(.8,1.1),dur:.09});caption('your knee cracks');makeNoise(4.5);});}
+   if(P.legs<=0){P.sneak=false;P.legT=2.5;$('bSneak').classList.remove('on');smp('snap',.8,{fix:1,rate:.75,dur:.1});smp('thud',.7,{fix:1});shakeT=Math.max(shakeT,.25);makeNoise(8);tip('Your legs gave out!',2.5);caption('you stumble');}}
+  else P.legs=Math.min(1,P.legs+dt/(mag>.1?8:5));}
+ if(P.limp>0)P.limp-=dt;const sp=(P.sneak?(P.legs<.25?1.4:1.7):run?5.6:3.4)*(P.rise>0?.4:1)*(P.limp>0?.78:1),ox=P.x,oz=P.z;
  {const tvx=(fx*f+rx*s)*sp,tvz=(fz*f+rz*s)*sp,ka=1-Math.exp(-dt*(mag>.05?(run?13:18):24));P.vx=(P.vx||0)+(tvx-(P.vx||0))*ka;P.vz=(P.vz||0)+(tvz-(P.vz||0))*ka;P.x+=P.vx*dt;P.z+=P.vz*dt;P.strafe=(P.strafe||0)+(s*(run?1:.55)-(P.strafe||0))*Math.min(1,dt*6);P.runK=(P.runK||0)+((run&&mag>.1?1:0)-(P.runK||0))*Math.min(1,dt*4);}resolve(P,.38);
  const lim=H-.6;if(!CAT.on){P.x=Math.max(-lim,Math.min(lim,P.x));if(P.z>lim)P.z=lim;}
  if(!CAT.on&&P.z<-lim&&!(gate>.85&&Math.abs(P.x)<1.5))P.z=-lim;

@@ -11,7 +11,7 @@
 - It may wait outside your wardrobe, breathing, with a claw on the door. Breathing is allowed then, moving is not.
 - The Watcher takes one step, once, after you have found four things.
 - Every death moves the house much more.
-- Sneaking wears your legs out: after about 10 seconds you slow down and your knees crack, after about 15 you stumble and cannot crouch for 5 seconds. Standing rests them.
+- Sneaking wears your legs out: after about 21 seconds of moving you slow down a little and your knees crack quietly, after about 28 you stumble and cannot crouch for 2.5 seconds. Standing rests them in 5 to 8 seconds.
 
 ## Rocks, stuns and fair deaths
 - In the house the monster only kills you when it has heard you and come after you. If it bumps into you while you are quiet, it goes past.
