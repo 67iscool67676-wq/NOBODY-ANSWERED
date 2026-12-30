@@ -1,5 +1,14 @@
 # What changed
 
+## Animation, scares and sound (newest)
+- People walk with a real recorded human walk (motion data from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, take 104_02).
+- The monster has weight: it rocks when it stops, its shoulders roll and its head snaps to new angles.
+- Jump scares: come from the front, the side or the ceiling, sometimes silent first, sometimes late, sometimes not at all.
+- Both deaths, the waking-up scene and the camera in cutscenes move more naturally. The lantern on the floor no longer glares.
+- The red ring is gone. When the scream listens and you move, the monster hears you.
+- Your steps are quieter and harder to hear. The monster is louder when it is near, and your lantern shivers.
+- If the graphics crash, the game restarts the picture by itself or tells you what to do.
+
 ## Scarier (after the first real phone playtest)
 - Hallway corners: the monster leans out and watches you, then pulls back. Turn that corner and it may be waiting, or the man in the hat, or nothing.
 - The house is much darker. Raise the lantern to see further.
