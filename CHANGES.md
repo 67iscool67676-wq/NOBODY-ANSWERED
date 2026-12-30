@@ -1,5 +1,32 @@
 # What changed
 
+## Voices, sound, smarter monster, new closet death
+
+**The player talks**
+- You scream, beg and call for help in every death, and the shouts get further away as you are dragged off. When you wake up you say something ("Ugh... what the hell happened?").
+- All 148 spoken lines recorded again with a more natural voice (Pocket TTS by Kyutai, weights CC BY 4.0, https://github.com/kyutai-labs/pocket-tts). The voices are made up, not copies of real people.
+
+**Closet death**
+- If it finds you in a wardrobe: claws feel along the slats, both doors are torn open, it leans in, pulls you out and drags you away.
+- Being dragged by the ankle: tap E, SPACE, click or tap to kick it in the face and get free. Once a night.
+
+**Sound engine**
+- `tools/voice_fx.js` (also at the top of `models/sounds.js`): telephone/intercom filter (400 to 3000 Hz band, light distortion) and a faint echo.
+- Short monster, copycat and wire lines are decoded before they are needed, and tried again if loading fails.
+- The monster's voice comes from where it is (3D, quieter with distance, dull through walls).
+- Copied voices play at a random speed from 0.90 to 1.06 with a faint echo.
+- Voss talks to his watchman once a night through a speaking tube in the wall.
+
+**Scares**
+- When it catches you: 0.4 seconds of silence, then the hit and its voice at full volume, with a zoom snap, a shake that settles, and a flickering lantern. "Screen shake: off" turns the camera part off.
+- "Look behind you": it really is standing behind you, and it only jumps on the frame you see it. Never turn round and it goes away.
+- Random scares are not announced any more: no dimming sound before them, longer and more varied waits, and sometimes a second one just when you relax.
+
+**Monster**
+- Hide in one place too long and it says so, everything goes silent for 1.2 seconds, and it comes to check. Hold your breath and it leaves.
+- It calls from the next room in a voice you know, and is already walking there.
+- The fog thickens and the lantern struggles, a little more the nearer it is.
+
 ## Animation, scares and sound (newest)
 - People walk with a real recorded human walk (motion data from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu, take 104_02).
 - The monster has weight: it rocks when it stops, its shoulders roll and its head snaps to new angles.
