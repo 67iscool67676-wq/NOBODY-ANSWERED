@@ -1,5 +1,17 @@
 # What changed
 
+## Scarier (after the first real phone playtest)
+- Hallway corners: the monster leans out and watches you, then pulls back. Turn that corner and it may be waiting, or the man in the hat, or nothing.
+- The house is much darker. Raise the lantern to see further.
+- The jump scare face is lit and closer, comes in from different angles, and no longer flashes red.
+- The door peeker no longer waits its turn behind every other scare.
+- The scream lies: sometimes it plays when nothing is coming, and some hunts start with no scream. The first hunt always screams.
+- When it is within arm's length, moving or looking around is a noise. Stay still and hold your breath.
+- Background sound and rain stop during a hunt. Only you and the monster are heard.
+- It may wait outside your wardrobe, breathing, with a claw on the door. Breathing is allowed then, moving is not.
+- The Watcher takes one step, once, after you have found four things.
+- Every death moves the house much more.
+
 ## Doors, fades and the endless hallway
 - Endless hallway: open any side door to get out (one time it may lead back into the same hallway; the next door works). It can only catch you once per visit, even if you die and start over. A message on screen says how to leave.
 - If the monster gets you near the end of the changing hallway, you start again close to where you were, not from the first walk.
