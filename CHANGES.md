@@ -19,6 +19,7 @@
 - Throw a rock (T, or THROW on a phone) and hit it to stun it for about 4 seconds. Bottles stun it for longer. Each hit in a row works a little less. After a stun it searches where you were standing.
 - A miss still makes a noise it will go and check. Rocks lie around the house and can be picked up again after you throw them.
 - The copy of you now says "Got you" and hunts you, instead of killing you on the spot.
+- Solid walls: the monster has a full-size body, moves in small steps so it can never slip through a wall, cannot grab through one, and is never drawn on the far side of one. Walls and doors do not close on its body.
 - The man in the sack: leans round a corner, whistles, and beckons you down the way to the next thing you need. He leaves a rock, oil or a drink there.
 - The Watcher has its own body: a tall night watchman. Keep your distance and keep looking, and it points at what you need, then leaves a rock behind. Go close or look away, and the monster comes.
 - New Blender models: rock, bottle, man in the sack, Watcher (tools/blender/more_models.py).
