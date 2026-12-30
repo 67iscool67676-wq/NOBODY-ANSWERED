@@ -1,9 +1,48 @@
 # What changed
 
+## A body that works, a face at the window, film-style timing
+
+**His body**
+- 84 bones instead of 31. Every finger has three joints and moves by itself. His ribs breathe, his muscles swell when they pull, his shoulder blades slide, his toes grip and a lump goes down his throat when he swallows.
+- His own body parts are solid to each other now. Before, his neck went through his chest in about 47% of the moments measured. In the last tests it was about 1 to 2%, and never deep.
+- Torn skin on his shins is fixed, and his mouth ends in a real throat.
+
+**Jump scares from 1,100 in films.** The 50 highest-rated films on wheresthejump.com were counted: what each scare is, how long after the last one, and which ones people rate as big.
+- Faces close up, windows and screams are the big ones. A loud noise alone is not.
+- Films wait, about two and a half minutes on average, but sometimes strike twice within 30 seconds. The game does the same now.
+- **New, the window:** something taps on the glass. Look, and he is outside.
+
+**Also**
+- No more bodies on the floor.
+- His long scream was over 9 seconds. Now screams last about one second.
+- Broken walls throw pieces of the same wallpaper and wood.
+- The lantern you drop when you die is the one you were holding.
+- Less dust in the air.
+
+## Frightened, solid walls, eight new jump scares
+
+**You sound scared.** Your own voice is recorded again with the fear turned up: higher, faster, shaking and out of breath. You also say more: when he hears you, when he is right behind you, when he has gone, when you hide. Rarely, so that it stays frightening, and he can never hear it.
+
+**No more holes in the walls.** The house has none, and he can no longer squeeze through walls.
+- There is one way to get a hole: his fist. Knock: the picture falls off the wall. Knock: the wall cracks. Knock: it cracks more. Then the fist comes through while you watch.
+- If he catches you, he pulls you to the wall and looks at you through the hole he made.
+- Step back and he misses.
+
+**Eight different jump scares** (`DS` in `game.js`). You never get the same one twice in a row, and nothing warns you:
+- **Rush:** he stands at the end of the hall. Look away and he is nearer. Then he runs at you.
+- **Lights:** your lantern goes out. When it comes back he is there. Out again: nearer.
+- **Twice:** a footstep behind you. You look. Nothing. You turn back.
+- **Yank:** something takes hold of you and turns you round.
+- **Pass:** he runs across right in front of you and does not even look.
+- **Gone:** he runs at you, the light goes out, something goes past, nobody is there.
+- **Drop** from the ceiling, and **lunge** straight at your face.
+- They have a hidden clock, so they always come, but never when you expect. Picking something up or climbing out of a wardrobe is not always safe any more.
+- All words disappear from the screen while one is happening.
+
 ## The Throat Crawler
 
 **A new name and a totally new monster.** The old crawling one is gone: model, movement and voice.
-- He is about three metres tall, with a long broken neck, long arms, root-like fingers and pale eyes. He bends his neck and knees to get under doors, and steps over the edge of broken walls.
+- He is about three metres tall, with a long broken neck, long arms, root-like fingers and pale eyes. He bends his neck and knees to get under doors.
 - The neck moves by itself. It zigzags, hangs down his back, or lets the head dangle upside down in front of him.
 - **Read his head:** upside down means he is only listening. When it cracks the right way up, he has heard you.
 - He walks on two legs. His feet stay where he puts them, and every step you hear is a real step.
@@ -147,10 +186,10 @@
 - Less clutter: the menu is Play, difficulty, story, help, options. The goal, items and noise bar fade out when nothing changes. Graveyard lists are hidden in the house. Five old modes are hidden (their code is still there).
 
 ## The house changes behind your eyes
-- Walls, doors, holes, furniture and whole rooms change every couple of seconds, but only where you cannot see. A quick turn changes more. It also happens when you walk into a room: the door can end up in another wall.
+- Walls, doors, furniture and whole rooms change every couple of seconds, but only where you cannot see. A quick turn changes more. It also happens when you walk into a room: the door can end up in another wall.
 - Nothing in view ever changes by itself, except when the house slams a wall to trap you, and every place can always be reached.
 - The glass walls and the ghosts behind them are gone. The dead are only seen once, around the bell at the end.
-- The monster's holes are real openings in a broken Blender wall (`tools/blender/hole_model.py`): torn boards, splinters, claw marks, and you can see through to the other side.
+- The hole his fist makes is a real opening in a broken Blender wall (`tools/blender/hole_model.py`): torn boards, splinters, cracks, and you can see through to the other side.
 - Fixed: the monster could hunt a spot outside the house for ever, which also kept the last door locked.
 
 ## Sound that keeps up on slower computers
@@ -192,7 +231,7 @@
 - Opening scene: you inherit the house from your grandpa, and he explains the rules.
 - Rooms have doors. They shut behind you, and when you leave, the room may change or stay the same. The front hall and the cellar never change.
 - The house creaks and grinds before it moves. In a chase it can shut your escape route or open a doorway behind you.
-- Holes in the walls that only the monster fits through. It freezes when the house moves, then lunges.
+- It freezes when the house moves, then lunges.
 
 ## You only hear it coming
 - Removed the red screen edge, the red dot, the background drone, the warning heartbeat and the "it is close" message.
