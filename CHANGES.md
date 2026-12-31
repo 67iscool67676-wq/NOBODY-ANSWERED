@@ -1,5 +1,18 @@
 # What changed
 
+## Version 74: dead corn, weapons in your hands, and whispers
+- The cornfield looks new: a red sunset behind the corn, dry leaves the light shines through, dirty mist on the ground, and a dead farm town.
+- The gray people are gone, everywhere. Nobody steals your things any more.
+- Four weapons to find: a pitchfork, a slingshot, a hatchet and a sprayer. Press 2 (or tap SWAP) to take one out. They stun or blind him, and they run out.
+- You really hold them. A hand with fingers grips each weapon. Each one is taken out, carried, swung and put away in its own way, sways when you walk or run, and shakes when he is near. It pulls back at walls.
+- Friends see the weapon you hold, and a real lantern in your hand.
+- The scarecrow walks and hunts in a new way, and twitches when he stands still.
+- The kills are bloodier: more blood that runs, sprays and dries on him, on the floor and on the walls.
+- Better physics: rocks, broken glass, dirt and tins fall, bounce, roll and stay where they land.
+- Whispers move around you in the dark. They are not always a warning.
+- New recordings for the voice lines that sounded most like a robot.
+- Fixed: the monster could drop into a crouch for one picture.
+
 ## Version 73: less lag
 - The long freezes after pressing PLAY are mostly gone. The game now gets its lights and surfaces ready while you are in the menu.
 - Walls, furniture, people and monsters that are far away use lighter 3D models. Close up nothing changes.
