@@ -1,5 +1,13 @@
 # What changed
 
+## Your monster, your dog, coins and photos
+- Customize your monster: YOUR CHARACTER, then YOUR MONSTER. Skin, eyes, something on his head, and his body. Your friends see it too.
+- Finish a night to get coins. Coins open new hats, masks and coats. Everything that was free is still free.
+- You have a dog. It growls when he is close. Sometimes it barks, and he hears that. You can turn it off in the menu.
+- Photo mode in the pause menu: fly a camera around the room and save the picture.
+- Fixed: friends could freeze when a player sent too much information.
+- Fixed: on a phone, a wall could hide you in the character screen.
+
 ## Three new places
 - THE FUNFAIR, THE SHIP and THE DARK FOREST. Beat the hotel to open the funfair, then the ship, then the forest.
 - Funfair: the carousel starts by itself. Start or stop it yourself to send him the wrong way.

@@ -33,3 +33,5 @@ What the maker of the pack says about where it comes from:
 >   laughing syllables, trimmed to the strongest 2.2s, band-passed and
 >   quieted to sound distant.
 > - **Whistle, whispers, bells, piano, thunder, rain/wind loops**: synthesis.
+
+- **Dog**: the barks are CC0 recordings from OpenGameArt. Growl, whine and panting were made for this game.
