@@ -19,6 +19,9 @@
 **More to do**
 - Trophies, tonight's house (the same for everybody that day), and controller support.
 
+**Full screen**
+- The first tap makes the game full screen, so the address bar is gone. Esc leaves it, CONTINUE brings it back. Options can turn it off.
+
 **Fixed**
 - Friends are always in the same place as the player who made the game.
 - A thing stolen by the gray people on another floor could be lost for good.

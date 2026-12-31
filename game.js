@@ -4317,6 +4317,16 @@ addEventListener('mousemove',e=>{if(mode!=='play'||!(e.movementX||e.movementY))r
  const locked=document.pointerLockElement===canvas;if(!locked&&(isTouch||e.pointerType==='touch'))return;const k=.0023*SENS*(locked?1:1.15);P.yaw-=(e.movementX||0)*k;P.pitch-=(e.movementY||0)*k*(OPT.invY?-1:1);P.pitch=Math.max(-1.45,Math.min(1.45,P.pitch));});
 document.addEventListener('mouseleave',()=>{mx=.5;my=.5;});addEventListener('blur',()=>{mx=.5;my=.5;});
 document.addEventListener('pointerlockerror',()=>{if(!TH.lockF&&mode==='play'){TH.lockF=1;msg('Your browser will not let the game capture the mouse here. Move the cursor away from the middle to turn — back to the middle to stop.',7);}});
+// full screen: browsers only allow it after a tap, so the first tap anywhere does it, and PLAY or CONTINUE bring it back
+const FSC={first:1};
+const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const fsCan=()=>!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+function fsGo(){if(OPT.full===false||fsOn()||!fsCan())return;const e=document.documentElement;try{const q=e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen();if(q&&q.catch)q.catch(()=>{});}catch(x){}}
+function fsBye(){if(!fsOn())return;try{const q=(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(q&&q.catch)q.catch(()=>{});}catch(x){}}
+document.addEventListener('click',e=>{const t=e.target&&e.target.closest?e.target:null,b=t&&t.closest('#go,#resume,#again,#nextpl,#retry,#dlyb,#mpgo');if(!FSC.first&&!b)return;if(t&&t.closest('#o_full'))return;FSC.first=0;fsGo();});
+// going full screen must never cost you the mouse
+['fullscreenchange','webkitfullscreenchange'].forEach(n=>document.addEventListener(n,()=>{if(fsOn()&&mode==='play'&&!isTouch&&document.pointerLockElement!==canvas)setTimeout(()=>{if(mode==='play'&&document.pointerLockElement!==canvas)lockPointer();},120);}));
+if(!fsCan()&&(isTouch||mobile)&&!navigator.standalone&&window.top===window){const w=document.querySelector('#start .warn');if(w){const p=document.createElement('p');p.className='warn';p.id='homeh';p.textContent='To hide the address bar on an iPhone: tap Share, then Add to Home Screen, and open the game from there.';w.after(p);}}
 function lockPointer(){if(isTouch)return;try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{});}catch(e){}}
 document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas){mx=.5;my=.5;if(!everLocked&&mode==='play')msg('Mouse captured — move it to look around. Esc frees it.',3.5);}if(document.pointerLockElement===canvas){everLocked=true;window.__LKH=1;}else if(mode!=='play')window.__LKH=0;else if(window.__LKH){window.__LKH=0;mode='pause';window.__PZT=performance.now();$('pause').style.display='flex';}});
 // ---- a rock (or a bottle) to the head stuns it. Each hit in a row works a little less ----
@@ -4403,6 +4413,7 @@ try{['Easy','Normal','Nightmare'].forEach(n=>{const b=+localStorage.getItem('cra
 document.querySelectorAll('.mod').forEach(b=>b.addEventListener('click',()=>{const k=b.getAttribute('data-m');MOD[k]=!MOD[k];b.classList.toggle('on',MOD[k]);try{applyMods();}catch(e){}}));
 {const sr=$('scarer'),sv=$('scarev'),lab=v=>v<.6?'rare':v<.9?'fewer':v<1.2?'normal':v<1.6?'more':'constant';if(sr){sr.value=SCARE;sv.textContent=lab(SCARE);sr.addEventListener('input',()=>{SCARE=+sr.value;sv.textContent=lab(SCARE);try{localStorage.setItem('crawler_scare',SCARE);}catch(e){}});}
  (function(){const ws=(id,f)=>{const el=$(id);if(el)f(el);};
+ ws('o_full',el=>{if(!fsCan()){el.closest('label').style.display='none';return;}el.checked=OPT.full!==false;el.onchange=()=>{OPT.full=el.checked;saveOpt();if(el.checked)fsGo();else fsBye();};});
  ws('o_timer',el=>{el.checked=OPT.timer;el.onchange=()=>{OPT.timer=el.checked;saveOpt();};});
  ws('o_invy',el=>{el.checked=OPT.invY;el.onchange=()=>{OPT.invY=el.checked;saveOpt();};});
  ws('o_shad',el=>{el.checked=OPT.shadows!==false;el.onchange=()=>{OPT.shadows=el.checked;saveOpt();applyGfx();};});ws('o_glow',el=>{el.checked=OPT.glow!==false;el.onchange=()=>{OPT.glow=el.checked;saveOpt();applyGfx();};});
