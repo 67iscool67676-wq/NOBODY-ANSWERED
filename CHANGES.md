@@ -1,5 +1,30 @@
 # What changed
 
+## Friends together, keys, and he learned to stalk
+**With friends**
+- He does everything he does in the main game: the arm rip after the 4th rock, punching through walls, the tricks. Everybody sees the same hole in the same wall.
+- You see it when he kills a friend. Then he drags them away.
+- You can save a friend only once per game.
+- The map on the side shows where your friends are. A small list shows who is alive.
+- Quick calls (Z, or CALL on a phone), and you can give a rock to a friend.
+- You see what a friend is holding. Friends are solid: nobody stands inside somebody else.
+- He can look like your friend and use your friend's own voice. The map shows where your friend really is.
+- Friends sound like themselves when you talk.
+
+**The house**
+- Bigger: 15 by 15 instead of 13 by 13.
+- Up to two locked rooms. The key is always somewhere you can reach.
+
+**Him**
+- A little faster. He stalks you without a sound, and backs off round the corner when you look.
+- His eyes shine in the dark.
+- New: somebody is crying, with their back to you.
+
+**Fixed**
+- You could not leave the closet on a phone. The button says GET OUT now.
+- The 4th rock did nothing if there was a table between you. Now he catches it and comes for you.
+- His sneaking could turn him around in the middle of a scare.
+
 ## Three floors, four places, and friends anywhere
 **The house**
 - Upstairs and a basement, with stairs. He can follow you between floors. The things you need are spread over all three.
