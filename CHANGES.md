@@ -1,5 +1,28 @@
 # What changed
 
+## Three floors, four places, and friends anywhere
+**The house**
+- Upstairs and a basement, with stairs. He can follow you between floors. The things you need are spread over all three.
+- New places: a hospital, a school and a hotel, each with its own rooms and furniture. Pick one in the menu.
+- Puzzles: a safe upstairs with a code on three scraps of paper, and a locked box that needs a key and a candle.
+
+**Scares**
+- Power cuts until you pull the lever on the fuse box. Mirrors that show him behind you. An old video camera that shows what you cannot see (V). A telephone with clues. A little one in the vents that drinks your lamp oil.
+- He remembers your favorite hiding places from game to game and looks there first. Options has a button that makes him forget.
+
+**Friends**
+- Works on any web page now, not only on claude.ai. Outside claude.ai the computers connect straight to each other. The free PeerJS service only introduces them.
+- When he grabs a friend, a rock sets them free if you are quick. Dead friends can come back as ghosts who knock and blow at lamps.
+- Talk to each other in the game. It is off until you turn it on, and he hears it too.
+- One player can be the monster.
+
+**More to do**
+- Four characters, trophies, tonight's house (the same for everybody that day), and controller support.
+
+**Fixed**
+- A thing stolen by the gray people on another floor could be lost for good.
+- The title was cut off on a phone held sideways.
+
 ## Friends, fair deaths, secret rooms
 - Play with friends: up to four people in the same house with one monster. One player makes a game and gets a four-letter code. The house, items, doors, monster and win are shared. Works on the claude.ai page only.
 - If a player allows it, short bits of their voice are sent to the friends in the game, and the monster plays them from the wrong place.

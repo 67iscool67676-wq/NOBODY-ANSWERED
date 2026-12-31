@@ -4,6 +4,9 @@ A first-person 3D horror game that runs in your browser. You inherit your grandf
 
 **Play:** https://67iscool67676-wq.github.io/The-crawler/ (Chrome works best — headphones recommended)
 
+## Play with friends
+Press **PLAY WITH FRIENDS**, then **MAKE A GAME**, and send your friends the four letters. Up to four people. Keep the page open: the one who made the game holds it together.
+
 ## Controls
 - **Mouse / touchpad** — look
 - **W A S D** — move (S = walk backward)
@@ -21,6 +24,7 @@ A first-person 3D horror game that runs in your browser. You inherit your grandf
 - Game, story and code: the creator of The Throat Crawler
 - Zombie model and textures: [HorrorGameMaker.com](https://www.horrorgamemaker.com)
 - 3D engine: [three.js](https://threejs.org)
+- Playing together outside claude.ai: [PeerJS](https://peerjs.com) (MIT). Its free service introduces the players. After that the computers talk directly to each other.
 
 ## License
 All rights reserved — you can play it and share the link, but please don't copy, re-upload, sell or claim it as your own. See [LICENSE](LICENSE).
