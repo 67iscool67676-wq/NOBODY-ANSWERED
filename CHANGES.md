@@ -1,5 +1,21 @@
 # What changed
 
+## You are the monster, and you are blind
+**Hearing instead of seeing**
+- When you play as the monster the picture is black. Every sound sends out a ring, and you see only what the ring touches. People glow orange. Whoever sneaks makes almost no ring.
+- LISTEN and SCREAM light up everything around you for a moment.
+
+**New powers**
+- CEILING (C): climb up, nobody can see you, then drop on somebody. They hear creaking above them and see dust fall, so they can still run.
+- GRAY PEOPLE (G): two gray people go after somebody and steal everything they carry.
+- HOLD A DOOR (X), LIGHTS OUT (T), FAKE ITEM (B): traps.
+
+**Killing**
+- Five new ways: bite the throat out, tear the heart out, crush the head, smash them on the floor three times, eat them alive. They are in the normal game too.
+- Every body is loose now: arms, legs and head swing by their own weight. Each kill has a wind-up, a hit in slow motion and what comes after. The picture moves in at the hit.
+- A deeper scream.
+
+
 ## Playing as the monster, your own character, real guns
 **Playing as the monster**
 - Touching somebody does nothing. Get close and press E (USE on a phone) to grab them.
