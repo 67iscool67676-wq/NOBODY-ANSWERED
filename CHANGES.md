@@ -1,5 +1,12 @@
 # What changed
 
+## Version 73: less lag
+- The long freezes after pressing PLAY are mostly gone. The game now gets its lights and surfaces ready while you are in the menu.
+- Walls, furniture, people and monsters that are far away use lighter 3D models. Close up nothing changes.
+- The screen no longer gets a slow color filter in every picture when the monster is near.
+- Near things are drawn first, so hidden walls cost less.
+- On slow computers the game lowers the picture size sooner and further, to stay smooth.
+
 ## Break free, and a sneakier scarecrow
 - When he grabs you, you can tear yourself loose: press SPACE as fast as you can (tap the screen on a phone, press A on a controller). Every time he gets you it is harder. With friends you can do it too, and a friend can still save you.
 - If you get loose he is stunned for a moment. Run.
