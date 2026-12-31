@@ -15,7 +15,7 @@ Press **PLAY WITH FRIENDS**, then **MAKE A GAME**, and send your friends the fou
 - **E** — pick up / use
 - **T** — throw a stone
 - **G** — throw a bottle
-- **Space** — hold your breath
+- **Space** — hold your breath. When he has you: press it fast to break free
 - **Tab** — bag, map and every other control
 
 ## Credits

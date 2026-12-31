@@ -1,5 +1,16 @@
 # What changed
 
+## Break free, and a sneakier scarecrow
+- When he grabs you, you can tear yourself loose: press SPACE as fast as you can (tap the screen on a phone, press A on a controller). Every time he gets you it is harder. With friends you can do it too, and a friend can still save you.
+- If you get loose he is stunned for a moment. Run.
+- Jump scares show only the monster that lives in that place. The old pictures of the old monster are gone.
+- The house is open. The other places say COMING SOON until they are finished.
+- The cornfield: the scarecrow has his own kills now, and none from the house. The hook, the brain, the straw, the eyes, the head, and into the corn.
+- The cornfield: things wait round the corners. You never know which corner, or what it will be. Often it is nothing.
+- The cornfield: he can hang on a post like the other scarecrows and let you walk past him. He is the one that breathes.
+- The cornfield: real crows.
+- Fixed: with friends, a wall between you and him could cancel a catch.
+
 ## A different opening every time, and a real cornfield
 - The opening scene is not the same every time any more. The house has 8, the cornfield has 5, and every other place has 4. You see all of them once before one comes back. SPACE skips.
 - The whole cornfield is 3D now: every plant has its own stalk, leaves, ears and tassel, the ground is plowed soil with stones and dry leaves, and around the field stand a barn, a windmill, a water tower, trees and poles.
