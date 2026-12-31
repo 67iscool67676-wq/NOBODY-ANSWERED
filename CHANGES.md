@@ -3,7 +3,7 @@
 ## Three floors, four places, and friends anywhere
 **The house**
 - Upstairs and a basement, with stairs. He can follow you between floors. The things you need are spread over all three.
-- New places: a hospital, a school and a hotel, each with its own rooms and furniture. Pick one in the menu.
+- New places: a hospital, a school and a hotel, each with its own rooms and furniture. They open one after the other: beat the house to open the hospital, then the school, then the hotel.
 - Puzzles: a safe upstairs with a code on three scraps of paper, and a locked box that needs a key and a candle.
 
 **Scares**
@@ -17,9 +17,10 @@
 - One player can be the monster.
 
 **More to do**
-- Four characters, trophies, tonight's house (the same for everybody that day), and controller support.
+- Trophies, tonight's house (the same for everybody that day), and controller support.
 
 **Fixed**
+- Friends are always in the same place as the player who made the game.
 - A thing stolen by the gray people on another floor could be lost for good.
 - The title was cut off on a phone held sideways.
 
