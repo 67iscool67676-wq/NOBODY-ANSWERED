@@ -5769,12 +5769,13 @@ addEventListener('keydown',e=>{if(!P.ghost||mode!=='play'||e.repeat)return;if(e.
 // PeerJS only introduces the browsers to each other. After that they talk directly. The one who makes the game sits in the middle.
 const P2P={p2p:true,opt:null,lib:null};
 P2P.load=()=>P2P.lib||(P2P.lib=new Promise((ok,no)=>{if(window.Peer)return ok(window.Peer);const s=document.createElement('script');s.src='lib/peerjs.min.js';s.onload=()=>window.Peer?ok(window.Peer):no(new Error('no Peer'));s.onerror=()=>{P2P.lib=null;no(new Error('load'));};document.head.appendChild(s);}));
-P2P.join=async(code,host)=>{const Peer=await P2P.load(),id='the-throat-crawler-'+code.replace(/[^\w-]/g,'').toLowerCase(),st={},cs={};let fns=[],me='',dead=false,rt=0;
+P2P.join=async(code,host)=>{for(let k=0;;k++){try{return await P2P.join1(code,host);}catch(e){const n=String(e&&(e.type||e.message)||'');if(k>1||!/network|server-error|socket|slow|disconnected/.test(n))throw e;await new Promise(r=>setTimeout(r,1200));}}};
+P2P.join1=async(code,host)=>{const Peer=await P2P.load(),id='the-throat-crawler-'+code.replace(/[^\w-]/g,'').toLowerCase(),st={},cs={};let fns=[],me='',dead=false,rt=0;
  const fire=()=>{if(dead)return;const L=Object.keys(st).map(k=>({peer:k,isMe:k===me,presence:st[k]}));fns.forEach(f=>{try{f(L);}catch(e){console.error('peers',e);}});};
  const busy=c=>c.dataChannel&&c.dataChannel.bufferedAmount>60000,send=(c,m)=>{try{if(c.open&&!busy(c))c.send(m);}catch(e){}};
  // everything from outside is only data, and never more than one update can hold
  const ok=m=>m&&typeof m==='object'&&JSON.stringify(m).length<9000,put=(k,s)=>{if(typeof k!=='string'||k.length>80||!s||typeof s!=='object'||Array.isArray(s))return;const o=st[k]||(st[k]={});for(const q in s)if(q!=='__proto__'&&Object.keys(o).length<40)o[q]=s[q];};
- const p=P2P.peer=new Peer(host?id:undefined,Object.assign({debug:0},P2P.opt||{}));
+ const p=P2P.peer=new Peer(host?id:'ttc-'+Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join(''),Object.assign({debug:0},P2P.opt||{}));
  me=await new Promise((yes,no)=>{const t=setTimeout(()=>no(new Error('slow')),15000);p.on('open',i=>{clearTimeout(t);yes(i);});p.on('error',e=>{clearTimeout(t);no(e);});}).catch(e=>{try{p.destroy();}catch(x){}throw e;});st[me]={};
  p.on('error',()=>{});p.on('disconnected',()=>{if(!dead&&host&&rt++<20)setTimeout(()=>{try{if(!dead&&!p.destroyed)p.reconnect();}catch(e){}},2500);});
  const drop=k=>{if(!cs[k]&&!st[k])return;delete cs[k];delete st[k];for(const q in cs)send(cs[q],{b:k});fire();};
