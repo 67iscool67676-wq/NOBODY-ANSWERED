@@ -1,5 +1,13 @@
 # What changed
 
+## Three new places
+- THE FUNFAIR, THE SHIP and THE DARK FOREST. Beat the hotel to open the funfair, then the ship, then the forest.
+- Funfair: the carousel starts by itself. Start or stop it yourself to send him the wrong way.
+- Ship: she leans, and loose barrels roll through the hallways. He may hear where they hit.
+- Forest: count the trees. They only move when you look away.
+- 7 new hiding places, such as the ticket booth, the lifeboat, the tent and the hollow log.
+- Fixed: the extra hiding places in the hospital and the hotel now work.
+
 ## New scares
 - The house learns what scares you. It watches what you do after each scare and does more of what works. MAKE HIM FORGET ME clears it.
 - Not every safe room is safe. Look at the salt: if the ring has a gap, do not go in.
