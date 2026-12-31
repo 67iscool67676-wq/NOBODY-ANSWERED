@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Throat Crawler</title>
-<script>window.VER='68';
+<script>window.VER='69';
 // Is there a newer version online? Then load that one, not the copy the browser saved. Tries once for each version.
 (function(){var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h))return;function chk(){var c=window.AbortController?new AbortController():null;if(c)setTimeout(function(){c.abort()},6000);fetch('version.txt?t='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(!/^\d+$/.test(t)||+t<=+window.VER)return;var k='crawler_upd';if(sessionStorage.getItem(k)===t)return;var m=document.getElementById('start');if(m&&getComputedStyle(m).display==='none')return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash)}).catch(function(){})}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
@@ -37,6 +37,7 @@ body.fr2w canvas:first-of-type{filter:saturate(.35) brightness(1.75) contrast(1.
 #calls{position:fixed;display:none;left:50%;top:58%;transform:translate(-50%,-50%);gap:8px;flex-wrap:wrap;justify-content:center;z-index:18;max-width:92vw}#calls button{min-height:46px;padding:8px 14px;font:600 15px Georgia,serif;color:#f1e6d6;background:rgba(10,8,6,.86);border:1px solid #7a6a50;border-radius:8px;cursor:pointer}#calls b{color:#d6a85a;margin-right:4px}body.touch #calls b{display:none}
 #touch #bCall{display:none;left:calc(228px + var(--sl));width:46px;height:46px;border-radius:10px;font-size:11px;top:calc(var(--st) + 56px)}body.mpon #touch #bCall{display:flex}
 #chm{position:fixed;display:none;right:calc(14px + var(--sr));top:calc(14px + var(--st));width:min(370px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;z-index:40;background:rgba(12,10,9,.95);border:1px solid #6b5a3e;border-radius:10px;padding:12px;color:#efe6d4;font-family:Georgia,serif}
+#anp{position:fixed;display:none;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(12px + var(--sb,0px));z-index:45;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px);background:rgba(12,10,9,.72);border:1px solid #6b5a3e;border-radius:10px;padding:5px 7px;color:#efe6d4;font:14px Georgia,serif}#anp button,#anp select{font:14px Georgia,serif;color:#efe6d4;background:#241d17;border:1px solid #4c4030;border-radius:7px;min-height:44px;padding:8px 11px;cursor:pointer}#anp button[aria-pressed=true]{background:#6d2a16;border-color:#d0793a}#anp input{width:min(200px,40vw);min-height:44px;accent-color:#d0793a}#anp output{min-width:36px}
 #chm button{font:15px Georgia,serif;color:#efe6d4;background:#241d17;border:1px solid #4c4030;border-radius:7px;min-height:44px;padding:8px 11px;cursor:pointer;text-align:left}#chm button:hover{background:#33291f}#chm button[aria-pressed=true]{background:#6d2a16;border-color:#d0793a}#chm button:disabled{opacity:.6;cursor:default}
 #chm .oh{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:1px}#chm .ot{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}#chm .ot button{flex:1 0 auto;text-align:center;font-size:13px;padding:6px 9px}#chm .ol{display:flex;flex-wrap:wrap;gap:6px}#chm .ol button{width:100%}#chm .ol .ow{width:auto;flex:1 0 30%;text-align:center}
 #bOwn{display:none;position:fixed;z-index:9;left:calc(282px + var(--sl));top:calc(var(--st) + 56px);width:46px;height:46px;border-radius:10px;border:1px solid #d0793a;background:rgba(40,16,8,.6);color:#ffdcb0;font:700 16px Georgia,serif}body.own.touch:not(.menu):not(.panel):not(.cine) #bOwn{display:block}
@@ -318,8 +319,8 @@ window.bootErr=function(kind,detail){if(window.__bootBad)return;window.__bootBad
 window.addEventListener('error',function(e){if(!window.__started&&e.message)bootErr('crash',e.message+' ('+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+')');});
 </script>
 
-<script src="lib/engine.js?v=68" onerror="bootErr('file','lib/engine.js')"></script>
-<script src="game.js?v=68" onerror="bootErr('file','game.js')"></script>
+<script src="lib/engine.js?v=69" onerror="bootErr('file','lib/engine.js')"></script>
+<script src="game.js?v=69" onerror="bootErr('file','game.js')"></script>
 <script>
 /* Player counter (optional). Make a free account at https://www.goatcounter.com, then put your code name between the quotes, e.g. 'thecrawler'. */
 window.GOATCOUNTER_CODE='345226';

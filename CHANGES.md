@@ -8,6 +8,8 @@
 - The corn moves when you do not look. A wind chime tells you that the way out is near.
 - A new ending, and every one of his kills and jump scares works out in the open.
 - With friends: everybody is in the same maze, and you can save a friend he has grabbed in the corn.
+- He has his own kill: the hook. He pulls back, swings it up under your chin, lifts you off the ground and tears it out.
+- Every kill hits harder now: the picture stops for a moment when he hits you, then the camera jumps and shakes.
 
 ## Your monster, your dog, coins and photos
 - Customize your monster: YOUR CHARACTER, then YOUR MONSTER. Skin, eyes, something on his head, and his body. Your friends see it too.
