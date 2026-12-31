@@ -6337,8 +6337,8 @@ EVT.H.lo=o=>{if(!o.h||!NET.bstG||mode!=='play'||P.ghost)return;lampOut=Math.max(
 const FKI={g:null,on:0,x:0,z:0,id:0};
 function fkiShow(x,z){if(!FKI.g){const s=(GH.items||[]).find(t=>t.m);FKI.g=new T.Group();if(s){const c=s.m.clone();c.position.set(0,s.m.position.y,0);c.visible=true;FKI.g.add(c);}const l=new T.Sprite(new T.SpriteMaterial({map:mistT,color:0xffa050,transparent:true,opacity:.35,depthWrite:false}));l.scale.set(.8,.8,1);l.position.y=.6;FKI.g.add(l);scene.add(FKI.g);}FKI.on=1;FKI.x=x;FKI.z=z;FKI.g.position.set(x,0,z);FKI.g.visible=true;}
 function fkiOff(){FKI.on=0;if(FKI.g)FKI.g.visible=false;}
-function bsFake(){evOut('fk',r2(P.x-Math.sin(P.yaw)*.8),r2(P.z-Math.cos(P.yaw)*.8));fkiShow(P.x-Math.sin(P.yaw)*.8,P.z-Math.cos(P.yaw)*.8);tip('You leave something that looks like one of the six things. When somebody takes it, you hear them scream.',5);return true;}
-EVT.H.fk=(o,q)=>{if(!o.h||!NET.bstG||!GH.on)return;const x=num(q[2],-400,400,0),z=num(q[3],-400,400,0);if(blocked(x,z,.1))return;fkiShow(x,z);};
+function bsFake(){evOut('fi',r2(P.x-Math.sin(P.yaw)*.8),r2(P.z-Math.cos(P.yaw)*.8));fkiShow(P.x-Math.sin(P.yaw)*.8,P.z-Math.cos(P.yaw)*.8);tip('You leave something that looks like one of the six things. When somebody takes it, you hear them scream.',5);return true;}
+EVT.H.fi=(o,q)=>{if(!o.h||!NET.bstG||!GH.on)return;const x=num(q[2],-400,400,0),z=num(q[3],-400,400,0);if(blocked(x,z,.1))return;fkiShow(x,z);};
 EVT.H.ft=o=>{fkiOff();if(NET.bst){msg(o.n+' took the fake one!',4);echAdd(o.x,o.z,18,1,1,1.4);bsMark(o.x,o.z,20,1);}};
 function fkiTick(){if(!FKI.on||!GH.on||HS.on){if(FKI.on&&!GH.on)fkiOff();return;}if(!NET.bstG||mode!=='play'||P.ghost||P.hidden)return;if(Math.hypot(FKI.x-P.x,FKI.z-P.z)<.95&&!wallBetween(P.x,P.z,FKI.x,FKI.z)){fkiOff();evOut('ft');smp('sting',.9,{fix:1});plSay('aah',1.1);shakeT=1;camKick(10,1,.3);faceFlash();msg('It was a fake! He knows where you are!',4);}}
 const BSX={cl:bsUp,gy:bsGray,dr:bsDoor,lt:bsLights,fk:bsFake};
