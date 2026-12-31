@@ -304,6 +304,9 @@ def build(name):
         if k_ == 'boot': col[m_] = mix(col[m_], rgb(0x33281a), (1 - ss(.0, .09, Q[:, 1])) * .8); col[m_] *= np.where(Q[:, 1] < .022, .45, 1)[:, None]
         hgt[m_] = cr_ * .0022 + fl * .0006
     m_ = is_('button'); col[m_] = rgb(0x6d5a34)
+    KM = {'coat': (255, 0, 0), 'collar': (255, 0, 0), 'cap': (255, 0, 0), 'button': (255, 0, 0), 'trou': (0, 255, 0), 'skin': (0, 0, 255), 'hand': (0, 0, 255), 'boot': (255, 255, 0), 'belt': (255, 255, 0)}
+    mk = np.zeros((SIZE, SIZE, 3)); mk[msk] = np.array([KM.get(q, (0, 0, 0)) for q in kl], float)[K] / 255; mk = dilate(mk, msk, 8); Image.fromarray((mk * 255).astype(np.uint8)).resize((512, 512), Image.NEAREST).save(f'{OUT}/{name}_mask.png'); print('kinds', kl, flush=True)
+    if os.environ.get('MASK'): os.makedirs(OUT + '/tex', exist_ok=True); save_img(dilate((lambda q: (q.__setitem__(msk, np.clip(col, 0, 1)), q)[1])(np.zeros((SIZE, SIZE, 3))), msk, 8), f'{OUT}/tex/{name}_flat.jpg', 84); sys.exit(0)
     img = np.zeros((SIZE, SIZE, 3)); img[msk] = np.clip(col, 0, 1); H = np.zeros((SIZE, SIZE)); H[msk] = hgt; D = np.zeros((SIZE, SIZE)); D[msk] = Dn
     ob.data.materials.append(bpy.data.materials.new('t')); ao = bake_ao(ob, 512, 40, .14); ao = smooth_up(ao, SIZE) ** 1.15
     aom = np.where(ao[..., None] > 0, .42 + .58 * ao[..., None], 1); img = dilate(img * aom, msk, 8); NM = normal_from_height(H, msk, D)

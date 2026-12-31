@@ -1,5 +1,21 @@
 # What changed
 
+## Playing as the monster, your own character, real guns
+**Playing as the monster**
+- Touching somebody does nothing. Get close and press E (USE on a phone) to grab them.
+- Then you choose: rip the head off, slit the throat, rip the arms off, snap the neck, throw them at the wall, swallow them whole, or let them go. If you wait 12 seconds, they get loose. A friend can still save them with a rock.
+- He does not breathe hard or get tired any more. He has his own powers: LISTEN (Q), SCREAM (R), BREAK WALL (F), COPY VOICE (V) and LUNGE (SPACE). Each needs a little time before you can use it again.
+- He sees in the dark. What he hears is shown less exactly, so people are a bit harder to find.
+- The others see only the monster, not a person inside him. They hear him breathe when he is near.
+- "Look inside" a hiding place grabs whoever is in there.
+
+**Your character**
+- YOUR CHARACTER in the main menu: coat, trousers, skin, hair, boots, hat, face and backpack. Friends see it, and so does the mirror.
+
+**Guns**
+- The guns are real 3D models made in Blender, in your hand and in a friend's hand.
+
+
 ## Friends together, keys, and he learned to stalk
 **With friends**
 - He does everything he does in the main game: the arm rip after the 4th rock, punching through walls, the tricks. Everybody sees the same hole in the same wall.
