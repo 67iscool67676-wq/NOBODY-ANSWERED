@@ -1,5 +1,14 @@
 # What changed
 
+## New games with friends
+- PLAY WITH FRIENDS now asks "What do you want to play?": everybody together, one of you is the monster, hide and seek, the traitor, or two monsters.
+- Hide and seek: 20 seconds to hide, then 3 minutes on a big clock. If one of you is still free when the time is up, the hiders win. The hunter hears your hearts at 60, 30 and 15 seconds. The clock stops while he holds somebody.
+- The traitor (3 or 4 players): one of you is secretly on his side. The traitor can put out the lanterns, call him, slam the doors and move the walls. Nobody can see who it is until the end.
+- Two monsters (3 or 4 players): a second player is the Watcher. It can only move when nobody looks at it. It can hold you for 10 seconds and call him. A friend can free you with a rock.
+- Wave, dance, robot, jump and bow in the Z menu (keys 5 to 9, or tap). You see yourself from the front, and your friends see it too.
+- The last screen of a game with friends shows who escaped, who died, who saved a friend and who found the most things.
+- Fixed: when you escaped from a friend who was the monster, the screen could say that he caught everybody.
+
 ## You are the monster, and you are blind
 **Hearing instead of seeing**
 - When you play as the monster the picture is black. Every sound sends out a ring, and you see only what the ring touches. People glow orange. Whoever sneaks makes almost no ring.
