@@ -1,5 +1,13 @@
 # What changed
 
+## New scares
+- The house learns what scares you. It watches what you do after each scare and does more of what works. MAKE HIM FORGET ME clears it.
+- Not every safe room is safe. Look at the salt: if the ring has a gap, do not go in.
+- Baby monitor: press U, or MONITOR on a phone. More lights mean he is closer, and you hear him breathe.
+- Mirrors can be wrong: late, or looking at you. One time, the room in the glass is not empty.
+- THE LAST NIGHT opens after you beat the game. One life, one white candle, no lights, and he always finds you again.
+- Fixed: the last door did nothing when he was near, and nobody told you why. Now it opens unless he is right behind you, and it tells you.
+
 ## New games with friends
 - PLAY WITH FRIENDS now asks "What do you want to play?": everybody together, one of you is the monster, hide and seek, the traitor, or two monsters.
 - Hide and seek: 20 seconds to hide, then 3 minutes on a big clock. If one of you is still free when the time is up, the hiders win. The hunter hears your hearts at 60, 30 and 15 seconds. The clock stops while he holds somebody.
