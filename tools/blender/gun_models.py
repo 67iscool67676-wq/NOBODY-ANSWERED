@@ -96,7 +96,7 @@ def peak(r0, r1, a, y0, dy, mat, t, th=.004, sx=.92, sz=1.12):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); add(bm2me(bm), mat, t, None, 60)
 peak(.088, .155, 1.05, -.042, -.022, 'wool', (.8, .8, .8))
 model('w_beanie'); ell([(.094, -.062), (.099, -.058), (.101, -.040), (.099, -.022), (.095, -.020), (.093, .000), (.080, .022), (.052, .038), (.0, .044)], .92, 1.12, 'wool', W1)
-for i in range(40): a = i / 40 * 6.283; tube([(math.sin(a) * .100 * .92, -.060, math.cos(a) * .100 * 1.12), (math.sin(a) * .1022 * .92, -.040, math.cos(a) * .1022 * 1.12), (math.sin(a) * .100 * .92, -.022, math.cos(a) * .100 * 1.12)], .0035, .0035, 'wool', 5, (.86, .86, .86))
+for i in range(44): a = i / 44 * 6.283; tube([(math.sin(a) * .0985 * .92, -.061, math.cos(a) * .0985 * 1.12), (math.sin(a) * .1010 * .92, -.040, math.cos(a) * .1010 * 1.12), (math.sin(a) * .0985 * .92, -.021, math.cos(a) * .0985 * 1.12)], .0072, .0072, 'wool', 6, (.9, .9, .9))
 blob(.026, .024, .026, 0, .058, 0, 'wool', (1, 1, 1), 3, None, lambda p: p * (1 + .10 * math.sin(p.x * 19) * math.sin(p.y * 17 + p.z * 21)))
 model('w_top'); ell([(.088, -.030), (.090, -.028), (.088, .050), (.096, .135), (.094, .140), (.0, .141)], .93, 1.12, 'wool', W1); ell([(.0895, -.026), (.0925, -.024), (.0915, .004), (.0885, .006)], .93, 1.12, 'cloth', (.55, .10, .10)); ell([(.086, -.034), (.120, -.032), (.144, -.022), (.147, -.019), (.144, -.017), (.120, -.027), (.086, -.029)], .97, 1.10, 'wool', W1)
 model('w_cow'); ell([(.090, -.034), (.093, -.030), (.089, .020), (.080, .052), (.060, .064), (.030, .056), (.0, .050)], .90, 1.12, 'leather', W1); ell([(.0935, -.030), (.0955, -.026), (.0945, -.012), (.0915, -.010)], .90, 1.12, 'brass', W1)
@@ -117,10 +117,26 @@ model('w_pump')     # a pumpkin over the whole head: its middle is 11 cm under t
 def pk(p):
     a = math.atan2(p.x, p.z); r = math.hypot(p.x, p.z); k = 1 + .055 * abs(math.cos(a * 5)) ** .5 * r - .03; return Vector((p.x * k, p.y * (1 - .16 * (1 - min(1, r * 1.6)) ** 2), p.z * k))
 blob(.155, .150, .160, 0, -.105, .005, 'plain', (1, .42, .06), 5, None, pk); tube([(0, .030, .005), (.006, .055, .0), (.024, .078, -.006)], .016, .010, 'plain', 8, (.22, .30, .10))
-def cutout(P, z):
-    bm = bmesh.new(); f = [bm.verts.new((x, y, z + (.166 * math.sqrt(max(0, 1 - (x / .160) ** 2 - ((y + .105) / .155) ** 2)) - .0))) for x, y in P]; bm.faces.new(f); bmesh.ops.triangulate(bm, faces=bm.faces); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bm2me(bm); add(me, 'flame', W1)
-for s in (-1, 1): cutout([(s * .022, -.082), (s * .066, -.075), (s * .058, -.040)][::s], .014)
-cutout([(-.012, -.108), (.012, -.108), (0, -.088)], .014); cutout([(-.075, -.125), (-.050, -.140), (-.044, -.130), (-.028, -.148), (0, -.150), (.028, -.148), (.044, -.130), (.050, -.140), (.075, -.125), (.052, -.168), (.026, -.178), (.018, -.166), (.004, -.166), (0, -.180), (-.026, -.178), (-.052, -.168)], .014)
+from mathutils.bvhtree import BVHTree
+def surf_of(nm):
+    V = []; F = []
+    for me, mat, t in PARTS[nm]:
+        o = len(V); V += [v.co.copy() for v in me.vertices]; F += [[o + k for k in q.vertices] for q in me.polygons]
+    return BVHTree.FromPolygons(V, F)
+PB = surf_of('w_pump')
+def cutout(P, mat, t, k, up):
+    """a hole cut in the skin: a flat shape laid exactly on the curved front"""
+    cx = sum(p[0] for p in P) / len(P); cy = sum(p[1] for p in P) / len(P); bm = bmesh.new(); f = [bm.verts.new((cx + (x - cx) * k, cy + (y - cy) * k, 1)) for x, y in P]; bm.faces.new(f); bmesh.ops.triangulate(bm, faces=bm.faces)
+    for _ in range(3): bmesh.ops.subdivide_edges(bm, edges=[e for e in bm.edges if e.calc_length() > .010], cuts=1); bmesh.ops.triangulate(bm, faces=bm.faces)
+    for v in bm.verts:
+        h, n, _i, _d = PB.ray_cast(Vector((v.co.x, v.co.y, 1)), Vector((0, 0, -1)))
+        if h: v.co = h + n * up
+    for q in bm.faces:
+        q.normal_update()
+        if q.normal.z < 0: q.normal_flip()
+    add(bm2me(bm), mat, t, None, 60)
+for sh in ([[(s * .020, -.088), (s * .072, -.080), (s * .060, -.036)][::s] for s in (-1, 1)] + [[(-.013, -.118), (.013, -.118), (0, -.094)], [(-.082, -.126), (-.056, -.140), (-.048, -.130), (-.030, -.148), (0, -.150), (.030, -.148), (.048, -.130), (.056, -.140), (.082, -.126), (.058, -.172), (.028, -.184), (.018, -.172), (.004, -.172), (0, -.186), (-.028, -.184), (-.058, -.172)]]):
+    cutout(sh, 'black', W1, 1.10, .0012); cutout(sh, 'flame', (1, .42, .06), .84, .0026)
 model('w_ears'); tube([(math.sin(a) * .088, math.cos(a) * .092 - .080, -.004) for a in np.linspace(-1.5, 1.5, 15)], .0035, .0035, 'black', 6)
 for s in (-1, 1):
     M = TR(s * .056, .004, -.004, .08, 0, -s * .42)
