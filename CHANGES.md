@@ -1,5 +1,14 @@
 # What changed
 
+## The cornfield, and a new monster
+- New place: THE CORNFIELD. No doors, no roof, no items. It is a maze under the night sky, and you have to get out without dying. You have one life.
+- A new monster lives there: the scarecrow. Long dangling arms, a hook, a dirty torn coat, and straw that keeps swaying after he stops.
+- When you look at him he freezes and hangs still, like every other scarecrow. When he moves, his head comes up first.
+- Do not walk through the corn. If you do, he takes the place of the nearest scarecrow and kills you. The corn rustles first, so you can still step back.
+- The corn moves when you do not look. A wind chime tells you that the way out is near.
+- A new ending, and every one of his kills and jump scares works out in the open.
+- With friends: everybody is in the same maze, and you can save a friend he has grabbed in the corn.
+
 ## Your monster, your dog, coins and photos
 - Customize your monster: YOUR CHARACTER, then YOUR MONSTER. Skin, eyes, something on his head, and his body. Your friends see it too.
 - Finish a night to get coins. Coins open new hats, masks and coats. Everything that was free is still free.
