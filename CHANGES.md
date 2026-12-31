@@ -1,10 +1,19 @@
 # What changed
 
+## A different opening every time, and a real cornfield
+- The opening scene is not the same every time any more. The house has 8, the cornfield has 5, and every other place has 4. You see all of them once before one comes back. SPACE skips.
+- The whole cornfield is 3D now: every plant has its own stalk, leaves, ears and tassel, the ground is plowed soil with stones and dry leaves, and around the field stand a barn, a windmill, a water tower, trees and poles.
+- The way out is a real gate, with a road and a truck with its lights on.
+- The corn bends out of the way of you, of him and of your friends. Nobody goes through it any more.
+- The scarecrow's hook and arms stay out of his own body.
+- Fixed: a painting, lamps and drawers from the house stood in the field.
+- Fixed: the old floor showed through the ground.
+
 ## The cornfield, and a new monster
 - New place: THE CORNFIELD. No doors, no roof, no items. It is a maze under the night sky, and you have to get out without dying. You have one life.
 - A new monster lives there: the scarecrow. Long dangling arms, a hook, a dirty torn coat, and straw that keeps swaying after he stops.
 - When you look at him he freezes and hangs still, like every other scarecrow. When he moves, his head comes up first.
-- Do not walk through the corn. If you do, he takes the place of the nearest scarecrow and kills you. The corn rustles first, so you can still step back.
+- You can push through the corn. It is slow and loud, and he feels it: he takes the place of the nearest scarecrow and comes for you. You can turn back, and you can still get away. The edge of the field is too thick.
 - The corn moves when you do not look. A wind chime tells you that the way out is near.
 - A new ending, and every one of his kills and jump scares works out in the open.
 - With friends: everybody is in the same maze, and you can save a friend he has grabbed in the corn.

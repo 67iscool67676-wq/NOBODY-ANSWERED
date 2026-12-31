@@ -167,6 +167,163 @@ add(bm2me(bm), 'paper2', mul(STRAW[0], .85), None, 5)
 model('co_doll'); S = lambda a, b, r=.018: tube([a, tuple((p + q) / 2 + u(-.01, .01) for p, q in zip(a, b)), b], r, r * .8, 'burlap', 6, mul((.72, .55, .30), u(.8, 1.1)))
 S((0, 0, 0), (0, .50, 0), .02); S((-.17, .36, 0), (.17, .38, 0)); blob(.055, .075, .05, 0, .52, 0, 'burlap', (.72, .60, .42), 2); [blob(.012, .012, .008, x, .53, .046, 'black', (1, 1, 1), 1) for x in (-.02, .021)]; spray(lambda: (u(-.02, .02), .44, u(-.02, .02)), 30, .08, lambda: (u(-1, 1), u(-1, .4), u(-1, 1))); [spray(lambda: (s * .17, .37, 0), 12, .06, lambda: (s, u(-1, 1), u(-1, 1))) for s in (-1, 1)]; blob(.03, .16, .035, 0, .20, 0, 'wool', (.20, .08, .06), 1)
 model('co_barrow'); M = TR(0, .20, .62, 0, P / 2); ring(.18, .022, 0, 0, 0, 'rubber', 16, 6, RB, M); relief(.62, .80, 0, .42, -.05, lambda X, Y: -.16 * np.exp(-((X / .26) ** 4 + (Y / .34) ** 4)) + .0, 'iron', 14, 16, (1.4, .7, .45), TR(0, 0, 0)) if 0 else blob(.32, .20, .42, 0, .46, .02, 'iron', (1.4, .7, .45), 3, None, lambda p: Vector((p.x, min(p.y, .52), p.z))); blob(.27, .10, .36, 0, .53, .02, 'burlap', (.7, .53, .28), 2); [tube([(s * .10, .22, .62), (s * .24, .34, .1), (s * .28, .48, -.75)], .020, .018, 'wood', 6, (.6, .5, .42)) for s in (-1, 1)]; [tube([(s * .22, .36, -.28), (s * .24, .0, -.36)], .018, .016, 'iron', 6) for s in (-1, 1)]; spray(lambda: (u(-.2, .2), .60, u(-.25, .3)), 60, .16, lambda: (u(-1, 1), u(.1, 1), u(-1, 1)), 2)
+# ============ THE FIELD IN REAL 3D: plants with folded leaves, joints, ears and tassels, plowed ground, and what stands around it ============
+def leaf3(bm, p, a, L, w, up, dr, n=7, tw=0, hang=0, bx=None):
+    """a real leaf: folded along the middle, wavy at the edges, thin at the end. bx: (x, z) it may not leave"""
+    d = Vector((math.cos(a), 0, math.sin(a))); s0 = Vector((-d.z, 0, d.x)); c = Vector(p); th = up; R = []; f0 = u(0, 6.28); wv = u(.06, .20)
+    for i in range(n + 1):
+        t = i / n; k = w * (.45 + 1.9 * t if t < .30 else 1.02 * (1 - ((t - .30) / .70) ** 1.7)) + .0015; g = d * math.cos(th) + Vector((0, 1, 0)) * math.sin(th); up_ = s0.cross(g); q = tw * t; s = s0 * math.cos(q) + up_ * math.sin(q); m = up_ * math.cos(q) - s0 * math.sin(q)
+        v = [c + s * k + m * (k * .42 + k * wv * math.sin(f0 + i * 1.9)), c - m * k * .15, c - s * k + m * (k * .42 + k * wv * math.sin(f0 + 2 + i * 2.3))] if n > 4 else [c + s * k, c - s * k]
+        for z in v:
+            if bx: z.x = max(-bx[0], min(bx[0], z.x)); z.z = max(-bx[1], min(bx[1], z.z))
+            z.y = max(.015, z.y)
+        R.append([bm.verts.new(z) for z in v]); c = c + g * L / n; th -= dr * (1.6 if i > n * .3 else .7) * 2 / n
+        if hang: th = max(th, -1.45)
+    for A, B in zip(R, R[1:]):
+        for j in range(len(A) - 1): bm.faces.new((A[j], A[j + 1], B[j + 1], B[j]))
+def stem3(at, r, n, nodes, col, k=6):
+    bm = bmesh.new(); T = sorted([0, 1] + [q + e for q in nodes for e in (-.006, .006)]) if n > 4 else [0, .5, 1]; R = []
+    for t in T:
+        c = Vector(at(t)); rr_ = r * (1 - .55 * t) * (1.32 if n > 4 and any(abs(abs(t - q) - .006) < 1e-6 for q in nodes) else 1); R.append([bm.verts.new(c + Vector((math.cos(a) * rr_, 0, math.sin(a) * rr_))) for a in [i / k * 6.283 for i in range(k)]])
+    for A, B in zip(R, R[1:]):
+        for i in range(k): bm.faces.new((A[i], B[i], B[(i + 1) % k], A[(i + 1) % k]))
+    add(bm2me(bm), 'plain', col, None, 60)
+def ear3(p, a, col, n=8):
+    """an ear of corn that hangs out of its dry leaves"""
+    d = Vector((math.cos(a), 0, math.sin(a))); e = (d * .75 + Vector((0, u(-.9, .5), 0))).normalized(); s = e.cross(Vector((0, 1, 0))).normalized(); m = s.cross(e); L = u(.17, .23); b = Vector(p) + d * .02
+    bm = bmesh.new(); R = []
+    for i in range(7):
+        t = i / 6; r = .024 * math.sin(min(1, t * 2.2 + .35) * 1.571) * (1 - .75 * max(0, t - .72) / .28); R.append([bm.verts.new(b + e * (L * t) + (s * math.cos(q) + m * math.sin(q)) * r * (1.10 if j % 2 else .92)) for j, q in enumerate([j / 12 * 6.283 for j in range(12)])])
+    for A, B in zip(R, R[1:]):
+        for i in range(12): bm.faces.new((A[i], A[(i + 1) % 12], B[(i + 1) % 12], B[i]))
+    add(bm2me(bm), 'plain', mul((.78, .50, .12), u(.7, 1.05)), None, 25)
+    bm = bmesh.new()
+    for i in range(4):
+        q = i * 1.57 + u(-.3, .3); o = s * math.cos(q) + m * math.sin(q); w = o.cross(e); R = []
+        for j in range(5): t = j / 4; c = b + e * (L * .95 * t) + o * (.027 * math.sin(min(1, t * 2 + .3) * 1.57) + max(0, t - .5) * u(.05, .16)); k = .024 * math.sin((.12 + .88 * (1 - t)) * 1.57); R.append([bm.verts.new(c + w * k), bm.verts.new(c + o * .006), bm.verts.new(c - w * k)])
+        for A, B in zip(R, R[1:]):
+            for z in (0, 1): bm.faces.new((A[z], A[z + 1], B[z + 1], B[z]))
+    add(bm2me(bm), 'paper2', mul(STRAW[2], u(.8, 1.1)), None, 60)
+def plant3(x, z, h, sd, lod=0, dark=1, bx=(1.15, .46), nl=8, keep=None, cut=None):
+    global rnd, u
+    rnd = random.Random(sd); u = rnd.uniform; lx, lz = u(-.05, .05) * h, u(-.03, .03) * h; at = lambda t: (x + lx * t * t, h * t, z + lz * t * t); c = STRAW[rnd.randrange(4)]; r = u(.013, .019); nodes = [.09 + .82 * i / nl + u(-.02, .02) for i in range(nl)]; a = u(0, 6.28)
+    lv = [(t, a + i * math.pi + u(-.6, .6), u(.45, .85), u(.024, .040), u(.6, 1.15), u(.9, 1.6), u(-1.2, 1.2), u(.75, 1.2)) for i, t in enumerate(nodes)]; er = u(0, 1), u(.36, .52), u(0, 6.28)
+    top = cut or 1; stem3((lambda t: at(t * top)), r, 9 if not lod else 3, [q / top for q in nodes if q < top - .02], mul(c, .78 * dark), 6 if not lod else 3); G = {}
+    for i, (t, a_, L, w, up, dr, tw, sh) in enumerate(lv):
+        if t > top - .01 or lod and i % 3 == 2: continue
+        if keep and not keep(at(t)): continue
+        bm = G.setdefault(int(sh * 3), bmesh.new()); leaf3(bm, at(t), a_, L * (1 if t < .75 else .75), w * (1 if not lod else 1.25), up, dr, 5 if not lod else 4, tw, 1, bx)
+    for k, bm in G.items(): add(bm2me(bm), 'paper2', mul(c, (.72 + .16 * k) * dark), None, 60)
+    if not cut:
+        bm = bmesh.new(); [leaf3(bm, at(.985), i * 1.05 + u(-.4, .4), u(.16, .30), .0065 if not lod else .010, u(.8, 1.35), u(.3, .9), 3, 0, 0, bx) for i in range(6 if not lod else 3)]; add(bm2me(bm), 'paper2', mul(STRAW[3], 1.25 * dark), None, 60)
+    if er[0] < .42 and not lod and (not keep or keep(at(er[1]))) and top > er[1]: ear3(at(er[1]), er[2], c)
+def dark3(skip=None, sd=2):
+    """what is between the plants: only darkness. Its top is hidden behind the leaves"""
+    q = random.Random(sd); n = 40; bm = bmesh.new(); X = [-W / 2 + W * i / n for i in range(n + 1)]; Y = [1.55 + .10 * math.sin(i * .9) + .05 * q.random() for i in range(n + 1)]; g = [[bm.verts.new((X[i], Y[i] * j / 3, .02 * math.sin(i * 2.1))) for j in range(4)] for i in range(n + 1)]
+    for i in range(n):
+        if skip and skip((X[i] + X[i + 1]) / 2): continue
+        for j in range(3): bm.faces.new((g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]))
+    add(bm2me(bm), 'black', (1, 1, 1), None, 40)
+PLN3 = []; _q = random.Random(11)
+for r_, (z_, n_, d_) in enumerate(((-.23, 15, 1), (0, 17, .42), (.23, 15, 1))):
+    for i in range(n_): PLN3.append((-1.10 + 2.2 * (i + (.5 if r_ == 2 else 0)) / n_ + _q.uniform(-.035, .035), z_ + _q.uniform(-.05, .05), _q.uniform(2.2, 2.9) if r_ != 1 else _q.uniform(2.3, 2.75), 100 * r_ + i, d_, r_))
+def litter3(n, sd, bx=(1.15, .5)):
+    global rnd, u
+    rnd = random.Random(sd); u = rnd.uniform; bm = bmesh.new()
+    for _ in range(n): leaf3(bm, (u(-1.05, 1.05), .03, u(-.42, .42)), u(0, 6.28), u(.25, .55), u(.018, .03), .22, .28, 5, u(-1.5, 1.5), 0, bx)
+    add(bm2me(bm), 'paper2', mul(STRAW[1], .85), None, 60)
+model('co_wall'); dark3(); [plant3(x, z, h, sd, 0, d) for x, z, h, sd, d, r in PLN3]; litter3(14, 1)
+model('co_face'); dark3(); [plant3(x, z, h, sd, 1, d) for x, z, h, sd, d, r in PLN3 if r != 1 or sd % 2]
+HX = lambda x: abs(x) < .34
+# the thick clumps where two rows meet: real plants, close together, with their feet in one spot
+for _nm, _ld in (('co_case', 0), ('co_casef', 1)):
+    model(_nm); _q = random.Random(12)
+    for _s in (-1, 1):
+        for _k in range(8 if not _ld else 6):
+            _x = _s * (1.19 + .058 * _k + _q.uniform(-.02, .02)); _z = (-.17, .02, .18)[_k % 3] + _q.uniform(-.04, .04); plant3(_x, _z, _q.uniform(2.15, 2.75), 700 + _k + 40 * (_s > 0), _ld, (.78, .62, .9)[_k % 3], (1.66, .34), 6, lambda p, _s=_s: p[0] * _s > 1.08)
+model('co_hole'); dark3(HX); [plant3(x, z, h, sd, 0, d, (1.15, .46), 8, (lambda p: abs(p[0]) > .40 or p[1] < .75 or p[1] > 2.15) if abs(x) < .62 else None, _q.uniform(.30, .42) if HX(x) else None) for x, z, h, sd, d, r in PLN3]; litter3(26, 5)
+# ---- one square of the field: furrows, clods, stones, stubble and what fell off the plants ----
+CS = 3.2
+def soil(X, Z):
+    k = 2 * np.pi / CS; f = .5 + .5 * np.cos(Z * k * 4 + .35 * np.sin(X * k) + .2 * np.sin(X * k * 3)); y = .115 * f ** 1.4 - .088
+    for a, b, p, h in ((5, 3, .3, .007), (9, -4, 1.7, .006), (13, 11, 2.9, .005), (-17, 14, .9, .005), (23, 9, 4.1, .004), (26, -21, 5.2, .004)): y = y + h * np.sin(X * k * a + p) * np.sin(Z * k * b + p * 1.7)
+    return y
+def ground(sd, n):
+    global rnd, u
+    rnd = random.Random(sd); u = rnd.uniform; g = np.linspace(-CS / 2, CS / 2, n); X, Z = np.meshgrid(g, g); Y = soil(X, Z); me = bpy.data.meshes.new('s'); me.from_pydata(np.stack([X, Y, Z], -1).reshape(-1, 3).tolist(), [], [(j * n + i, (j + 1) * n + i, (j + 1) * n + i + 1, j * n + i + 1) for j in range(n - 1) for i in range(n - 1)]); add(me, 'stone', (1, 1, 1), None, 180)
+model('co_ground'); ground(3, 41); H_ = lambda x, z: float(soil(np.array(x), np.array(z)))
+for i in range(46):
+    x, z = u(-1.5, 1.5), u(-1.5, 1.5); s = u(.012, .034) * (1.4 if i % 9 == 0 else 1); ph = u(0, 9); blob(s * u(1, 1.6), s * .75, s * u(.9, 1.4), x, H_(x, z) + s * .25, z, 'plain', mul((.21, .14, .085), u(.6, 1.1)) if i % 6 else mul((.36, .34, .31), u(.6, 1)), 1, TR(0, 0, 0), lambda p: p * (1 + .28 * math.sin(p.x * 5 + ph) * math.sin(p.z * 4 + ph * 2)))
+bm = bmesh.new()
+for i in range(20): x, z = u(-1.45, 1.45), u(-1.45, 1.45); leaf3(bm, (x, H_(x, z) + .012, z), u(0, 6.28), u(.18, .5), u(.014, .028), .12, .13, 5, u(-1, 1), 0, (1.6, 1.6))
+add(bm2me(bm), 'paper2', mul(STRAW[1], .72), None, 60)
+for i in range(9): x, z = u(-1.4, 1.4), round(u(-1.9, 1.9)) * .8 + u(-.05, .05); z = max(-1.5, min(1.5, z)); y = H_(x, z); tube([(x, y - .02, z), (x + u(-.02, .02), y + u(.05, .11), z + u(-.02, .02))], .013, .012, 'plain', 6, mul(STRAW[1], .7))
+for i in range(2): x, z = u(-1.2, 1.2), u(-1.2, 1.2); ear3((x, H_(x, z) + .03, z), u(0, 6.28), 0)
+model('co_groundf'); ground(3, 17)
+# ---- things that stand around the field, far away. A fifth of their real size: the game makes them bigger ----
+Q5 = .2; GRY = (.52, .50, .46); BRN = (.36, .25, .17); RED = (.34, .12, .08); beam = lambda a, b, r, m='plain', c=BRN, k=5: tube([tuple(q * Q5 for q in a), tuple(q * Q5 for q in b)], r * Q5, r * Q5, m, k, c)
+def bx5(w, h, d, x, y, z, c, M=None): bm = bmesh.new(); bmesh.ops.create_cube(bm, size=1); bmesh.ops.scale(bm, vec=(w * Q5, h * Q5, d * Q5), verts=bm.verts); add(bm2me(bm), 'plain', c, (M or Matrix()) @ TR(x * Q5, y * Q5, z * Q5), 30)
+def poly5(V, F, c): bm = bmesh.new(); vs = [bm.verts.new(tuple(q * Q5 for q in v)) for v in V]; [bm.faces.new([vs[i] for i in f]) for f in F]; bmesh.ops.recalc_face_normals(bm, faces=bm.faces); add(bm2me(bm), 'plain', c, None, 30)
+model('co_mill'); LG = [(1, 1), (-1, 1), (-1, -1), (1, -1)]; leg = lambda i, y: (LG[i][0] * (1.9 - 1.62 * y / 15), y, LG[i][1] * (1.9 - 1.62 * y / 15))
+for i in range(4):
+    beam(leg(i, 0), leg(i, 15), .075, 'plain', GRY)
+    for k in range(5): y0, y1 = k * 3, k * 3 + 3; j = (i + 1) % 4; beam(leg(i, y1), leg(j, y1), .045, 'plain', GRY, 4); beam(leg(i, y0), leg(j, y1), .03, 'plain', GRY, 4); beam(leg(j, y0), leg(i, y1), .03, 'plain', GRY, 4)
+bx5(1.2, .08, 1.2, 0, 14.2, 0, BRN); beam((0, 15, -.5), (0, 15, .9), .13, 'plain', GRY, 6); beam((0, 15, -.5), (0, 15, -2.6), .04, 'plain', GRY, 4); poly5([(0, 14.5, -2.4), (0, 15.5, -2.4), (0, 16.0, -3.9), (0, 14.1, -3.9), (.04, 14.5, -2.4), (.04, 15.5, -2.4), (.04, 16.0, -3.9), (.04, 14.1, -3.9)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (2, 6, 7, 3), (1, 5, 6, 2), (0, 3, 7, 4)], RED)
+model('co_vane')
+for i in range(14):
+    if i in (4, 9): continue
+    a = i / 14 * 6.283; c, s = math.cos(a), math.sin(a); t = (-s, c); V = []
+    for r, w in ((.75, .16), (2.35, .44)):
+        for q in (-1, 1):
+            for z in (0, .03): V.append((c * r + t[0] * w * q * .5, s * r + t[1] * w * q * .5, q * w * .22 + z))
+    poly5(V, [(0, 2, 6, 4), (1, 5, 7, 3), (0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6)], GRY)
+[beam((0, 0, 0), (math.cos(a) * 2.3, math.sin(a) * 2.3, 0), .025, 'plain', GRY, 4) for a in [i / 7 * 6.283 for i in range(7)]]; [ring(R * Q5, .022 * Q5, 0, 0, 0, 'plain', 28, 4, GRY) for R in (.8, 2.0)]; beam((0, 0, -.2), (0, 0, .25), .17, 'plain', GRY, 8)
+model('co_barn'); RW, RD2 = 5.2, 7.5
+prof = [(-RW, 0), (-RW, 5), (-3.6, 8.2), (0, 10), (3.6, 8.2), (RW, 5), (RW, 0)]; n = len(prof); poly5([(x, y, z) for z in (-RD2, RD2) for x, y in prof], [tuple(range(n))[::-1], tuple(range(n, 2 * n)), (0, n, n + 1, 1), (n - 2, 2 * n - 2, 2 * n - 1, n - 1)], RED)
+for (x0, y0), (x1, y1) in zip(prof[1:-2], prof[2:-1]):
+    for i in range(12):
+        if (i * 7 + int(x0 * 3)) % 11 == 3: continue
+        z0 = -RD2 - .4 + i * (2 * RD2 + .8) / 12; z1 = z0 + (2 * RD2 + .8) / 12 - .05; nx, ny = -(y1 - y0), x1 - x0; l = math.hypot(nx, ny); nx, ny = nx / l * .12, ny / l * .12; poly5([(x0, y0, z0), (x1, y1, z0), (x1, y1, z1), (x0, y0, z1), (x0 + nx, y0 + ny, z0), (x1 + nx, y1 + ny, z0), (x1 + nx, y1 + ny, z1), (x0 + nx, y0 + ny, z1)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 4, 5, 1), (3, 2, 6, 7), (0, 3, 7, 4), (1, 5, 6, 2)], (.20, .19, .19))
+for x in np.arange(-5, 5.1, .5): bx5(.06, 5 if abs(x) > 3.7 else 7.6, .06, x, 2.5 if abs(x) > 3.7 else 3.8, RD2 + .03, mul(RED, .7))
+bx5(3.6, 4, .12, 0, 2, RD2 + .1, mul(RED, .6)); [beam((s * 1.7, .2, RD2 + .22), (-s * 1.7, 3.8, RD2 + .22), .09, 'plain', GRY, 4) for s in (-1, 1)]; bx5(1.5, 1.6, .1, 0, 6.9, RD2 + .1, (.02, .02, .02)); lathe([(1.9 * Q5, 0), (1.9 * Q5, 12 * Q5), (1.75 * Q5, 12.8 * Q5), (1.2 * Q5, 13.6 * Q5), (.01, 14 * Q5)], 7.9 * Q5, 0, 3 * Q5, 'plain', 20, GRY); [ring(1.94 * Q5, .05 * Q5, 0, 0, 0, 'plain', 20, 4, mul(GRY, .7), TR(7.9 * Q5, y * Q5, 3 * Q5, P / 2)) for y in range(1, 12, 2)]
+model('co_tank')
+for i in range(4): x, z = LG[i]; beam((x * 2.6, 0, z * 2.6), (x * 1.7, 13, z * 1.7), .13, 'plain', GRY, 6); j = (i + 1) % 4; [beam((LG[i][0] * (2.6 - .9 * a / 13), a, LG[i][1] * (2.6 - .9 * a / 13)), (LG[j][0] * (2.6 - .9 * b / 13), b, LG[j][1] * (2.6 - .9 * b / 13)), .04, 'plain', GRY, 4) for a, b in ((0, 6.5), (6.5, 0), (6.5, 13), (13, 6.5), (6.5, 6.5))]
+lathe([(.4 * Q5, 11.8 * Q5), (2.0 * Q5, 12.6 * Q5), (2.9 * Q5, 13.6 * Q5), (2.9 * Q5, 17.4 * Q5), (2.95 * Q5, 17.5 * Q5), (1.4 * Q5, 18.9 * Q5), (.01, 19.4 * Q5)], 0, 0, 0, 'plain', 22, mul(GRY, .85)); lathe([(.3 * Q5, 0), (.3 * Q5, 12 * Q5)], 0, 0, 0, 'plain', 8, GRY); ring(3.1 * Q5, .06 * Q5, 0, 0, 0, 'plain', 22, 4, GRY, TR(0, 13.7 * Q5, 0, P / 2))
+model('co_pole'); beam((0, 0, 0), (.15, 9.5, 0), .15, 'plain', BRN, 7); beam((-1.3, 8.7, 0), (1.5, 8.8, 0), .08, 'plain', BRN, 5); [beam((x, 8.75, 0), (x, 9.05, 0), .05, 'plain', GRY, 6) for x in (-1.2, -.6, .8, 1.4)]
+def tree3(sd):
+    global rnd, u
+    rnd = random.Random(sd); u = rnd.uniform
+    def br(p, d, L, r, n):
+        pts = [Vector(p)]; d = Vector(d).normalized()
+        for _ in range(4): d = (d + Vector((u(-.28, .28), u(-.10, .22), u(-.28, .28)))).normalized(); pts.append(pts[-1] + d * L / 4)
+        tube([tuple(q * Q5) for q in pts], r * Q5, r * .55 * Q5, 'plain', 7 if n > 2 else 4 if n else 3, mul(BRN, .8))
+        if n:
+            for i in range(3 if n > 1 else 2): q = pts[4 - (i % 3)]; a = u(0, 6.28); br(q, d + Vector((math.cos(a), u(.0, .6), math.sin(a))) * u(.7, 1.1), L * u(.55, .75), r * .52, n - 1)
+    br((0, 0, 0), (u(-.1, .1), 1, u(-.1, .1)), 4.2, .38, 4)
+model('co_tree'); tree3(5)
+model('co_tree2'); tree3(8)
+# ---- the way out: grandpa's truck, the gate and the road ----
+model('co_truck'); GRN = (.16, .26, .22); CHR = (.62, .60, .56); RST = (.36, .17, .08)
+def hull(prof, w, mat, c, z0=0, bev=.05): bm = bmesh.new(); vs = [bm.verts.new((-w / 2, y, z + z0)) for z, y in prof]; f = bm.faces.new(vs); r = bmesh.ops.extrude_face_region(bm, geom=[f]); bmesh.ops.translate(bm, vec=(w, 0, 0), verts=[v for v in r['geom'] if isinstance(v, bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); add(bm2me(bm), mat, c, None, 38, [('BEVEL', dict(width=bev, segments=3, limit_method='ANGLE'))])
+hull([(-2.25, .62), (2.2, .62), (2.2, .74), (-2.25, .74)], .9, 'plain', (.10, .09, .08), 0, .01)
+hull([(1.02, .70), (2.16, .70), (2.22, .86), (2.16, 1.20), (1.95, 1.30), (1.02, 1.36)], 1.10, 'plain', GRN, 0, .09)
+hull([(-.42, .62), (1.05, .62), (1.05, 1.34), (.78, 1.42), (.50, 1.98), (.36, 2.06), (-.26, 2.06), (-.40, 1.96)], 1.62, 'plain', GRN, 0, .09)
+hull([(.60, 1.42), (.82, 1.42), (.56, 1.93), (.50, 1.93)], 1.40, 'glass', (.10, .13, .14), .035, .01); [bx_ for bx_ in ()]
+for s in (-1, 1):
+    bm = bmesh.new(); f = bm.faces.new([bm.verts.new((s * .822, y, z)) for z, y in ((-.26, 1.40), (.66, 1.40), (.44, 1.90), (-.26, 1.90))]); add(bm2me(bm), 'glass', (.08, .10, .11), None, 30)
+    for z in (1.55, -1.45): M = TR(s * .80, .40, z, 0, P / 2); lathe([(.20, -.10), (.36, -.105), (.40, -.07), (.40, .07), (.36, .105), (.20, .10)], 0, 0, 0, 'rubber', 26, (.10, .10, .10), M @ TR(0, 0, 0, P / 2)); lathe([(.02, -.05), (.20, -.075), (.215, 0), (.20, .075), (.02, .05)], 0, 0, 0, 'iron', 18, CHR, M @ TR(0, 0, 0, P / 2))
+    for z in (1.55, -1.45): ring(.50, .085, 0, 0, 0, 'plain', 14, 8, GRN, TR(s * .80, .40, z, 0, P / 2) @ Matrix.Scale(1.7, 4, (0, 0, 1)), .12, 3.02)
+    lathe([(.02, 0), (.115, .0), (.135, .10), (.13, .13), (.02, .10)], 0, 0, 0, 'iron', 18, CHR, TR(s * .62, 1.06, 2.05, P / 2)); lathe([(.001, .0), (.105, .0), (.09, .025), (.001, .035)], 0, 0, 0, 'flame', 18, (1, 1, 1), TR(s * .62, 1.06, 2.165, P / 2)); tube([(s * .82, 1.30, .72), (s * 1.0, 1.42, .80), (s * 1.0, 1.52, .80)], .012, .012, 'iron', 5, CHR); blob(.02, .085, .06, s * 1.0, 1.56, .80, 'mirror', (1, 1, 1), 2)
+[bx_ for bx_ in ()]; box(1.86, .12, .10, 0, .58, 2.34, 'iron', .03, CHR); box(1.7, .10, .08, 0, .62, -2.36, 'iron', .02, RST); [box(.80, .018, .03, 0, .82 + i * .062, 2.20, 'iron', .006, CHR) for i in range(6)]
+box(1.66, .05, 1.86, 0, .80, -1.38, 'wood', .01, (.8, .7, .6)); [box(.05, .44, 1.86, s * .82, 1.02, -1.38, 'plain', .02, GRN) for s in (-1, 1)]; box(1.68, .44, .05, 0, 1.02, -2.30, 'plain', .02, mul(RST, 1.2)); box(1.68, .50, .05, 0, 1.05, -.47, 'plain', .02, GRN); blob(.42, .20, .32, -.25, .98, -1.5, 'burlap', (.62, .50, .30), 3)
+for i in range(16): s = rnd.choice((-1, 1)); blob(.006, u(.03, .10), u(.04, .16), s * .815, u(.72, 1.25), u(-.35, .95), 'plain', mul(RST, u(.6, 1.2)), 1)
+model('co_gate'); [tube([(s * 1.28, -.1, 0), (s * 1.27, 1.2, .01), (s * 1.30, 2.62, 0)], .085, .075, 'wood', 8, (.75, .65, .55)) for s in (-1, 1)]; tube([(-1.55, 2.46, 0), (0, 2.50, .02), (1.55, 2.44, 0)], .07, .06, 'wood', 8, (.7, .6, .5))
+for i in range(4): y = .32 + i * .30; a0 = Vector((-1.24, y, .02)); a1 = Vector((-1.24 - .75, y - .04, 1.72)); tube([tuple(a0), tuple((a0 + a1) / 2), tuple(a1)], .028, .026, 'wood', 6, (.7, .6, .5))
+tube([(-1.24, .32, .02), (-1.99, 1.18, 1.72)], .024, .024, 'wood', 6, (.7, .6, .5)); box(1.10, .30, .03, .15, 2.18, .02, 'wood', .008, (.9, .8, .7), TR(0, 0, 0, 0, 0, -.05)); [tube([(x, 2.46, .02), (x, 2.33, .02)], .006, .006, 'iron', 4) for x in (-.3, .6)]
+model('co_road'); g = np.linspace(-4, 4, 41); X, Z = np.meshgrid(g, g); Y = -.02 - .055 * (np.exp(-((X - .8) / .22) ** 2) + np.exp(-((X + .8) / .22) ** 2)) + .02 * np.exp(-(X / .4) ** 2) + .012 * np.sin(X * 7 + 1) * np.sin(Z * 5) + .008 * np.sin(X * 13) * np.sin(Z * 11 + 2) + .05 * np.clip((np.abs(X) - 1.5) / 2, 0, 1); me = bpy.data.meshes.new('s'); me.from_pydata(np.stack([X, Y, Z], -1).reshape(-1, 3).tolist(), [], [(j * 41 + i, (j + 1) * 41 + i, (j + 1) * 41 + i + 1, j * 41 + i + 1) for j in range(40) for i in range(40)]); add(me, 'stone', (1.25, 1.2, 1.1), None, 180)
+rnd = random.Random(77); u = rnd.uniform; bm = bmesh.new()
+for i in range(900): x = rnd.choice((-1, 1)) * (1.35 + 2.6 * rnd.random() ** 1.4) if i % 7 else u(-.35, .35); z = u(-3.95, 3.95); h = u(.10, .42) * (1 if abs(x) > 1.3 else .4); a = u(0, 6.28); s = Vector((math.cos(a), 0, math.sin(a))) * .009; p = Vector((x, -.04, z)); l = Vector((u(-.12, .12), 0, u(-.12, .12))); m = p + l * .4 + Vector((0, h * .6, 0)); q = [bm.verts.new(p - s), bm.verts.new(p + s), bm.verts.new(m + s * .7), bm.verts.new(m - s * .7), bm.verts.new(p + l + Vector((0, h, 0)))]; bm.faces.new(q[:4]); bm.faces.new((q[3], q[2], q[4]))
+add(bm2me(bm), 'paper2', (.34, .33, .20), None, 60)
 # ============ write the file ============
 SRC = open(os.path.join(_h, 'house_models.py')).read(); _e = SRC[SRC.index("def export("):SRC.index("export()\n# ---- preview")]
 _e = _e.replace('window.HMODELS=', 'window.HMODELS4=').replace('h_house.js', 'h_corn.js').replace("name in ('wall', 'faces', 'door', 'books')", "False").replace("2.0 if name == 'faces' else 1.35", "1.35")
