@@ -1,5 +1,21 @@
 # What changed
 
+## Version 79
+**His mouth**
+- He drools. Strings of spit hang from his lips, swing when he moves, stretch, break and drip on the floor. They always hang straight down, also when his head hangs upside down.
+- Spit flies when he hunts you, and in a jump scare it hits your view (clear drops, never red).
+- He has a long wet tongue. It hangs out when he hunts.
+
+**What he does when he thinks he is alone**
+- He tastes the air with his tongue, licks his teeth, grinds them, shakes his head like a wet dog, and gags and throws up spit. The wet spots stay for a while, so you can see where he has been.
+
+**You bleed**
+- When you tear yourself loose you leave a trail of blood drops. He can smell it and walks along it, but he still has to hear you before he comes for you.
+- Your hands stay bloody until you wash them in a bathroom. That also stops the trail. "Less blood" works here too.
+
+**Small things**
+- Moths fly around the lamps.
+
 ## Version 78: the bloodiest one
 **Deaths**
 - Far more blood, and you can see it now: dark, wet and in streams. It sprays with every heartbeat and keeps going for seconds.

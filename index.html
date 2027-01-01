@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Throat Crawler</title>
-<script>window.VER='78';
+<script>window.VER='79';
 // Is there a newer version online? Then load that one, not the copy the browser saved. Tries once for each version.
 (function(){var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h))return;function chk(){var c=window.AbortController?new AbortController():null;if(c)setTimeout(function(){c.abort()},6000);fetch('version.txt?t='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(!/^\d+$/.test(t)||+t<=+window.VER)return;var k='crawler_upd';if(sessionStorage.getItem(k)===t)return;var m=document.getElementById('start');if(m&&getComputedStyle(m).display==='none')return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash)}).catch(function(){})}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
@@ -321,8 +321,8 @@ window.bootErr=function(kind,detail){if(window.__bootBad)return;window.__bootBad
 window.addEventListener('error',function(e){if(!window.__started&&e.message)bootErr('crash',e.message+' ('+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+')');});
 </script>
 
-<script src="lib/engine.js?v=78" onerror="bootErr('file','lib/engine.js')"></script>
-<script src="game.js?v=78" onerror="bootErr('file','game.js')"></script>
+<script src="lib/engine.js?v=79" onerror="bootErr('file','lib/engine.js')"></script>
+<script src="game.js?v=79" onerror="bootErr('file','game.js')"></script>
 <script>
 /* Player counter (optional). Make a free account at https://www.goatcounter.com, then put your code name between the quotes, e.g. 'thecrawler'. */
 window.GOATCOUNTER_CODE='345226';
