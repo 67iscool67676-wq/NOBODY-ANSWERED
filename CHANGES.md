@@ -1,5 +1,11 @@
 # What changed
 
+## Version 83
+- **More lives with friends: 10** (6 on Nightmare). The top of the screen shows how many you have left. When everybody is out of lives, the host taps START AGAIN TOGETHER and all of you begin again.
+- **You can see him on the ceiling.** He hangs head down out of a hole, turns to whoever is below him, and your lantern reaches him. Before, he was invisible up there.
+- **He really hits the wall now.** His fist never reached it before. Now he leans back, hits it three times at the crack, and then goes through with one big swing. Friends see it too when a player is the monster.
+- **The scream is heard in the whole house.** Far away it was almost silent. Now it is nearly as loud as the voices everywhere, and other sounds step back for it. A dying friend's scream also carries further.
+
 ## Version 82
 - The menu only shows THE HOUSE and CORN now. Corn says COMING SOON. The hospital, school, hotel, funfair, ship and forest are gone from the menu.
 - The "Around the world" trophy is gone too, because it needed those places.
