@@ -382,6 +382,13 @@ for x, l in ((-.21, .34), (.02, .22), (.20, .40)):
     y = 1.92 - math.sqrt(.09 - x * x); tube([(x, y, .04), (x, y - l, .05)], .003, .003, 'burlap', 4, (.4, .32, .2)); b = y - l
     [tube([(x, b, .05), (x + u(-.004, .004), b - .10, .05), (x, b - .22, .05)], .020, .012, 'burlap', 7, (.66, .50, .28)), blob(.026, .032, .026, x, b + .01, .05, 'burlap', (.72, .56, .34), 2), tube([(x - .07, b - .07, .05), (x + .07, b - .07, .05)], .009, .008, 'burlap', 5, (.60, .45, .25)), ring(.022, .006, x, b - .022, .05, 'burlap', 8, 4, (.34, .06, .04))]
 for i in range(5): a = u(0, 6.28); poly = bmesh.new(); p0 = RC + Vector((math.cos(a) * .3, math.sin(a) * .3, .02)); w_ = .018; q_ = [[poly.verts.new(p0 + Vector((s_ * w_ * (1 - j * .15) + .02 * math.sin(j + i), -j * .075, .02 * math.sin(j * 1.7 + i)))) for s_ in (-1, 1)] for j in range(5)]; [poly.faces.new((A_[0], A_[1], B_[1], B_[0])) for A_, B_ in zip(q_, q_[1:])]; add(bm2me(poly), 'cloth', (.34, .07, .05), None, 60)
+# a black farm cat, sitting, watching the house
+model('co_cat'); FUR = (.045, .040, .038); FU2 = (.065, .058, .052)
+blob(.072, .088, .098, 0, .088, -.030, 'plain', FUR, 3); blob(.060, .105, .066, 0, .150, .022, 'plain', FUR, 3); blob(.046, .060, .048, 0, .225, .040, 'plain', FUR, 3); blob(.046, .041, .044, 0, .292, .058, 'plain', FU2, 3); blob(.021, .016, .020, 0, .279, .096, 'plain', FU2, 2); blob(.006, .004, .004, 0, .286, .115, 'plain', (.16, .07, .07), 1)
+for s_ in (-1, 1):
+    blob(.040, .052, .066, s_ * .052, .055, -.020, 'plain', FUR, 2); blob(.019, .012, .034, s_ * .056, .012, .040, 'plain', FU2, 2); tube([(s_ * .028, .150, .050), (s_ * .027, .070, .066), (s_ * .026, .012, .072)], .021, .014, 'plain', 8, FUR); blob(.016, .012, .022, s_ * .026, .012, .082, 'plain', FU2, 2); tube([(s_ * .024, .315, .052), (s_ * .031, .345, .050), (s_ * .034, .366, .048)], .018, .002, 'plain', 6, FUR)
+    for j in range(3): tube([(s_ * .014, .278 - j * .003, .104), (s_ * .045, .284 - j * .008, .108), (s_ * .072, .280 - j * .014, .098)], .0006, .0002, 'plain', 3, (.5, .5, .48))
+tube([(0, .030, -.115), (.050, .016, -.120), (.092, .013, -.070), (.100, .013, .000), (.082, .014, .060)], .017, .010, 'plain', 8, FUR)
 # ============ write the file ============
 SRC = open(os.path.join(_h, 'house_models.py')).read(); _e = SRC[SRC.index("def export("):SRC.index("export()\n# ---- preview")]
 _e = _e.replace('window.HMODELS=', 'window.HMODELS4=').replace('h_house.js', 'h_corn.js').replace("name in ('wall', 'faces', 'door', 'books')", "False").replace("2.0 if name == 'faces' else 1.35", "1.35")

@@ -1,5 +1,28 @@
 # What changed
 
+## Version 77: a solid world, and faces finished like photos
+**People**
+- Eyelashes are single hairs that stick together in little groups. The eyes have a wet line on the lower lid, a spark of light, and both look at the same point.
+- The beard fades out into single hairs, thinner on the cheeks, with gray mixed in at the chin. The hairline has baby hairs and goes back further on one side.
+- The two eyebrows are different: one low and heavy, one thin and arched.
+- Skin: redder nose, ears and eyes, little broken veins, dirt in the creases, an oily forehead and nose, dry cheeks.
+- Voss's cap is old now: bleached by the sun, dust on the brim, sweat at the band, loose stitches and a dent.
+
+**Solid**
+- All furniture is solid again. An old speed change had quietly switched that off for the hallway furniture.
+- Stones cannot fly through walls or doors, even thrown point blank.
+- Friends push each other apart, only one person fits in a hiding place, and a door will not close through a friend.
+- Kills move to a spot with enough room before they start. The camera stays out of walls and heads.
+
+**Light, sound and weather**
+- Sounds are muffled by the walls between you and them, and the echo fits the size of the room.
+- The lantern throws a beam with dust in it. Your eyes get used to the dark.
+- One wind: a gust bends all the corn together.
+- Look down and you see your own coat and boots. Footprints, heavy doors, cold breath, and a cat on the hay that watches you.
+
+**Made cheap so it does not lag**
+- The lantern beam has no shadow of its own. There are never more than 140 footprints. On FASTEST you do not see your own body.
+
 ## Version 76: real looking people, and a blind monster
 - The player, Voss and Tom were made again in Blender. Real skin: red nose and cheeks, pale forehead, freckles, moles, pores, little veins, one old scar each. Nobody has the same skin, and no face is the same left and right.
 - Hair, beard, eyebrows and eyelashes are about 2,000 to 3,000 thin locks that grow out of the skin. Before, the hair was a cap.
