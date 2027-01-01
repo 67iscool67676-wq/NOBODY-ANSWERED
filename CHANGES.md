@@ -1,5 +1,18 @@
 # What changed
 
+## Version 75: night corn, real surfaces, real blood
+- The cornfield is night now: a dark sky, stars, and a moon behind clouds.
+- No more gaps in the corn and no edge to see. Corn goes on in every direction until the dark hides it.
+- Real photographs on the walls, floors, wood, metal and ceilings of the house (Poly Haven, free to use). New damask wallpaper, a worn Persian rug, an old wood floor, poured salt.
+- Blood looks like blood: nearly black, thin drops, splashes with real edges, drips that run down walls, a pool that creeps over the floor, and clothes that soak it up.
+- New setting: Less blood. Half the pool, no splashes.
+- The helper in the house no longer wears a sack. He has a bandaged face and a hat, so he cannot be mistaken for the scarecrow.
+- It should not lag: the size of the picture changes by itself every 2 seconds to stay smooth. Only if that is not enough, things are left out one by one: dust, sharp moon shadows, mirrors, fast shadow updates.
+
+Cheap versions, to stay smooth:
+- Far corn is a flat picture of corn. Only the near rows are real 3D plants.
+- Phones get the photos without the extra bumps.
+
 ## Version 74: dead corn, weapons in your hands, and whispers
 - The cornfield looks new: a red sunset behind the corn, dry leaves the light shines through, dirty mist on the ground, and a dead farm town.
 - The gray people are gone, everywhere. Nobody steals your things any more.

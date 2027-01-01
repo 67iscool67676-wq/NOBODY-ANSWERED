@@ -6,7 +6,7 @@ cut = lambda a, b: src[src.index(a):src.index(b)]
 exec(cut('import sys, json', '# ---- things pressing out')); exec(cut('def fuse(', '# 17 the thing'))
 exp = cut('def export():', 'export()\n# ---- preview').replace("(ao * q) ** 1", "ao * q ** 1.9 * grime(co)").replace("OUT + '/h_house.js'", "OUT + '/h_more.js'")
 from mathutils import noise
-AMT = dict(rock=.9, sackman=.75, sackarm=.75, watcher=.7, watcharm=.7)
+AMT = dict(rock=.9, sackman=.5, sackarm=.75, watcher=.7, watcharm=.7)
 def grime(p): return 1 + AMT.get(NAME[0], .25) * (.6 * noise.noise(p * 9) + .4 * noise.noise(p * 34))
 PH = {}
 exp = exp.replace("elif mat == 'canvas':", "elif mat == 'photo': a_ = PH[id(me)]; u = (((co.x - a_[0]) / a_[2] + .5) * .5 + .5 * a_[4], ((co.y - a_[1]) / a_[3] + .5) * .5 + .5 * a_[5])\n                        elif mat == 'canvas':").replace("('paper', 'canvas')", "('paper', 'canvas', 'photo')").replace("ao * q ** 1.9", "ao * q ** (1. if name in ('doll', 'photo', 'duck', 'egg') else 1.9)")
@@ -116,7 +116,7 @@ model('egg')
 blob(.040, .054, .040, 0, .054, 0, 'gold', (1, 1, 1), 5, f=lambda p: p * (1 - .12 * p.y * p.y * (p.y > 0)) * (1 - .018 * (abs(p.y) < .30) * (math.sin(math.atan2(p.x, p.z) * 14 + p.y * 16) > .55) - .02 * (abs(abs(p.y) - .34) < .022)))
 for i in range(8): a = i / 8 * 6.2832; blob(.0052, .0052, .0040, math.sin(a) * .0402, .054, math.cos(a) * .0402, 'plain', (.45, .02, .03), 2)
 
-# ---- the man in the sack: small, thin, polite. He only ever wants you to follow ----
+# ---- the man in the bandages (model name: sackman): small, thin, polite. He only ever wants you to follow ----
 SK = (.60, .47, .30); CT = (.17, .15, .13); SKIN = (.50, .42, .35)
 model('sackman')
 add(robe([(.42, .235, .185), (.62, .215, .165), (.86, .175, .135), (1.02, .165, .125), (1.18, .195, .125), (1.30, .205, .115), (1.37, .13, .085), (1.42, .05, .05)], .10, seed=2), 'cloth', CT, None, 180)
@@ -125,17 +125,24 @@ for s in (-1, 1):
     pillow(.085, .012, .012, s * .10, 1.10, .118, 'cloth', (.10, .09, .08))
 for i in range(4): blob(.013, .013, .006, .012, 1.22 - i * .115, .122 - i * .002 + (.012 if i > 1 else 0), 'plain', (.45, .40, .32), 2)
 PARTS['sackman'] = [(m, 'cloth' if t == (1, 1, 1) else k, CT if t == (1, 1, 1) else t) for m, k, t in PARTS['sackman']]
+# his head is wound in old bandages, one eye looks out, and he keeps his round hat on
 def sk(p):
-    q = p.copy(); a = math.atan2(p.z, p.x); lo = max(0, -p.y - .35); q.x *= 1 - .75 * lo; q.z *= 1 - .75 * lo; up = max(0, p.y - .45)
-    q *= 1 + (.05 * math.sin(a * 7 + p.y * 3) * (lo * 1.6 + .25)) + .035 * noise.noise(p * 2.4) + .012 * noise.noise(p * 8); q.x += .20 * up * abs(p.x) / (abs(p.x) + .05) * (1 if p.x > 0 else -1) * (abs(p.x) > .3)   # two empty corners on top
-    for s in (-1, 1): q -= p * .20 * math.exp(-((p.x - s * .36) ** 2 + (p.y - .10) ** 2) / .022) * (p.z > 0)
-    q -= p * .06 * math.exp(-((p.y + .28 - .25 * abs(p.x)) ** 2) / .004) * (abs(p.x) < .5) * (p.z > 0); return q
-MH = TR(.02, 1.62, .015, .10, 0, -.10); blob(.140, .185, .135, 0, 0, 0, 'burlap', SK, 5, MH, sk)
-for s in (-1, 1): blob(.034, .040, .018, s * .051, .021, .097, 'black', sub=3, M=MH); blob(.0060, .0060, .004, s * .048, .022, .1145, 'flame', sub=1, M=MH)
-mo = [(x, -.063 + 1.7 * x * x + rnd.uniform(-.002, .002), .1225 - 4.3 * x * x) for x in [(-.080 + i * .0160) for i in range(11)]]; tube(mo, .0030, .0030, 'black', 5, M=MH)
-for x, y, z in mo[1:-1]: tube([(x - .003, y - .012, z + .000), (x + .002, y, z + .005), (x + .003, y + .012, z + .001)], .0020, .0020, 'black', 4, M=MH)
-for y in (0, .014): lathe([(.058, 1.425 + y), (.067, 1.432 + y), (.058, 1.440 + y)], .01, 0, 0, 'burlap', 18, (.40, .30, .16))
-tube([(.03, 1.43, .06), (.05, 1.34, .115), (.045, 1.22, .135), (.055, 1.12, .135)], .0075, .006, 'cloth', 6, (.40, .30, .16))
+    q = p.copy(); fr = p.z > 0; d = 0
+    for i, (nx, ny, nz, f, o) in enumerate(((.10, .98, .16, 4.3, .1), (-.42, .88, .20, 4.0, .45), (.46, .86, -.10, 3.8, .2), (.16, .80, .58, 3.4, .7))):   # layers of cloth strips, each one lies over the edge of the next
+        u = (p.x * nx + p.y * ny + p.z * nz) * f + o + .10 * noise.noise(p * 2.2 + Vector((i, 0, 0))); k = u - math.floor(u); d = max(d, (.050 - .010 * i) * min(1, k * 9) * (1 - .55 * k))
+    q *= 1 + d + .012 * noise.noise(p * 7); q.x *= 1 - .30 * max(0, -p.y - .1)
+    q.z += .10 * math.exp(-(p.x ** 2 / .020 + (p.y + .05) ** 2 / .05)) * fr
+    q -= p * .15 * math.exp(-((p.x + .36) ** 2 + (p.y - .08) ** 2) / .050) * fr
+    q -= p * .24 * math.exp(-((p.x - .38) ** 2 / .050 + (p.y - .08) ** 2 / .018)) * fr
+    q -= p * .09 * math.exp(-((p.y + .46) ** 2) / .006) * (abs(p.x) < .42) * fr; return q
+BD = (1.18, 1.10, .94); HT = (.085, .078, .078)
+MH = TR(.02, 1.60, .015, .10, 0, -.10); blob(.098, .140, .114, 0, 0, 0, 'cloth', BD, 5, MH, sk)
+blob(.0185, .0165, .014, .0365, .0115, .0760, 'plain', (.92, .88, .78), 3, MH); blob(.0062, .0062, .004, .0360, .0115, .0890, 'black', sub=2, M=MH); blob(.0020, .0020, .0016, .0375, .0140, .0922, 'flame', sub=1, M=MH)
+MHT = MH @ TR(0, .070, -.010, -.10, 0, .05); lathe([(.0, .018), (.100, .016), (.158, .000), (.176, .012), (.178, .020), (.160, .010), (.110, .026), (.1115, .060), (.108, .100), (.092, .132), (.055, .150), (.0, .154)], 0, 0, 0, 'cloth', 40, HT, MHT)
+lathe([(.1135, .028), (.1150, .030), (.1142, .052), (.1120, .054)], 0, 0, 0, 'cloth', 40, (.03, .028, .03), MHT)
+for y in (0, .012, .024): lathe([(.046, 1.405 + y), (.056, 1.412 + y), (.048, 1.420 + y)], .01, 0, 0, 'cloth', 18, BD)
+blob(.043, .060, .043, .012, 1.455, .004, 'cloth', BD, 3)
+tube([(.03, 1.43, .055), (.055, 1.36, .105), (.050, 1.25, .135), (.062, 1.14, .140)], .012, .007, 'cloth', 6, BD)   # a loose end hangs down
 # his left hand holds the edge of the wall
 def hold(): limb_([(-.185, 1.29, 0), (-.27, 1.06, .07), (-.20, 1.10, .24)], [.056, .045, .036], 10)
 fuse('sackman', hold, 'cloth', CT, .011, .35)
