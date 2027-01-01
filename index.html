@@ -321,8 +321,8 @@ window.bootErr=function(kind,detail){if(window.__bootBad)return;window.__bootBad
 window.addEventListener('error',function(e){if(!window.__started&&e.message)bootErr('crash',e.message+' ('+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+')');});
 </script>
 
-<script src="lib/engine.js?v=75" onerror="bootErr('file','lib/engine.js')"></script>
-<script src="game.js?v=75" onerror="bootErr('file','game.js')"></script>
+<script src="lib/engine.js?v=76" onerror="bootErr('file','lib/engine.js')"></script>
+<script src="game.js?v=76" onerror="bootErr('file','game.js')"></script>
 <script>
 /* Player counter (optional). Make a free account at https://www.goatcounter.com, then put your code name between the quotes, e.g. 'thecrawler'. */
 window.GOATCOUNTER_CODE='345226';

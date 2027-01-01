@@ -1,5 +1,16 @@
 # What changed
 
+## Version 76: real looking people, and a blind monster
+- The player, Voss and Tom were made again in Blender. Real skin: red nose and cheeks, pale forehead, freckles, moles, pores, little veins, one old scar each. Nobody has the same skin, and no face is the same left and right.
+- Hair, beard, eyebrows and eyelashes are about 2,000 to 3,000 thin locks that grow out of the skin. Before, the hair was a cap.
+- Eyes with fibres in the iris, and a pupil that opens in the dark. They dart, rest and dart again, and the head follows later. Blinks are uneven. Scared people blink more, terrified people stop blinking.
+- Light goes a little way into the skin and comes out red, like on real people. The clothes are woven wool.
+- The Throat Crawler is blind now, and you can see it: milk over both eyes, and they never find you. He snaps his head sideways to point an ear at the sound. Parts of his skin are wet.
+
+Cheap versions, to stay smooth:
+- Phones get the skin pictures at half size.
+- Darting eyes and blinks are simple timers.
+
 ## Version 75: night corn, real surfaces, real blood
 - The cornfield is night now: a dark sky, stars, and a moon behind clouds.
 - No more gaps in the corn and no edge to see. Corn goes on in every direction until the dark hides it.
