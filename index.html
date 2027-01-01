@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nobody Answered</title>
-<script>window.VER='81';
+<script>window.VER='82';
 // Is there a newer version online? Then load that one, not the copy the browser saved. Tries once for each version.
 (function(){var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h))return;function chk(){var c=window.AbortController?new AbortController():null;if(c)setTimeout(function(){c.abort()},6000);fetch('version.txt?t='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(!/^\d+$/.test(t)||+t<=+window.VER)return;var k='crawler_upd';if(sessionStorage.getItem(k)===t)return;var m=document.getElementById('start');if(m&&getComputedStyle(m).display==='none')return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash)}).catch(function(){})}
 chk();document.addEventListener('visibilitychange',function(){if(!document.hidden)chk()});})();</script>
@@ -231,7 +231,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid #e6c27a;outline-off
 .seg .dif.mpb{grid-column:span 3}#hsil,body.ghm #hold3{display:none}body.ghm #hsil{display:block;color:#cfe4ff}
 /* NOWARN */#danger,#hurt,#snd{display:none!important}
 body.dying #ctr,body.dying #dot{display:none!important}
-#plcs .dif.lck,#plcs .dif.lck:hover,#plcs .dif.lck:focus{color:#9a8f7e!important;background:#100d0b!important;border-color:#444!important;border-style:dashed!important;box-shadow:none!important;filter:none;transform:none}#plcs .dif small{display:block;font-size:11px;letter-spacing:.06em;margin-top:2px}#plcs .dif{grid-column:span 1!important;padding:9px 2px;font-size:13px;letter-spacing:.02em}#plcs{grid-template-columns:repeat(4,1fr)}@media(min-width:900px){#plcs{grid-template-columns:repeat(4,1fr)}#plcs .dif{font-size:12px}}#dlyn{margin:2px 0 8px;font-size:14px;min-height:1.5em}#dlyb,#lastb{width:100%}#lastn{margin:2px 0 8px;font-size:14px;min-height:1.5em}#lastb.lck{color:#9a8f7e;border-color:#444;opacity:.8}
+#plcs .dif.lck,#plcs .dif.lck:hover,#plcs .dif.lck:focus{color:#9a8f7e!important;background:#100d0b!important;border-color:#444!important;border-style:dashed!important;box-shadow:none!important;filter:none;transform:none}#plcs .dif small{display:block;font-size:11px;letter-spacing:.06em;margin-top:2px}#plcs .dif{grid-column:span 1!important;padding:9px 2px;font-size:13px;letter-spacing:.02em}#plcs{grid-template-columns:repeat(2,1fr)}@media(min-width:900px){#plcs .dif{font-size:12px}}#dlyn{margin:2px 0 8px;font-size:14px;min-height:1.5em}#dlyb,#lastb{width:100%}#lastn{margin:2px 0 8px;font-size:14px;min-height:1.5em}#lastb.lck{color:#9a8f7e;border-color:#444;opacity:.8}
 #trol{list-style:none;margin:6px 0;padding:0;text-align:left;font-size:14px;line-height:1.45}#trol li{padding:4px 0;opacity:.55}#trol li.on{opacity:1;color:#e6c27a}
 #trot{position:fixed;left:calc(var(--sl,0px) + 14px);bottom:calc(var(--sb,0px) + 14px);transform:translateX(-115%);z-index:30;background:rgba(14,10,6,.94);border:1px solid #7a5a26;border-radius:6px;padding:9px 14px;color:#e6d9be;font-size:13px;text-align:left;transition:transform .45s ease,opacity .45s;opacity:0;pointer-events:none;max-width:min(300px,60vw)}#trot b{display:block;color:#e6c27a;letter-spacing:.06em;margin-bottom:2px}#trot.on{transform:none;opacity:1}body.touch #trot{bottom:auto;top:calc(var(--st,0px) + 120px)}
 #cmo{position:fixed;inset:0;pointer-events:none;display:none;z-index:7;color:#e8efe8;font:15px ui-monospace,Menlo,Consolas,monospace;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.7) 100%)}body.cmon #cmo{display:block}body.cmon canvas:first-of-type{filter:grayscale(.72) sepia(.22) hue-rotate(58deg) brightness(1.75) contrast(1.12)}
@@ -321,8 +321,8 @@ window.bootErr=function(kind,detail){if(window.__bootBad)return;window.__bootBad
 window.addEventListener('error',function(e){if(!window.__started&&e.message)bootErr('crash',e.message+' ('+String(e.filename||'').split('/').pop()+':'+(e.lineno||'')+')');});
 </script>
 
-<script src="lib/engine.js?v=81" onerror="bootErr('file','lib/engine.js')"></script>
-<script src="game.js?v=81" onerror="bootErr('file','game.js')"></script>
+<script src="lib/engine.js?v=82" onerror="bootErr('file','lib/engine.js')"></script>
+<script src="game.js?v=82" onerror="bootErr('file','game.js')"></script>
 <script>
 /* Player counter (optional). Make a free account at https://www.goatcounter.com, then put your code name between the quotes, e.g. 'thecrawler'. */
 window.GOATCOUNTER_CODE='345226';

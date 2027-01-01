@@ -1,5 +1,9 @@
 # What changed
 
+## Version 82
+- The menu only shows THE HOUSE and CORN now. Corn says COMING SOON. The hospital, school, hotel, funfair, ship and forest are gone from the menu.
+- The "Around the world" trophy is gone too, because it needed those places.
+
 ## Version 81
 - **No more blur for nothing:** on a phone or screen that only shows 30 or 50 pictures a second (battery saver does this), the game thought it was slow and made the picture worse. Now it notices, and keeps the full picture.
 - **Less work for the computer:** the drool and the tongue only check the walls next to him.
