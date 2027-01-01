@@ -1,5 +1,10 @@
 # What changed
 
+## Version 80
+- **The scarecrow has his own habits.** Something black and thick runs out of his torn mouth. He shakes himself, throws up, and slowly turns his head all the way round to his back, and then it snaps forward again. In a jump scare the black stuff hits your view.
+- **Better voices:** 18 lines recorded again in versions 79 and 80.
+- **Solid:** the monster turns his elbow away when it would stand in a wall, and his hands and feet stay out of walls in the kills. When he throws you at a wall he walks round the door frame now, not through it.
+
 ## Version 79
 **New name:** the game is now called **Nobody Answered**. The monster is still the Throat Crawler.
 
