@@ -15,6 +15,7 @@
 
 **Small things**
 - Moths fly around the lamps.
+- Eight spoken lines were recorded again and sound more like a real person.
 
 ## Version 78: the bloodiest one
 **Deaths**
