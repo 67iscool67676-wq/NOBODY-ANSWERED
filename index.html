@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>They Are Here</title>
+<title>Nobody Answered</title>
 <script>window.VER='79';
 // Is there a newer version online? Then load that one, not the copy the browser saved. Tries once for each version.
 (function(){var h=location.hostname;if(!/github\.io$|^localhost$|^127\./.test(h))return;function chk(){var c=window.AbortController?new AbortController():null;if(c)setTimeout(function(){c.abort()},6000);fetch('version.txt?t='+Date.now(),{cache:'no-store',signal:c?c.signal:undefined}).then(function(r){return r.ok?r.text():''}).then(function(t){t=t.trim();if(!/^\d+$/.test(t)||+t<=+window.VER)return;var k='crawler_upd';if(sessionStorage.getItem(k)===t)return;var m=document.getElementById('start');if(m&&getComputedStyle(m).display==='none')return;sessionStorage.setItem(k,t);location.replace(location.pathname+'?v='+t+location.hash)}).catch(function(){})}
@@ -271,7 +271,7 @@ body.touch #bOwn{padding:0;justify-content:center}
 
 
 <div id="start" class="screen"><div class="menu">
-  <div class="mt"><h1>THEY ARE HERE</h1><h2>It cannot see you. It can hear everything.</h2><button id="eggs" type="button" style="display:none"></button></div>
+  <div class="mt"><h1>NOBODY ANSWERED</h1><h2>It cannot see you. It can hear everything.</h2><button id="eggs" type="button" style="display:none"></button></div>
   <div class="mb">
     <button id="go" class="loading">PLAY</button>
     <button id="cont" style="display:none">CONTINUE</button>
@@ -313,7 +313,7 @@ body.touch #bOwn{padding:0;justify-content:center}
 <div id="trot" role="status"></div><div id="cmo" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="rec">● REC</span><span id="cmt">0:00</span><span class="bat">BATTERY <b id="cmb">100%</b></span></div>
 <button type="button" id="ghout" class="dif" style="display:none">COME BACK (R)</button><div id="bsend" class="screen" style="display:none"><h2 id="bseh"></h2><p id="bses"></p><button type="button" id="bseb">MAIN MENU</button></div>
 <div id="safeui" class="screen" style="display:none"><h2>THE SAFE</h2><p id="safm" role="status"></p><div class="sds"><div class="sd"><button type="button" aria-label="Number 1 up">▲</button><b>0</b><button type="button" aria-label="Number 1 down">▼</button></div><div class="sd"><button type="button" aria-label="Number 2 up">▲</button><b>0</b><button type="button" aria-label="Number 2 down">▼</button></div><div class="sd"><button type="button" aria-label="Number 3 up">▲</button><b>0</b><button type="button" aria-label="Number 3 down">▼</button></div></div><div><button type="button" id="safo">OPEN</button> <button type="button" id="safx" class="dif">LEAVE IT</button></div></div>
-<div id="cred"><div class="roll"><h1>THEY ARE HERE</h1><p>a house that hunts you</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>HUMAN BASE MODEL<br>MakeHuman (CC0)</p><p>THE THROAT CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
+<div id="cred"><div class="roll"><h1>NOBODY ANSWERED</h1><p>a house that hunts you</p><br><p>DESIGNED BY<br><b>you</b></p><p>BUILT WITH<br>Claude</p><p>HUMAN BASE MODEL<br>MakeHuman (CC0)</p><p>THE THROAT CRAWLER<br>itself</p><p>HENRY VOSS<br>the caretaker</p><p>ELIAS MARROW<br>who never got out</p><p>THE WEEPING GIRL<br>please do not stare</p><p>THE WATCHMEN OF 1962, 1979, 2003, 2011<br>and you</p><br><p>No watchmen were harmed.<br>Several were torn in half.</p><br><br><p>Thanks for playing.</p></div></div>
 <div id="err" class="screen" role="alert"><h2 id="errh">The game could not start.</h2><p id="errw" style="max-width:60ch"></p><p id="errd" style="max-width:60ch;font:13px monospace;opacity:.75"></p><button onclick="location.reload()">TRY AGAIN</button></div>
 <script>
 // says what really went wrong instead of blaming WebGL for everything
