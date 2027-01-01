@@ -1,5 +1,25 @@
 # What changed
 
+## Version 78: the bloodiest one
+**Deaths**
+- Far more blood, and you can see it now: dark, wet and in streams. It sprays with every heartbeat and keeps going for seconds.
+- A big hit paints the walls around it. It sticks, runs down, and the pool on the floor is bigger.
+- More torn pieces fly and stay where they land.
+- The heart he tears out looks like a real one.
+- LESS BLOOD in the settings still turns this down.
+
+**Small things that make it real**
+- Rain runs down the window glass.
+- The crack his fist makes stays in that wall on the next nights.
+- Where you died, the floor stays dark, and flies gather there.
+- Rats sit by the walls and run when your light finds them.
+
+**Scares**
+- He stands further from the walls, so his arms and legs stay out of them.
+
+**Made cheap so it does not lag**
+- The flies are 14 dots. There are never more than 2 rats. No flies on FASTEST.
+
 ## Version 77: a solid world, and faces finished like photos
 **People**
 - Eyelashes are single hairs that stick together in little groups. The eyes have a wet line on the lower lid, a spark of light, and both look at the same point.
