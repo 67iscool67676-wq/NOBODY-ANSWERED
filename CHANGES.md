@@ -1,5 +1,10 @@
 # What changed
 
+## Version 81
+- **No more blur for nothing:** on a phone or screen that only shows 30 or 50 pictures a second (battery saver does this), the game thought it was slow and made the picture worse. Now it notices, and keeps the full picture.
+- **Less work for the computer:** the drool and the tongue only check the walls next to him.
+- The scarecrow's black drool is thicker and hangs in front of his straw collar.
+
 ## Version 80
 - **The scarecrow has his own habits.** Something black and thick runs out of his torn mouth. He shakes himself, throws up, and slowly turns his head all the way round to his back, and then it snaps forward again. In a jump scare the black stuff hits your view.
 - **Better voices:** 18 lines recorded again in versions 79 and 80.
